@@ -9,6 +9,7 @@ public class CamaraHub : MonoBehaviour
     public GameObject panelMenu;
     public GameObject botonVolver;
     public Transform puntoEstanteria;
+    public Transform puntoRetorno;
 
     public Vector3 centro = new Vector3(0f, 1.5f, 0f);
     public float radio = 11f;
@@ -31,6 +32,13 @@ public class CamaraHub : MonoBehaviour
     {
         rendersPlayer = player.GetComponentsInChildren<Renderer>();
 
+        if (HistorialEscenas.VieneDeUnNivel)
+        {
+            if (GameState.libroActual >= 0) EmpezarEnEstanteria();
+            else EmpezarEnJuego();
+            return;
+        }
+
         playerMovement.enabled = false;
         botonVolver.SetActive(false);
         panelMenu.SetActive(true);
@@ -38,6 +46,53 @@ public class CamaraHub : MonoBehaviour
         Vector3 p = PosOrbita();
         transform.position = p;
         transform.rotation = RotOrbita(p);
+    }
+
+    void ColocarJugadorEnRetorno()
+    {
+        if (puntoRetorno == null) return;
+
+        CharacterController cc = player.GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = false;
+        player.SetPositionAndRotation(puntoRetorno.position, puntoRetorno.rotation);
+        if (cc != null) cc.enabled = true;
+    }
+
+    // Al volver de un nivel sin libro conocido: sin menú, el jugador delante de la estantería
+    void EmpezarEnJuego()
+    {
+        ColocarJugadorEnRetorno();
+
+        modo = Modo.Juego;
+        panelMenu.SetActive(false);
+        botonVolver.SetActive(true);
+        playerMovement.enabled = true;
+
+        transform.position = player.position + offset;
+        transform.rotation = Quaternion.Euler(rotacionJuego);
+    }
+
+    // Al volver de un libro: la cámara empieza en la vista de la estantería
+    void EmpezarEnEstanteria()
+    {
+        ColocarJugadorEnRetorno();
+
+        modo = Modo.Estanteria;
+        escOcupado = true;
+        panelMenu.SetActive(false);
+        botonVolver.SetActive(false);
+        playerMovement.enabled = false;
+        MostrarPlayer(false);
+
+        transform.position = puntoEstanteria.position;
+        transform.rotation = puntoEstanteria.rotation;
+    }
+
+    // Lo llama la estantería cuando el libro ya se ha cerrado
+    public void TerminarLlegada()
+    {
+        escOcupado = false;
+        SalirEstanteria();
     }
 
     void Update()

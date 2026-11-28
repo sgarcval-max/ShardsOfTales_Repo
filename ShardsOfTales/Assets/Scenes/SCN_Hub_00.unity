@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &16835304
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 16835305}
+  m_Layer: 0
+  m_Name: Punto_Retorno
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &16835305
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16835304}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 1, z: 10.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &78270855
 GameObject:
   m_ObjectHideFlags: 0
@@ -1352,6 +1383,7 @@ MonoBehaviour:
   panelMenu: {fileID: 1262400135}
   botonVolver: {fileID: 668963184}
   puntoEstanteria: {fileID: 202943859}
+  puntoRetorno: {fileID: 16835305}
   centro: {x: 0, y: 1.5, z: 0}
   radio: 11
   altura: 5
@@ -1835,6 +1867,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c35c7bb08867184a9e3ba41540a60d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LibroEstanteria
+  nivel: 0
   nombreNivel: "El flautista de Hamel\xEDn"
   escenaNivel: SCN_Flautista_00
   color: {r: 0.5882353, g: 0.3137255, b: 0.9019608, a: 1}
@@ -1843,6 +1876,8 @@ MonoBehaviour:
   distanciaSalida: 0.4
   velocidad: 10
   escalaAbierto: 3
+  posicionSello: {x: 0, y: 0.45, z: -0.4}
+  tamanoSello: 0.35
   resaltado: 0
 --- !u!1 &668963184
 GameObject:
@@ -2980,6 +3015,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1139276594}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1185140996
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1185140998}
+  - component: {fileID: 1185140997}
+  m_Layer: 0
+  m_Name: ProgresoPruebas
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1185140997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185140996}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0ed5ad6ac6630cd49bd27781a5f0ef95, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProgresoPruebas
+  aplicar: 0
+  flautistaCompletado: 1
+  flautistaFinalBueno: 1
+  bellaBestiaCompletado: 1
+  bellaBestiaFinalBueno: 0
+--- !u!4 &1185140998
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1185140996}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 330.37836, y: 0.00001, z: 797.6403}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1203552352
 GameObject:
   m_ObjectHideFlags: 0
@@ -3469,6 +3553,7 @@ MonoBehaviour:
   botonJugar: {fileID: 338191844}
   botonOpciones: {fileID: 502058833}
   botonSalir: {fileID: 846950041}
+  usarEstiloAutomatico: 1
 --- !u!1 &1299827600
 GameObject:
   m_ObjectHideFlags: 0
@@ -3821,6 +3906,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c35c7bb08867184a9e3ba41540a60d1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LibroEstanteria
+  nivel: 1
   nombreNivel: La Bella y la Bestia
   escenaNivel: SCN_Castillo_00
   color: {r: 0.9019608, g: 0.19607843, b: 0.3137255, a: 1}
@@ -3829,6 +3915,8 @@ MonoBehaviour:
   distanciaSalida: 0.4
   velocidad: 10
   escalaAbierto: 3
+  posicionSello: {x: 0, y: 0.45, z: -0.4}
+  tamanoSello: 0.35
   resaltado: 0
 --- !u!1 &1475791907
 GameObject:
@@ -4535,7 +4623,9 @@ SceneRoots:
   - {fileID: 1677719344}
   - {fileID: 2109876521}
   - {fileID: 1773798760}
+  - {fileID: 16835305}
   - {fileID: 202943859}
   - {fileID: 196121816}
+  - {fileID: 1185140998}
   - {fileID: 328866487}
   - {fileID: 461806851}

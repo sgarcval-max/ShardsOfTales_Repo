@@ -24,4 +24,6 @@ public static class GameState
     // Dónde aparece el jugador al volver al castillo:
     // 0 = inicio, 1 = puerta del comedor, 2 = puerta de la cocina, 3 = puerta de la rosa
     public static int spawnCastillo = 0;
+    // Libro del que se viene al volver al hub: -1 = ninguno, 0 = Flautista, 1 = Bella y la Bestia
+    public static int libroActual = -1;
 }

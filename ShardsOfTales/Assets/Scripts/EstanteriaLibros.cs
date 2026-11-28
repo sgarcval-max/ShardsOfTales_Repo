@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
 
@@ -15,10 +14,49 @@ public class EstanteriaLibros : MonoBehaviour
     private bool animando;
     private bool cargando;
 
-    void Start()
+    IEnumerator Start()
     {
         cam = camara.GetComponent<Camera>();
         textoLibroAbierto.gameObject.SetActive(false);
+
+        if (HistorialEscenas.VieneDeUnNivel && GameState.libroActual >= 0)
+            yield return LlegadaDesdeNivel();
+    }
+
+    // Al volver de un nivel: el libro aparece abierto, se cierra y vuelve a la balda
+    IEnumerator LlegadaDesdeNivel()
+    {
+        animando = true;
+
+        // Esperamos un momento para que todos los libros hayan arrancado
+        yield return null;
+
+        LibroEstanteria libro = BuscarPorNivel(GameState.libroActual);
+        GameState.libroActual = -1;
+
+        if (libro == null)
+        {
+            animando = false;
+            camara.TerminarLlegada();
+            yield break;
+        }
+
+        libro.PonerAbierto(puntoLibro.position);
+
+        while (TransicionLibro.Ocupada) yield return null;
+        yield return new WaitForSeconds(0.5f);
+
+        yield return libro.Cerrar();
+
+        animando = false;
+        camara.TerminarLlegada();
+    }
+
+    LibroEstanteria BuscarPorNivel(int nivel)
+    {
+        foreach (LibroEstanteria l in GetComponentsInChildren<LibroEstanteria>())
+            if ((int)l.nivel == nivel) return l;
+        return null;
     }
 
     void Update()
@@ -32,10 +70,12 @@ public class EstanteriaLibros : MonoBehaviour
             if (Input.GetKeyDown(KeyCode.Escape))
                 StartCoroutine(CerrarLibro());
             else if (Input.GetMouseButtonDown(0) && BuscarLibro() == abierto)
-                StartCoroutine(CargarNivel(abierto));
+                CargarNivel(abierto);
 
             return;
         }
+
+        if (animando) return;
 
         LibroEstanteria bajoRaton = null;
 
@@ -65,7 +105,8 @@ public class EstanteriaLibros : MonoBehaviour
         yield return StartCoroutine(libro.Abrir(puntoLibro.position));
 
         textoLibroAbierto.text = libro.nombreNivel +
-            "\n<size=36>Haz clic en el libro para jugar · ESC para cerrar</size>";
+            "\n<size=38>" + libro.TextoEstado() + "</size>" +
+            "\n<size=30>Haz clic en el libro para jugar · ESC para cerrar</size>";
         textoLibroAbierto.gameObject.SetActive(true);
         animando = false;
     }
@@ -82,12 +123,13 @@ public class EstanteriaLibros : MonoBehaviour
         animando = false;
     }
 
-    IEnumerator CargarNivel(LibroEstanteria libro)
+    void CargarNivel(LibroEstanteria libro)
     {
         cargando = true;
-        textoLibroAbierto.text = "Cargando...";
-        yield return new WaitForSeconds(0.4f);
-        SceneManager.LoadScene(libro.escenaNivel);
+        textoLibroAbierto.gameObject.SetActive(false);
+
+        GameState.libroActual = (int)libro.nivel;
+        TransicionLibro.IrA(libro.escenaNivel);
     }
 
     LibroEstanteria BuscarLibro()

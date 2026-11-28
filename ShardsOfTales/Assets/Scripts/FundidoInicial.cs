@@ -9,6 +9,13 @@ public class FundidoInicial : MonoBehaviour
 
     IEnumerator Start()
     {
+        // Al volver de un nivel ya hay animación de libro: no hace falta el fundido
+        if (HistorialEscenas.VieneDeUnNivel)
+        {
+            gameObject.SetActive(false);
+            yield break;
+        }
+
         Image img = GetComponent<Image>();
         img.raycastTarget = false;
 

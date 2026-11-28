@@ -267,7 +267,7 @@ public class DueloRitmo : MonoBehaviour
 
             Mostrar("¡Has ganado el duelo!\nLos niños vuelven a sus casas, felices.");
             yield return new WaitForSeconds(5f);
-            SceneManager.LoadScene(escenaFinal);
+            TransicionLibro.IrA(escenaFinal);
         }
         else
         {

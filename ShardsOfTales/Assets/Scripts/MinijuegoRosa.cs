@@ -239,7 +239,7 @@ public class MinijuegoRosa : MonoBehaviour
                 GameState.finalBellaBestiaBueno = false;
                 Mostrar("La rosa se ha marchitado y el maleficio no se rompe...\n(Final malo)");
                 yield return new WaitForSeconds(5f);
-                SceneManager.LoadScene(escenaFinal);
+                TransicionLibro.IrA(escenaFinal);
                 yield break;
             }
         }
@@ -249,7 +249,7 @@ public class MinijuegoRosa : MonoBehaviour
         GameState.finalBellaBestiaBueno = true;
         Mostrar("¡Has salvado la rosa!\nBella y la Bestia hacen las paces y el maleficio se rompe.");
         yield return new WaitForSeconds(5f);
-        SceneManager.LoadScene(escenaFinal);
+        TransicionLibro.IrA(escenaFinal);
     }
 
     void Update()

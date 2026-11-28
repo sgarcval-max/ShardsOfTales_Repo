@@ -1,8 +1,15 @@
 using UnityEngine;
 using System.Collections;
 
+public enum LibroNivel
+{
+    Flautista,
+    BellaBestia
+}
+
 public class LibroEstanteria : MonoBehaviour
 {
+    public LibroNivel nivel = LibroNivel.Flautista;
     public string nombreNivel = "Libro";
     public string escenaNivel = "SCN_Flautista_00";
     public Color color = Color.white;
@@ -13,6 +20,9 @@ public class LibroEstanteria : MonoBehaviour
     public float velocidad = 10f;
     public float escalaAbierto = 3f;
 
+    public Vector3 posicionSello = new Vector3(0f, 0.45f, -0.4f);
+    public float tamanoSello = 0.35f;
+
     [HideInInspector] public bool resaltado;
 
     private Vector3 posBase;
@@ -20,6 +30,7 @@ public class LibroEstanteria : MonoBehaviour
     private Quaternion rotBase;
     private Renderer rend;
     private bool bloqueado;
+    private Transform sello;
 
     void Start()
     {
@@ -28,6 +39,8 @@ public class LibroEstanteria : MonoBehaviour
         rotBase = transform.rotation;
         rend = GetComponent<Renderer>();
         rend.material.color = color;
+
+        CrearSello();
     }
 
     void Update()
@@ -40,6 +53,79 @@ public class LibroEstanteria : MonoBehaviour
 
         float t = 1f - Mathf.Exp(-velocidad * Time.deltaTime);
         transform.position = Vector3.Lerp(transform.position, destino, t);
+    }
+
+    void LateUpdate()
+    {
+        if (sello == null) return;
+
+        sello.gameObject.SetActive(!bloqueado);
+
+        float flota = Mathf.Sin(Time.time * 2.5f) * 0.03f;
+        sello.position = transform.position + posicionSello + new Vector3(0f, flota, 0f);
+    }
+
+    void OnDestroy()
+    {
+        if (sello != null) Destroy(sello.gameObject);
+    }
+
+    // ---------- Estado del libro ----------
+
+    public bool Completado()
+    {
+        switch (nivel)
+        {
+            case LibroNivel.Flautista: return GameState.flautistaCompletado;
+            case LibroNivel.BellaBestia: return GameState.bellaBestiaCompletado;
+            default: return false;
+        }
+    }
+
+    public bool FinalBueno()
+    {
+        switch (nivel)
+        {
+            case LibroNivel.Flautista: return GameState.finalFlautistaBueno;
+            case LibroNivel.BellaBestia: return GameState.finalBellaBestiaBueno;
+            default: return false;
+        }
+    }
+
+    public string TextoEstado()
+    {
+        if (!Completado()) return "Sin completar";
+        if (FinalBueno()) return "<color=#B8860B>Final bueno conseguido</color>";
+        return "<color=#B71C1C>Final malo conseguido</color>";
+    }
+
+    void CrearSello()
+    {
+        if (!Completado()) return;
+
+        bool bueno = FinalBueno();
+
+        GameObject go = GameObject.CreatePrimitive(bueno ? PrimitiveType.Sphere : PrimitiveType.Cube);
+        go.name = bueno ? "Sello_FinalBueno" : "Sello_FinalMalo";
+        Destroy(go.GetComponent<Collider>());
+        go.GetComponent<Renderer>().material.color = bueno
+            ? new Color(1f, 0.82f, 0.2f)
+            : new Color(0.55f, 0.08f, 0.1f);
+        go.transform.localScale = Vector3.one * tamanoSello;
+        go.transform.rotation = bueno ? Quaternion.identity : Quaternion.Euler(0f, 0f, 45f);
+
+        sello = go.transform;
+    }
+
+    // ---------- Animación de abrir y cerrar ----------
+
+    // Para empezar con el libro ya abierto delante de la cámara (al volver de un nivel)
+    public void PonerAbierto(Vector3 destino)
+    {
+        bloqueado = true;
+        transform.position = destino;
+        transform.localScale = new Vector3(escalaBase.x * escalaAbierto, escalaBase.y, escalaBase.z);
+        rend.material.color = colorPaginas;
     }
 
     public IEnumerator Abrir(Vector3 destino)

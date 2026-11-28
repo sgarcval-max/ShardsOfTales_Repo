@@ -164,7 +164,7 @@ public class PausaMenu : MonoBehaviour
         {
             cambiandoEscena = true;
             Reanudar();
-            TransicionPagina.IrA(EscenaHub, false);
+            TransicionLibro.IrA(EscenaHub);
         }
         else
         {
