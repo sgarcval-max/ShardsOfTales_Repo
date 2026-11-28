@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 
 public class NPCNinoSordo : MonoBehaviour
@@ -9,19 +9,19 @@ public class NPCNinoSordo : MonoBehaviour
     public PlayerPlatformer2D player;
 
     public string[] lineasSinPapel = {
-        "(El niño te mira y mueve los labios, pero no oye nada de lo que le dices.)",
-        "(No hay forma de hablar con él. Quizá escribiendo...)",
+        "(El niï¿½o te mira y mueve los labios, pero no oye nada de lo que le dices.)",
+        "(No hay forma de hablar con ï¿½l. Quizï¿½ escribiendo...)",
         "(Necesitas papel y algo con que escribir. Tal vez en el pueblo.)"
     };
 
     public string[] lineasAyuda = {
-        "(Le entregas el papel y el bolígrafo.)",
-        "Niño: Gracias. Los demás niños siguieron el camino del bosque, hacia la montaña.",
-        "(Ya sabes hacia dónde seguir.)"
+        "(Le entregas el papel y el bolï¿½grafo.)",
+        "Niï¿½o: Gracias. Los demï¿½s niï¿½os siguieron el camino del bosque, hacia la montaï¿½a.",
+        "(Ya sabes hacia dï¿½nde seguir.)"
     };
 
     public string[] lineasDespues = {
-        "Niño: Sigue el camino hacia la montaña. ¡Suerte!"
+        "Niï¿½o: Sigue el camino hacia la montaï¿½a. ï¿½Suerte!"
     };
 
     private string[] actual;
@@ -55,9 +55,9 @@ public class NPCNinoSordo : MonoBehaviour
 
     void Update()
     {
-        if (!hablando && cerca && Input.GetKeyDown(KeyCode.E))
+        if (!hablando && cerca && Controles.Pulsado(Accion.Interactuar))
             Iniciar();
-        else if (hablando && Input.GetKeyDown(KeyCode.E))
+        else if (hablando && Controles.Pulsado(Accion.Interactuar))
             Siguiente();
     }
 
@@ -97,7 +97,7 @@ public class NPCNinoSordo : MonoBehaviour
         if (actual == lineasAyuda)
         {
             GameState.ninoSordoAyudado = true;
-            Debug.Log("Niño sordo ayudado");
+            Debug.Log("Niï¿½o sordo ayudado");
         }
 
         if (cerca) avisoInteractuar.SetActive(true);

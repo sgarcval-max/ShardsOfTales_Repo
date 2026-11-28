@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
@@ -161,7 +161,7 @@ public class MinijuegoCocina : MonoBehaviour
 
         MostrarAviso(aviso);
 
-        if (cercano != null && Input.GetKeyDown(KeyCode.E) && !GameState.cocinaCompletada)
+        if (cercano != null && Controles.Pulsado(Accion.Interactuar) && !GameState.cocinaCompletada)
             Interactuar(cercano);
     }
 

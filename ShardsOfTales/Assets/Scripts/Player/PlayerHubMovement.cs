@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerHubMovement : MonoBehaviour
@@ -17,8 +17,8 @@ public class PlayerHubMovement : MonoBehaviour
 
     void Update()
     {
-        float h = Input.GetAxis("Horizontal");
-        float v = Input.GetAxis("Vertical");
+        float h = Controles.EjeHorizontal();
+        float v = Controles.EjeVertical();
 
         Vector3 direction = Vector3.ClampMagnitude(new Vector3(h, 0f, v), 1f);
 

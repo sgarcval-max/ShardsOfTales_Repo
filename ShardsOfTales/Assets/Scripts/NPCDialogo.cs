@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 
 public class NPCDialogo : MonoBehaviour
@@ -11,7 +11,7 @@ public class NPCDialogo : MonoBehaviour
     public string[] lineas = {
         "Ay... estoy enfermo y no puedo salir de la torre.",
         "Toma mi flauta, la vas a necesitar.",
-        "Mi partitura está en el cofre del primer piso, pero está cerrado.",
+        "Mi partitura estï¿½ en el cofre del primer piso, pero estï¿½ cerrado.",
         "Busca la llave en el segundo piso.",
         "(Has recibido la flauta)"
     };
@@ -51,9 +51,9 @@ public class NPCDialogo : MonoBehaviour
 
     void Update()
     {
-        if (!hablando && cerca && Input.GetKeyDown(KeyCode.E))
+        if (!hablando && cerca && Controles.Pulsado(Accion.Interactuar))
             Iniciar();
-        else if (hablando && Input.GetKeyDown(KeyCode.E))
+        else if (hablando && Controles.Pulsado(Accion.Interactuar))
             Siguiente();
     }
 

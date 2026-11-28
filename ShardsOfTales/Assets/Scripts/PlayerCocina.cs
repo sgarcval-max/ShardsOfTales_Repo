@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerCocina : MonoBehaviour
@@ -14,8 +14,8 @@ public class PlayerCocina : MonoBehaviour
 
     void Update()
     {
-        float h = Input.GetAxisRaw("Horizontal");
-        float v = Input.GetAxisRaw("Vertical");
+        float h = Controles.EjeHorizontal();
+        float v = Controles.EjeVertical();
 
         Vector3 dir = Vector3.ClampMagnitude(new Vector3(h, 0f, v), 1f);
         controller.Move(dir * speed * Time.deltaTime);

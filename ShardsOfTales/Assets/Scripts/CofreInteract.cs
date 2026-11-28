@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using System.Collections;
 
@@ -38,7 +38,7 @@ public class CofreInteract : MonoBehaviour
 
     void Update()
     {
-        if (cerca && !abierto && Input.GetKeyDown(KeyCode.E))
+        if (cerca && !abierto && Controles.Pulsado(Accion.Interactuar))
         {
             if (GameState.tieneLlave)
             {
@@ -49,7 +49,7 @@ public class CofreInteract : MonoBehaviour
             }
             else
             {
-                MostrarTemporal("El cofre está cerrado. Necesitas una llave.");
+                MostrarTemporal("El cofre estï¿½ cerrado. Necesitas una llave.");
             }
         }
     }

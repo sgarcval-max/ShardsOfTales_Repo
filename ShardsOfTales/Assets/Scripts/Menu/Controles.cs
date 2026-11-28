@@ -24,6 +24,19 @@ public static class Controles
     static KeyCode[] principal;
     static KeyCode[] alternativa;
 
+    // La pausa lo pone a true para que el juego no lea teclas mientras está en pausa
+    public static bool Bloqueado;
+
+    public static bool ClicIzquierdo()
+    {
+        return !Bloqueado && Input.GetMouseButtonDown(0);
+    }
+
+    public static string TextoEscrito()
+    {
+        return Bloqueado ? "" : Input.inputString;
+    }
+
     static readonly KeyCode[] porDefectoPrincipal =
     {
         KeyCode.A, KeyCode.D, KeyCode.W, KeyCode.S, KeyCode.Space, KeyCode.E,
@@ -63,6 +76,7 @@ public static class Controles
 
     public static bool Pulsado(Accion a)
     {
+        if (Bloqueado) return false;
         Asegurar();
         KeyCode p = principal[(int)a];
         KeyCode alt = alternativa[(int)a];
@@ -72,6 +86,7 @@ public static class Controles
 
     public static bool Mantenido(Accion a)
     {
+        if (Bloqueado) return false;
         Asegurar();
         KeyCode p = principal[(int)a];
         KeyCode alt = alternativa[(int)a];

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using System.Collections;
 
@@ -32,7 +32,7 @@ public class ObjetoRecogible : MonoBehaviour
 
     string Nombre()
     {
-        return tipo == TipoObjeto.Papel ? "el papel" : "el bolígrafo";
+        return tipo == TipoObjeto.Papel ? "el papel" : "el bolï¿½grafo";
     }
 
     void OnTriggerEnter(Collider other)
@@ -54,7 +54,7 @@ public class ObjetoRecogible : MonoBehaviour
 
     void Update()
     {
-        if (cerca && !recogido && Input.GetKeyDown(KeyCode.E))
+        if (cerca && !recogido && Controles.Pulsado(Accion.Interactuar))
             Recoger();
     }
 
@@ -75,7 +75,7 @@ public class ObjetoRecogible : MonoBehaviour
 
         string mensaje = "Has cogido " + Nombre();
         if (GameState.tienePapel && GameState.tieneBoligrafo)
-            mensaje += ". Ya puedes escribirle al niño sordo.";
+            mensaje += ". Ya puedes escribirle al niï¿½o sordo.";
 
         rutina = StartCoroutine(MostrarMensaje(mensaje));
     }

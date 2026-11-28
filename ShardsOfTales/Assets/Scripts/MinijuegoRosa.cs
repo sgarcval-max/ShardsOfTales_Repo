@@ -259,7 +259,7 @@ public class MinijuegoRosa : MonoBehaviour
         float dt = Time.deltaTime;
 
         // Teclas
-        foreach (char ch in Input.inputString)
+        foreach (char ch in Controles.TextoEscrito())
         {
             if (char.IsLetter(ch)) Intentar(char.ToUpper(ch));
         }

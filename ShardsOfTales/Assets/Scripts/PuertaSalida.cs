@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using System.Collections;
 
@@ -36,7 +36,7 @@ public class PuertaSalida : MonoBehaviour
 
     void Update()
     {
-        if (cerca && Input.GetKeyDown(KeyCode.E))
+        if (cerca && Controles.Pulsado(Accion.Interactuar))
         {
             if (GameState.tienePartitura)
             {
@@ -45,7 +45,7 @@ public class PuertaSalida : MonoBehaviour
             }
             else
             {
-                Mostrar("La puerta está cerrada. Falta la partitura.");
+                Mostrar("La puerta estï¿½ cerrada. Falta la partitura.");
                 if (rutina != null) StopCoroutine(rutina);
                 rutina = StartCoroutine(Ocultar());
             }

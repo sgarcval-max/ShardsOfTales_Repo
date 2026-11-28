@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class EstanteriaInteract : MonoBehaviour
 {
@@ -29,7 +29,7 @@ public class EstanteriaInteract : MonoBehaviour
         bool puede = playerCerca && camara.PuedeEntrarEstanteria();
         avisoInteractuar.SetActive(puede);
 
-        if (puede && Input.GetKeyDown(KeyCode.E))
+        if (puede && Controles.Pulsado(Accion.Interactuar))
         {
             avisoInteractuar.SetActive(false);
             camara.EntrarEstanteria();

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.Events;
 using TMPro;
 
@@ -21,15 +21,15 @@ public class NPCConversacion : MonoBehaviour
 
     public string[] lineas =
     {
-        "¡Bienvenido al castillo de la Bestia! Soy Din Don, el reloj.",
-        "Tenemos un problema: Bella y la Bestia se han peleado, y así no se romperá el maleficio.",
-        "Necesitamos tu ayuda. Ayuda a Lumiere en el comedor y a la señora Potts en la cocina.",
-        "Cuando termines, podrás afrontar el último desafío. ¡El orden no importa!"
+        "ï¿½Bienvenido al castillo de la Bestia! Soy Din Don, el reloj.",
+        "Tenemos un problema: Bella y la Bestia se han peleado, y asï¿½ no se romperï¿½ el maleficio.",
+        "Necesitamos tu ayuda. Ayuda a Lumiere en el comedor y a la seï¿½ora Potts en la cocina.",
+        "Cuando termines, podrï¿½s afrontar el ï¿½ltimo desafï¿½o. ï¿½El orden no importa!"
     };
 
     public string[] lineasDespues =
     {
-        "Recuerda: ayuda a Lumiere en el comedor y a la señora Potts en la cocina."
+        "Recuerda: ayuda a Lumiere en el comedor y a la seï¿½ora Potts en la cocina."
     };
 
     private string[] actual;
@@ -63,9 +63,9 @@ public class NPCConversacion : MonoBehaviour
 
     void Update()
     {
-        if (!hablando && cerca && Input.GetKeyDown(KeyCode.E))
+        if (!hablando && cerca && Controles.Pulsado(Accion.Interactuar))
             Iniciar();
-        else if (hablando && Input.GetKeyDown(KeyCode.E))
+        else if (hablando && Controles.Pulsado(Accion.Interactuar))
             Siguiente();
     }
 

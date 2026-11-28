@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerPlatformer2D : MonoBehaviour
@@ -27,8 +27,8 @@ public class PlayerPlatformer2D : MonoBehaviour
 
     void Update()
     {
-        float h = Input.GetAxisRaw("Horizontal");
-        float v = Input.GetAxisRaw("Vertical");
+        float h = Controles.EjeHorizontal();
+        float v = Controles.EjeVertical();
 
         if (onLadder && v != 0f && h == 0f)
             climbing = true;
@@ -43,7 +43,7 @@ public class PlayerPlatformer2D : MonoBehaviour
         {
             verticalVelocity = v * climbSpeed;
 
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (Controles.Pulsado(Accion.Saltar))
             {
                 climbing = false;
                 verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
@@ -54,7 +54,7 @@ public class PlayerPlatformer2D : MonoBehaviour
             if (controller.isGrounded && verticalVelocity < 0f)
                 verticalVelocity = -2f;
 
-            if (controller.isGrounded && Input.GetKeyDown(KeyCode.Space))
+            if (controller.isGrounded && Controles.Pulsado(Accion.Saltar))
                 verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
 
             verticalVelocity += gravity * Time.deltaTime;

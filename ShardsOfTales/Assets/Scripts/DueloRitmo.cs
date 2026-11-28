@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -71,6 +71,7 @@ public class DueloRitmo : MonoBehaviour
         }
 
         ActualizarUI();
+        PonerEtiquetas();
         StartCoroutine(Secuencia());
     }
 
@@ -83,7 +84,7 @@ public class DueloRitmo : MonoBehaviour
         }
         else
         {
-            Mostrar("El flautista te reta a un duelo musical.\nPulsa A S W D (o las flechas) al ritmo.");
+            Mostrar("El flautista te reta a un duelo musical.\nPulsa las teclas de abajo al ritmo.");
             yield return new WaitForSeconds(3.5f);
         }
 
@@ -149,14 +150,28 @@ public class DueloRitmo : MonoBehaviour
             StartCoroutine(Final(true));
     }
 
+    void PonerEtiquetas()
+    {
+        Accion[] carriles = { Accion.Izquierda, Accion.Abajo, Accion.Arriba, Accion.Derecha };
+        for (int c = 0; c < 4; c++)
+        {
+            TMPro.TMP_Text t = receptores[c].GetComponentInChildren<TMPro.TMP_Text>();
+            if (t == null) continue;
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 18f;
+            t.fontSizeMax = 70f;
+            t.text = Controles.TextoAccion(carriles[c]);
+        }
+    }
+
     bool Pulsada(int c)
     {
         switch (c)
         {
-            case 0: return Input.GetKeyDown(KeyCode.A) || Input.GetKeyDown(KeyCode.LeftArrow);
-            case 1: return Input.GetKeyDown(KeyCode.S) || Input.GetKeyDown(KeyCode.DownArrow);
-            case 2: return Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow);
-            default: return Input.GetKeyDown(KeyCode.D) || Input.GetKeyDown(KeyCode.RightArrow);
+            case 0: return Controles.Pulsado(Accion.Izquierda);
+            case 1: return Controles.Pulsado(Accion.Abajo);
+            case 2: return Controles.Pulsado(Accion.Arriba);
+            default: return Controles.Pulsado(Accion.Derecha);
         }
     }
 
@@ -164,10 +179,10 @@ public class DueloRitmo : MonoBehaviour
     {
         switch (c)
         {
-            case 0: return Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow);
-            case 1: return Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow);
-            case 2: return Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow);
-            default: return Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow);
+            case 0: return Controles.Mantenido(Accion.Izquierda);
+            case 1: return Controles.Mantenido(Accion.Abajo);
+            case 2: return Controles.Mantenido(Accion.Arriba);
+            default: return Controles.Mantenido(Accion.Derecha);
         }
     }
 

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using TMPro;
 using System;
 using System.Collections;
@@ -30,7 +30,7 @@ public class FlautaPlayer : MonoBehaviour
 
         for (int i = 0; i < teclas.Length; i++)
         {
-            if (Input.GetKeyDown(teclas[i]))
+            if (Controles.Pulsado((Accion)((int)Accion.Nota1 + i)))
                 Tocar(i + 1);
         }
     }

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using System.Collections;
 
@@ -19,7 +19,7 @@ public class SalidaEscena : MonoBehaviour
     public int spawnDestino = 0;
     public CondicionSalida condicion = CondicionSalida.Ninguna;
     public string mensajeAviso = "Pulsa E para salir";
-    public string mensajeBloqueado = "No puedes salir todavía";
+    public string mensajeBloqueado = "No puedes salir todavï¿½a";
 
     private bool cerca;
     private Coroutine rutina;
@@ -50,7 +50,7 @@ public class SalidaEscena : MonoBehaviour
 
     void Update()
     {
-        if (!cerca || !Input.GetKeyDown(KeyCode.E)) return;
+        if (!cerca || !Controles.Pulsado(Accion.Interactuar)) return;
 
         if (!CondicionCumplida())
         {
@@ -58,7 +58,7 @@ public class SalidaEscena : MonoBehaviour
         }
         else if (string.IsNullOrEmpty(escenaDestino))
         {
-            MostrarTemporal("Esta sala aún no está construida.");
+            MostrarTemporal("Esta sala aï¿½n no estï¿½ construida.");
         }
         else
         {

@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using System.Collections;
 
@@ -55,7 +55,7 @@ public class RioPartitura : MonoBehaviour
             pasos[i] = BuscarNota(notas[i]);
             if (pasos[i] < 0)
             {
-                Debug.LogError("Nota no válida en la lista: " + notas[i]);
+                Debug.LogError("Nota no vï¿½lida en la lista: " + notas[i]);
                 pasos[i] = 0;
             }
         }
@@ -109,7 +109,7 @@ public class RioPartitura : MonoBehaviour
         Crear(PrimitiveType.Cube, "Orilla_Der",
             new Vector3(derRio + 3f, alturaOrilla - 1.1f, 0f), new Vector3(6f, 2.2f, 2.5f), verdeOrilla);
 
-        // Pentagrama: 5 líneas
+        // Pentagrama: 5 lï¿½neas
         for (int k = 0; k < 5; k++)
         {
             int paso = 2 + 2 * k;
@@ -128,7 +128,7 @@ public class RioPartitura : MonoBehaviour
                 new Color(0.36f, 0.36f, 0.36f));
         }
 
-        // Árboles del fondo
+        // ï¿½rboles del fondo
         System.Random rng = new System.Random(semilla);
         Color[] troncos =
         {
@@ -186,7 +186,7 @@ public class RioPartitura : MonoBehaviour
 
         for (int i = 0; i < teclas.Length; i++)
         {
-            if (Input.GetKeyDown(teclas[i]))
+            if (Controles.Pulsado((Accion)((int)Accion.Nota1 + i)))
             {
                 Tocar(i);
                 break;
@@ -269,7 +269,7 @@ public class RioPartitura : MonoBehaviour
             yield return null;
         }
 
-        textoMensaje.text = "¡La niña ha caído al agua! Vuelve a empezar.";
+        textoMensaje.text = "ï¿½La niï¿½a ha caï¿½do al agua! Vuelve a empezar.";
         textoMensaje.gameObject.SetActive(true);
         yield return new WaitForSeconds(1.4f);
         textoMensaje.gameObject.SetActive(false);
@@ -291,7 +291,7 @@ public class RioPartitura : MonoBehaviour
         terminado = true;
         GameState.ninaCiegaAyudada = true;
 
-        textoMensaje.text = "¡La niña ha cruzado el río sana y salva!";
+        textoMensaje.text = "ï¿½La niï¿½a ha cruzado el rï¿½o sana y salva!";
         textoMensaje.gameObject.SetActive(true);
         yield return new WaitForSeconds(2.5f);
 
