@@ -42,11 +42,12 @@ public class CamaraHub : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape) && !escOcupado &&
-            (modo == Modo.AEstanteria || modo == Modo.Estanteria))
-        {
+        if (!Input.GetKeyDown(KeyCode.Escape) || escOcupado || MenuOpciones.Ocupado) return;
+
+        if (modo == Modo.AEstanteria || modo == Modo.Estanteria)
             SalirEstanteria();
-        }
+        else if (modo == Modo.Juego)
+            Volver();
     }
 
     void LateUpdate()
