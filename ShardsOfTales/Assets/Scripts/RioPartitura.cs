@@ -182,9 +182,18 @@ public class RioPartitura : MonoBehaviour
 
     void Update()
     {
-        if (!GameState.tieneFlauta || ocupada || terminado) return;
+        bool puede = GameState.tieneFlauta && !terminado;
 
-        for (int i = 0; i < teclas.Length; i++)
+        // El sonido sigue a la tecla, aunque la niña esté saltando
+        for (int i = 0; i < nombres.Length; i++)
+        {
+            Accion a = (Accion)((int)Accion.Nota1 + i);
+            GestorNotas.Actualizar(i, puede && Controles.Mantenido(a));
+        }
+
+        if (!puede || ocupada) return;
+
+        for (int i = 0; i < nombres.Length; i++)
         {
             if (Controles.Pulsado((Accion)((int)Accion.Nota1 + i)))
             {

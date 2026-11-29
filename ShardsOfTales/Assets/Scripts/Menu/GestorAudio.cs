@@ -7,14 +7,73 @@ public static class GestorAudio
     public static float VolumenSFX { get { return Ajustes.SFX / 10f; } }
 
     static AudioSource fuente;
+    static AudioSource fuenteNotas;
     static AudioClip[] tonos = new AudioClip[3];
     static float ultimoPitido = -10f;
+
+    static SO_NotasFlauta notas;
+    static bool notasCargadas;
+
+    // Busca el archivo Assets/Resources/NotasFlauta
+    static SO_NotasFlauta Notas
+    {
+        get
+        {
+            if (!notasCargadas)
+            {
+                notas = Resources.Load<SO_NotasFlauta>("NotasFlauta");
+                notasCargadas = true;
+            }
+            return notas;
+        }
+    }
+
+    public static bool HayNotas
+    {
+        get
+        {
+            SO_NotasFlauta n = Notas;
+            return n != null && n.Obtener(2) != null;
+        }
+    }
+
+    // indice: 0 = Do, 1 = Re, 2 = Mi, 3 = Fa, 4 = Sol, 5 = La, 6 = Si
+    public static void TocarNota(int indice)
+    {
+        SO_NotasFlauta n = Notas;
+        if (n == null) return;
+
+        AudioClip clip = n.Obtener(indice);
+        if (clip == null) return;
+
+        Asegurar();
+        float vol = n.volumen * VolumenSFX;
+
+        if (n.unaNotaALaVez)
+        {
+            fuenteNotas.Stop();
+            fuenteNotas.clip = clip;
+            fuenteNotas.volume = vol;
+            fuenteNotas.Play();
+        }
+        else
+        {
+            fuente.PlayOneShot(clip, vol);
+        }
+    }
 
     // canal: 0 = general, 1 = música, 2 = efectos
     public static void PitidoPrueba(int canal)
     {
         if (Time.unscaledTime - ultimoPitido < 0.12f) return;
         ultimoPitido = Time.unscaledTime;
+
+        // Para los efectos, suena una nota de flauta de verdad si ya está configurada
+        if (canal == 2 && HayNotas)
+        {
+            TocarNota(2);
+            return;
+        }
 
         Asegurar();
 
@@ -28,7 +87,7 @@ public static class GestorAudio
         fuente.PlayOneShot(tonos[canal], vol);
     }
 
-    // Para cuando tengas efectos de sonido
+    // Para cualquier otro efecto de sonido
     public static void ReproducirSFX(AudioClip clip)
     {
         if (clip == null) return;
@@ -42,9 +101,14 @@ public static class GestorAudio
 
         GameObject go = new GameObject("GestorAudio");
         UnityEngine.Object.DontDestroyOnLoad(go);
+
         fuente = go.AddComponent<AudioSource>();
         fuente.playOnAwake = false;
         fuente.spatialBlend = 0f;
+
+        fuenteNotas = go.AddComponent<AudioSource>();
+        fuenteNotas.playOnAwake = false;
+        fuenteNotas.spatialBlend = 0f;
     }
 
     static AudioClip CrearTono(float frecuencia, float duracion)
