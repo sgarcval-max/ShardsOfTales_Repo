@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public enum Accion
 {
@@ -24,7 +24,7 @@ public static class Controles
     static KeyCode[] principal;
     static KeyCode[] alternativa;
 
-    // La pausa lo pone a true para que el juego no lea teclas mientras está en pausa
+    // La pausa lo pone a true para que el juego no lea teclas mientras estÃ¡ en pausa
     public static bool Bloqueado;
 
     public static bool ClicIzquierdo()
@@ -104,7 +104,7 @@ public static class Controles
         return (Mantenido(Accion.Arriba) ? 1f : 0f) - (Mantenido(Accion.Abajo) ? 1f : 0f);
     }
 
-    // ---------- Configuración ----------
+    // ---------- ConfiguraciÃ³n ----------
 
     public static KeyCode Obtener(Accion a, bool esAlternativa)
     {
@@ -112,7 +112,7 @@ public static class Controles
         return esAlternativa ? alternativa[(int)a] : principal[(int)a];
     }
 
-    // Devuelve el nombre de otra acción a la que se le ha quitado esa tecla (o null)
+    // Devuelve el nombre de otra acciÃ³n a la que se le ha quitado esa tecla (o null)
     public static string Asignar(Accion a, bool esAlternativa, KeyCode tecla)
     {
         Asegurar();
@@ -180,7 +180,7 @@ public static class Controles
         return nombres[(int)a];
     }
 
-    // La tecla que se enseña en los avisos: la principal, o la alternativa si no hay principal
+    // La tecla que se enseÃ±a en los avisos: la principal, o la alternativa si no hay principal
     public static string TextoAccion(Accion a)
     {
         Asegurar();
@@ -204,13 +204,13 @@ public static class Controles
             case KeyCode.RightArrow: return "Flecha der.";
             case KeyCode.UpArrow: return "Flecha arriba";
             case KeyCode.DownArrow: return "Flecha abajo";
-            case KeyCode.LeftShift: return "Mayús izq.";
-            case KeyCode.RightShift: return "Mayús der.";
+            case KeyCode.LeftShift: return "MayÃºs izq.";
+            case KeyCode.RightShift: return "MayÃºs der.";
             case KeyCode.LeftControl: return "Ctrl izq.";
             case KeyCode.RightControl: return "Ctrl der.";
             case KeyCode.LeftAlt: return "Alt izq.";
             case KeyCode.RightAlt: return "Alt der.";
-            case KeyCode.CapsLock: return "Bloq Mayús";
+            case KeyCode.CapsLock: return "Bloq MayÃºs";
             case KeyCode.Comma: return ",";
             case KeyCode.Period: return ".";
             case KeyCode.Minus: return "-";

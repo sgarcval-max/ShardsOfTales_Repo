@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -126,7 +126,7 @@ public class PausaMenu : MonoBehaviour
         StartCoroutine(Desbloquear());
     }
 
-    // Se espera un momento para que la tecla que cierra la pausa no cuente también en el juego
+    // Se espera un momento para que la tecla que cierra la pausa no cuente tambiÃ©n en el juego
     IEnumerator Desbloquear()
     {
         yield return null;
@@ -151,9 +151,9 @@ public class PausaMenu : MonoBehaviour
         destino = d;
 
         if (d == Destino.Hub)
-            textoConfirmar.text = "¿Volver al hub?\n<size=30>Se perderá el avance del minijuego en curso.</size>";
+            textoConfirmar.text = "Â¿Volver al hub?\n<size=30>Se perderÃ¡ el avance del minijuego en curso.</size>";
         else
-            textoConfirmar.text = "¿Salir del juego?\n<size=30>Todavía no hay partida guardada: se perderá el avance.</size>";
+            textoConfirmar.text = "Â¿Salir del juego?\n<size=30>TodavÃ­a no hay partida guardada: se perderÃ¡ el avance.</size>";
 
         IrAPagina(Pagina.Confirmar, btnNo);
     }
@@ -197,13 +197,13 @@ public class PausaMenu : MonoBehaviour
         paginas[1].SetActive(p == Pagina.Confirmar);
 
         pie.text = p == Pagina.Principal
-            ? "W/S o flechas: moverse   ·   Intro o clic: aceptar   ·   ESC: continuar"
-            : "W/S o flechas: moverse   ·   Intro o clic: aceptar   ·   ESC: cancelar";
+            ? "W/S o flechas: moverse   Â·   Intro o clic: aceptar   Â·   ESC: continuar"
+            : "W/S o flechas: moverse   Â·   Intro o clic: aceptar   Â·   ESC: cancelar";
 
         Seleccionar(seleccionar != null ? seleccionar : primeros[(int)p]);
     }
 
-    // ---------- Construcción del menú ----------
+    // ---------- ConstrucciÃ³n del menÃº ----------
 
     void Construir()
     {
@@ -243,7 +243,7 @@ public class PausaMenu : MonoBehaviour
         paginas[0] = p0.gameObject;
         paginas[1] = p1.gameObject;
 
-        // Página principal
+        // PÃ¡gina principal
         btnContinuar = CrearBoton(p0, "CONTINUAR", new Vector2(0f, 140f), new Vector2(600f, 96f), 44, Reanudar);
         btnOpciones = CrearBoton(p0, "OPCIONES", new Vector2(0f, 20f), new Vector2(600f, 96f), 44, AbrirOpciones);
         btnHub = CrearBoton(p0, "VOLVER AL HUB", new Vector2(0f, -100f), new Vector2(600f, 96f), 44,
@@ -257,11 +257,11 @@ public class PausaMenu : MonoBehaviour
         EstiloUI.NavVertical(btnSalir);
         primeros[0] = btnContinuar;
 
-        // Página de confirmación
+        // PÃ¡gina de confirmaciÃ³n
         textoConfirmar = Texto(p1, "", 52, new Vector2(0f, 110f), new Vector2(700f, 220f),
             TextAlignmentOptions.Center, EstiloUI.Crema);
 
-        btnSi = CrearBoton(p1, "SÍ", new Vector2(0f, -70f), new Vector2(420f, 96f), 44, Confirmar);
+        btnSi = CrearBoton(p1, "SÃ", new Vector2(0f, -70f), new Vector2(420f, 96f), 44, Confirmar);
         btnNo = CrearBoton(p1, "NO", new Vector2(0f, -190f), new Vector2(420f, 96f), 44,
             () => IrAPagina(Pagina.Principal, destino == Destino.Hub ? btnHub : btnSalir));
 

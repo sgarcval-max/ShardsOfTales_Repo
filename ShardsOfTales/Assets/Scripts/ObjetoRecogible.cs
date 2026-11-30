@@ -32,7 +32,7 @@ public class ObjetoRecogible : MonoBehaviour
 
     string Nombre()
     {
-        return tipo == TipoObjeto.Papel ? "el papel" : "el bol�grafo";
+        return tipo == TipoObjeto.Papel ? "el papel" : "el bolígrafo";
     }
 
     void OnTriggerEnter(Collider other)
@@ -75,7 +75,7 @@ public class ObjetoRecogible : MonoBehaviour
 
         string mensaje = "Has cogido " + Nombre();
         if (GameState.tienePapel && GameState.tieneBoligrafo)
-            mensaje += ". Ya puedes escribirle al ni�o sordo.";
+            mensaje += ". Ya puedes escribirle al niño sordo.";
 
         rutina = StartCoroutine(MostrarMensaje(mensaje));
     }

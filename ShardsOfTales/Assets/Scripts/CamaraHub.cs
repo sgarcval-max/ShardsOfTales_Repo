@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public class CamaraHub : MonoBehaviour
 {
@@ -58,7 +58,7 @@ public class CamaraHub : MonoBehaviour
         if (cc != null) cc.enabled = true;
     }
 
-    // Al volver de un nivel sin libro conocido: sin menú, el jugador delante de la estantería
+    // Al volver de un nivel sin libro conocido: sin menÃº, el jugador delante de la estanterÃ­a
     void EmpezarEnJuego()
     {
         ColocarJugadorEnRetorno();
@@ -72,7 +72,7 @@ public class CamaraHub : MonoBehaviour
         transform.rotation = Quaternion.Euler(rotacionJuego);
     }
 
-    // Al volver de un libro: la cámara empieza en la vista de la estantería
+    // Al volver de un libro: la cÃ¡mara empieza en la vista de la estanterÃ­a
     void EmpezarEnEstanteria()
     {
         ColocarJugadorEnRetorno();
@@ -88,7 +88,7 @@ public class CamaraHub : MonoBehaviour
         transform.rotation = puntoEstanteria.rotation;
     }
 
-    // Lo llama la estantería cuando el libro ya se ha cerrado
+    // Lo llama la estanterÃ­a cuando el libro ya se ha cerrado
     public void TerminarLlegada()
     {
         escOcupado = false;

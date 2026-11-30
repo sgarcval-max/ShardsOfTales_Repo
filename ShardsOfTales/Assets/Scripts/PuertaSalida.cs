@@ -45,7 +45,7 @@ public class PuertaSalida : MonoBehaviour
             }
             else
             {
-                Mostrar("La puerta est� cerrada. Falta la partitura.");
+                Mostrar("La puerta está cerrada. Falta la partitura.");
                 if (rutina != null) StopCoroutine(rutina);
                 rutina = StartCoroutine(Ocultar());
             }

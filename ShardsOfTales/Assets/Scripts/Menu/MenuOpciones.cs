@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
@@ -6,7 +6,7 @@ using TMPro;
 using System.Collections;
 using System.Collections.Generic;
 
-// Al pasar el ratón por encima, el elemento queda seleccionado (como con el teclado)
+// Al pasar el ratÃ³n por encima, el elemento queda seleccionado (como con el teclado)
 public class SeleccionarAlHover : MonoBehaviour, IPointerEnterHandler
 {
     public void OnPointerEnter(PointerEventData e)
@@ -16,7 +16,7 @@ public class SeleccionarAlHover : MonoBehaviour, IPointerEnterHandler
     }
 }
 
-// Ilumina el fondo de una fila mientras su elemento está seleccionado
+// Ilumina el fondo de una fila mientras su elemento estÃ¡ seleccionado
 public class FilaResaltada : MonoBehaviour, ISelectHandler, IDeselectHandler
 {
     public Image fondo;
@@ -39,7 +39,7 @@ public class FilaResaltada : MonoBehaviour, ISelectHandler, IDeselectHandler
     }
 }
 
-// Permite cambiar el valor de una opción con izquierda y derecha
+// Permite cambiar el valor de una opciÃ³n con izquierda y derecha
 public class SelectorFila : MonoBehaviour, IMoveHandler
 {
     public System.Action<int> alCambiar;
@@ -66,7 +66,7 @@ public class MenuOpciones : MonoBehaviour
     public static MenuOpciones Instancia;
     static int frameCierre = -10;
 
-    // True mientras el menú está abierto (y el mismo frame en que se cierra)
+    // True mientras el menÃº estÃ¡ abierto (y el mismo frame en que se cierra)
     public static bool Ocupado
     {
         get { return Instancia != null && (Instancia.abierto || Time.frameCount == frameCierre); }
@@ -82,14 +82,14 @@ public class MenuOpciones : MonoBehaviour
         Instancia.Mostrar(alCerrar);
     }
 
-    static readonly string[] titulos = { "OPCIONES", "SONIDO", "CONTROLES", "GRÁFICOS" };
+    static readonly string[] titulos = { "OPCIONES", "SONIDO", "CONTROLES", "GRÃFICOS" };
 
     static readonly string[] pies =
     {
-        "W/S o flechas: moverse   ·   Intro o clic: entrar   ·   ESC: cerrar",
-        "W/S o flechas: elegir   ·   A/D o flechas izq./der.: cambiar volumen   ·   ESC: atrás",
-        "Elige una casilla con Intro o clic y pulsa la tecla nueva   ·   Retroceso: quitar   ·   ESC: atrás",
-        "W/S o flechas: elegir   ·   A/D o flechas izq./der.: cambiar   ·   Intro: siguiente valor   ·   ESC: atrás"
+        "W/S o flechas: moverse   Â·   Intro o clic: entrar   Â·   ESC: cerrar",
+        "W/S o flechas: elegir   Â·   A/D o flechas izq./der.: cambiar volumen   Â·   ESC: atrÃ¡s",
+        "Elige una casilla con Intro o clic y pulsa la tecla nueva   Â·   Retroceso: quitar   Â·   ESC: atrÃ¡s",
+        "W/S o flechas: elegir   Â·   A/D o flechas izq./der.: cambiar   Â·   Intro: siguiente valor   Â·   ESC: atrÃ¡s"
     };
 
     RectTransform raiz;
@@ -233,7 +233,7 @@ public class MenuOpciones : MonoBehaviour
         Seleccionar(seleccionar != null ? seleccionar : primeros[(int)p]);
     }
 
-    // ---------- Construcción del menú ----------
+    // ---------- ConstrucciÃ³n del menÃº ----------
 
     void Construir()
     {
@@ -288,7 +288,7 @@ public class MenuOpciones : MonoBehaviour
             () => IrAPagina(Pagina.Sonido, primeros[(int)Pagina.Sonido]));
         btnControles = CrearBoton(p, "CONTROLES", new Vector2(0f, -30f), new Vector2(620f, 110f), 48,
             () => IrAPagina(Pagina.Controles, primeros[(int)Pagina.Controles]));
-        btnGraficos = CrearBoton(p, "GRÁFICOS", new Vector2(0f, -170f), new Vector2(620f, 110f), 48,
+        btnGraficos = CrearBoton(p, "GRÃFICOS", new Vector2(0f, -170f), new Vector2(620f, 110f), 48,
             () => IrAPagina(Pagina.Graficos, primeros[(int)Pagina.Graficos]));
 
         EstiloUI.NavVertical(btnSonido);
@@ -300,7 +300,7 @@ public class MenuOpciones : MonoBehaviour
 
     void ConstruirSonido(RectTransform p)
     {
-        string[] nombres = { "GENERAL", "MÚSICA", "EFECTOS" };
+        string[] nombres = { "GENERAL", "MÃšSICA", "EFECTOS" };
 
         for (int i = 0; i < 3; i++)
         {
@@ -413,15 +413,15 @@ public class MenuOpciones : MonoBehaviour
     void ConstruirGraficos(RectTransform p)
     {
         Button primero = CrearSelector(p, "Pantalla completa", 180f,
-            () => Ajustes.PantallaCompleta ? "Sí" : "No",
+            () => Ajustes.PantallaCompleta ? "SÃ­" : "No",
             d => Ajustes.SetPantallaCompleta(!Ajustes.PantallaCompleta));
 
-        CrearSelector(p, "Resolución", 80f, Ajustes.TextoResolucion, d => Ajustes.CambiarResolucion(d));
-        CrearSelector(p, "Calidad gráfica", -20f, Ajustes.TextoCalidad, d => Ajustes.CambiarCalidad(d));
-        CrearSelector(p, "Sincronización vertical", -120f,
+        CrearSelector(p, "ResoluciÃ³n", 80f, Ajustes.TextoResolucion, d => Ajustes.CambiarResolucion(d));
+        CrearSelector(p, "Calidad grÃ¡fica", -20f, Ajustes.TextoCalidad, d => Ajustes.CambiarCalidad(d));
+        CrearSelector(p, "SincronizaciÃ³n vertical", -120f,
             () => Ajustes.VSync ? "Activada" : "Desactivada",
             d => Ajustes.SetVSync(!Ajustes.VSync));
-        CrearSelector(p, "Límite de FPS", -220f, Ajustes.TextoFps, d => Ajustes.CambiarFps(d));
+        CrearSelector(p, "LÃ­mite de FPS", -220f, Ajustes.TextoFps, d => Ajustes.CambiarFps(d));
 
         Button reset = CrearBoton(p, "RESTABLECER", new Vector2(0f, -320f), new Vector2(560f, 80f), 34, () =>
         {
@@ -463,7 +463,7 @@ public class MenuOpciones : MonoBehaviour
 
     static string Formato(string v)
     {
-        return "«   " + v + "   »";
+        return "Â«   " + v + "   Â»";
     }
 
     void RefrescarGraficos()
@@ -543,7 +543,7 @@ public class MenuOpciones : MonoBehaviour
         {
             if (Controles.SinTecla((Accion)i))
             {
-                mensaje.text = "Atención: \"" + Controles.NombreAccion((Accion)i) + "\" se ha quedado sin tecla.";
+                mensaje.text = "AtenciÃ³n: \"" + Controles.NombreAccion((Accion)i) + "\" se ha quedado sin tecla.";
                 break;
             }
         }

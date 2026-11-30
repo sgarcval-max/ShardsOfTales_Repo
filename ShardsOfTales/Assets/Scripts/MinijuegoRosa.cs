@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -191,8 +191,8 @@ public class MinijuegoRosa : MonoBehaviour
         panel.SetActive(true);
 
         Reiniciar();
-        textoInfo.text = "La rosa está a salvo";
-        Mostrar("La rosa luce preciosa. ¡Gracias por cuidarla!");
+        textoInfo.text = "La rosa estÃ¡ a salvo";
+        Mostrar("La rosa luce preciosa. Â¡Gracias por cuidarla!");
         yield return new WaitForSeconds(2.5f);
         Ocultar();
 
@@ -215,7 +215,7 @@ public class MinijuegoRosa : MonoBehaviour
 
             Mostrar(primera
                 ? "Pulsa la tecla que lleva cada mosca para derrotarla\nantes de que toque la rosa."
-                : "¡Otra vez! Protege la rosa.");
+                : "Â¡Otra vez! Protege la rosa.");
             yield return new WaitForSeconds(primera ? 3.5f : 1.8f);
             Ocultar();
 
@@ -229,7 +229,7 @@ public class MinijuegoRosa : MonoBehaviour
 
             if (reintentarAlPerder)
             {
-                Mostrar("La rosa se ha marchitado...\n¡Inténtalo de nuevo!");
+                Mostrar("La rosa se ha marchitado...\nÂ¡IntÃ©ntalo de nuevo!");
                 yield return new WaitForSeconds(3f);
                 primera = false;
             }
@@ -247,7 +247,7 @@ public class MinijuegoRosa : MonoBehaviour
         GameState.rosaSalvada = true;
         GameState.bellaBestiaCompletado = true;
         GameState.finalBellaBestiaBueno = true;
-        Mostrar("¡Has salvado la rosa!\nBella y la Bestia hacen las paces y el maleficio se rompe.");
+        Mostrar("Â¡Has salvado la rosa!\nBella y la Bestia hacen las paces y el maleficio se rompe.");
         yield return new WaitForSeconds(5f);
         TransicionLibro.IrA(escenaFinal);
     }
@@ -303,7 +303,7 @@ public class MinijuegoRosa : MonoBehaviour
             m.alaDer.localScale = new Vector3(1f, aleteo, 1f);
         }
 
-        // ¿Ha terminado?
+        // Â¿Ha terminado?
         if (toques >= toquesMaximos)
         {
             victoria = false;
@@ -444,7 +444,7 @@ public class MinijuegoRosa : MonoBehaviour
     void RefrescarHud()
     {
         textoInfo.text = "Moscas derrotadas: " + derrotadas + "/" + totalMoscas +
-                         "     ·     Salud de la rosa: " + (toquesMaximos - toques) + "/" + toquesMaximos;
+                         "     Â·     Salud de la rosa: " + (toquesMaximos - toques) + "/" + toquesMaximos;
     }
 
     void Mostrar(string texto)

@@ -55,7 +55,7 @@ public class RioPartitura : MonoBehaviour
             pasos[i] = BuscarNota(notas[i]);
             if (pasos[i] < 0)
             {
-                Debug.LogError("Nota no v�lida en la lista: " + notas[i]);
+                Debug.LogError("Nota no válida en la lista: " + notas[i]);
                 pasos[i] = 0;
             }
         }
@@ -109,7 +109,7 @@ public class RioPartitura : MonoBehaviour
         Crear(PrimitiveType.Cube, "Orilla_Der",
             new Vector3(derRio + 3f, alturaOrilla - 1.1f, 0f), new Vector3(6f, 2.2f, 2.5f), verdeOrilla);
 
-        // Pentagrama: 5 l�neas
+        // Pentagrama: 5 líneas
         for (int k = 0; k < 5; k++)
         {
             int paso = 2 + 2 * k;
@@ -128,7 +128,7 @@ public class RioPartitura : MonoBehaviour
                 new Color(0.36f, 0.36f, 0.36f));
         }
 
-        // �rboles del fondo
+        // Árboles del fondo
         System.Random rng = new System.Random(semilla);
         Color[] troncos =
         {
@@ -278,7 +278,7 @@ public class RioPartitura : MonoBehaviour
             yield return null;
         }
 
-        textoMensaje.text = "�La ni�a ha ca�do al agua! Vuelve a empezar.";
+        textoMensaje.text = "¡La niña ha caído al agua! Vuelve a empezar.";
         textoMensaje.gameObject.SetActive(true);
         yield return new WaitForSeconds(1.4f);
         textoMensaje.gameObject.SetActive(false);
@@ -300,7 +300,7 @@ public class RioPartitura : MonoBehaviour
         terminado = true;
         GameState.ninaCiegaAyudada = true;
 
-        textoMensaje.text = "�La ni�a ha cruzado el r�o sana y salva!";
+        textoMensaje.text = "¡La niña ha cruzado el río sana y salva!";
         textoMensaje.gameObject.SetActive(true);
         yield return new WaitForSeconds(2.5f);
 

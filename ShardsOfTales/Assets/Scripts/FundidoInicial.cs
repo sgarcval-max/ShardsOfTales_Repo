@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 
@@ -9,7 +9,7 @@ public class FundidoInicial : MonoBehaviour
 
     IEnumerator Start()
     {
-        // Al volver de un nivel ya hay animaci�n de libro: no hace falta el fundido
+        // Al volver de un nivel ya hay animación de libro: no hace falta el fundido
         if (HistorialEscenas.VieneDeUnNivel)
         {
             gameObject.SetActive(false);

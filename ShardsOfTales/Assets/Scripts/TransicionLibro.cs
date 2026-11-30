@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -7,7 +7,7 @@ public class TransicionLibro : MonoBehaviour
 {
     static TransicionLibro instancia;
 
-    // True mientras las p·ginas se cierran, se carga la escena y se abren
+    // True mientras las p√°ginas se cierran, se carga la escena y se abren
     public static bool Ocupada
     {
         get { return instancia != null && instancia.ocupado; }
@@ -64,7 +64,7 @@ public class TransicionLibro : MonoBehaviour
         img.color = ColorPagina;
         img.raycastTarget = false;
 
-        // Rayas que imitan lÌneas de texto
+        // Rayas que imitan l√≠neas de texto
         for (int i = 0; i < 14; i++)
         {
             float y = 0.12f + i * 0.055f;
@@ -148,7 +148,7 @@ public class TransicionLibro : MonoBehaviour
         Aplicar(a);
     }
 
-    // k = 0: p·ginas abiertas (fuera de la pantalla), k = 1: p·ginas cerradas (cubren todo)
+    // k = 0: p√°ginas abiertas (fuera de la pantalla), k = 1: p√°ginas cerradas (cubren todo)
     void Aplicar(float k)
     {
         float d = 1f - k;

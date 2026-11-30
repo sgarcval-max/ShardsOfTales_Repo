@@ -9,19 +9,19 @@ public class NPCNinoSordo : MonoBehaviour
     public PlayerPlatformer2D player;
 
     public string[] lineasSinPapel = {
-        "(El ni�o te mira y mueve los labios, pero no oye nada de lo que le dices.)",
-        "(No hay forma de hablar con �l. Quiz� escribiendo...)",
+        "(El niño te mira y mueve los labios, pero no oye nada de lo que le dices.)",
+        "(No hay forma de hablar con él. Quizá escribiendo...)",
         "(Necesitas papel y algo con que escribir. Tal vez en el pueblo.)"
     };
 
     public string[] lineasAyuda = {
-        "(Le entregas el papel y el bol�grafo.)",
-        "Ni�o: Gracias. Los dem�s ni�os siguieron el camino del bosque, hacia la monta�a.",
-        "(Ya sabes hacia d�nde seguir.)"
+        "(Le entregas el papel y el bolígrafo.)",
+        "Niño: Gracias. Los demás niños siguieron el camino del bosque, hacia la montaña.",
+        "(Ya sabes hacia dónde seguir.)"
     };
 
     public string[] lineasDespues = {
-        "Ni�o: Sigue el camino hacia la monta�a. �Suerte!"
+        "Niño: Sigue el camino hacia la montaña. ¡Suerte!"
     };
 
     private string[] actual;
@@ -97,7 +97,7 @@ public class NPCNinoSordo : MonoBehaviour
         if (actual == lineasAyuda)
         {
             GameState.ninoSordoAyudado = true;
-            Debug.Log("Ni�o sordo ayudado");
+            Debug.Log("Niño sordo ayudado");
         }
 
         if (cerca) avisoInteractuar.SetActive(true);

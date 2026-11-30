@@ -128,10 +128,10 @@ public class MinijuegoVelas : MonoBehaviour
             llamas[i].enabled = i < velasEncendidas;
 
         string t = "Vela " + Mathf.Min(velasEncendidas + 1, velasTotales) + " de " + velasTotales +
-                   "   �   Aciertos: " + aciertos + "/" + aciertosPorVela +
-                   "   �   Fallos: " + fallos + "/" + fallosPorVela;
+                   "   ·   Aciertos: " + aciertos + "/" + aciertosPorVela +
+                   "   ·   Fallos: " + fallos + "/" + fallosPorVela;
         if (velasEncendidas == 0 && ultimaOportunidadUsada)
-            t += "   �   ��ltima oportunidad!";
+            t += "   ·   ¡Última oportunidad!";
         textoInfo.text = t;
     }
 
@@ -177,7 +177,7 @@ public class MinijuegoVelas : MonoBehaviour
         panel.SetActive(true);
         Refrescar();
 
-        Mostrar("Las " + velasTotales + " velas ya est�n encendidas. �Gracias!");
+        Mostrar("Las " + velasTotales + " velas ya están encendidas. ¡Gracias!");
         yield return new WaitForSeconds(2.5f);
         Ocultar();
 
@@ -195,7 +195,7 @@ public class MinijuegoVelas : MonoBehaviour
         panel.SetActive(true);
         Refrescar();
 
-        Mostrar("Pulsa ESPACIO (o haz clic) cuando el c�rculo que se encoge coincida con el c�rculo fijo.");
+        Mostrar("Pulsa ESPACIO (o haz clic) cuando el círculo que se encoge coincida con el círculo fijo.");
         yield return new WaitForSeconds(3f);
         Ocultar();
 
@@ -217,7 +217,7 @@ public class MinijuegoVelas : MonoBehaviour
 
                     if (velasEncendidas < velasTotales)
                     {
-                        Mostrar("�Vela encendida!");
+                        Mostrar("¡Vela encendida!");
                         yield return new WaitForSeconds(0.9f);
                         Ocultar();
                     }
@@ -250,14 +250,14 @@ public class MinijuegoVelas : MonoBehaviour
                             {
                                 ultimaOportunidadUsada = true;
                                 Refrescar();
-                                Mostrar("Se han apagado todas las velas. ��ltima oportunidad!");
+                                Mostrar("Se han apagado todas las velas. ¡Última oportunidad!");
                                 yield return new WaitForSeconds(2.2f);
                                 Ocultar();
                             }
                         }
                         else
                         {
-                            Mostrar("Se ha apagado una vela. �Hay que volver a encenderla!");
+                            Mostrar("Se ha apagado una vela. ¡Hay que volver a encenderla!");
                             yield return new WaitForSeconds(1.6f);
                             Ocultar();
                         }
@@ -269,7 +269,7 @@ public class MinijuegoVelas : MonoBehaviour
 
             if (perdido)
             {
-                Mostrar("�Game over! Las velas se han apagado.\nVuelve a intentarlo.");
+                Mostrar("¡Game over! Las velas se han apagado.\nVuelve a intentarlo.");
                 yield return new WaitForSeconds(2.5f);
                 Ocultar();
                 Reiniciar();
@@ -278,7 +278,7 @@ public class MinijuegoVelas : MonoBehaviour
         }
 
         GameState.velasCompletadas = true;
-        Mostrar("�Las " + velasTotales + " velas est�n encendidas!\nEl comedor luce de lo m�s rom�ntico.");
+        Mostrar("¡Las " + velasTotales + " velas están encendidas!\nEl comedor luce de lo más romántico.");
         yield return new WaitForSeconds(3f);
         Ocultar();
 

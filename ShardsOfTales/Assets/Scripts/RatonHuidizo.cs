@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using System.Collections;
 
 public class RatonHuidizo : MonoBehaviour
@@ -90,7 +90,7 @@ public class RatonHuidizo : MonoBehaviour
 
         float dx = transform.position.x - player.position.x;
 
-        // Quieto por la melodÌa
+        // Quieto por la melod√≠a
         if (tiempoQuieto > 0f)
         {
             tiempoQuieto -= Time.deltaTime;
@@ -138,7 +138,7 @@ public class RatonHuidizo : MonoBehaviour
             return;
         }
 
-        // Cuanto m·s cerca est· el jugador, m·s r·pido huye
+        // Cuanto m√°s cerca est√° el jugador, m√°s r√°pido huye
         float cercania = 1f - dist / radioHuida;
         float vel = Mathf.Lerp(velocidadMin, velocidadMax, cercania);
 

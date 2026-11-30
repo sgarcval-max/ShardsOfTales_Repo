@@ -21,15 +21,15 @@ public class NPCConversacion : MonoBehaviour
 
     public string[] lineas =
     {
-        "�Bienvenido al castillo de la Bestia! Soy Din Don, el reloj.",
-        "Tenemos un problema: Bella y la Bestia se han peleado, y as� no se romper� el maleficio.",
-        "Necesitamos tu ayuda. Ayuda a Lumiere en el comedor y a la se�ora Potts en la cocina.",
-        "Cuando termines, podr�s afrontar el �ltimo desaf�o. �El orden no importa!"
+        "¡Bienvenido al castillo de la Bestia! Soy Din Don, el reloj.",
+        "Tenemos un problema: Bella y la Bestia se han peleado, y así no se romperá el maleficio.",
+        "Necesitamos tu ayuda. Ayuda a Lumiere en el comedor y a la señora Potts en la cocina.",
+        "Cuando termines, podrás afrontar el último desafío. ¡El orden no importa!"
     };
 
     public string[] lineasDespues =
     {
-        "Recuerda: ayuda a Lumiere en el comedor y a la se�ora Potts en la cocina."
+        "Recuerda: ayuda a Lumiere en el comedor y a la señora Potts en la cocina."
     };
 
     private string[] actual;

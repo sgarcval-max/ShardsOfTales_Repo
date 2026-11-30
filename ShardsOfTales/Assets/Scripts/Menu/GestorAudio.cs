@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 
 public static class GestorAudio
 {
@@ -62,13 +62,13 @@ public static class GestorAudio
         }
     }
 
-    // canal: 0 = general, 1 = música, 2 = efectos
+    // canal: 0 = general, 1 = mÃºsica, 2 = efectos
     public static void PitidoPrueba(int canal)
     {
         if (Time.unscaledTime - ultimoPitido < 0.12f) return;
         ultimoPitido = Time.unscaledTime;
 
-        // Para los efectos, suena una nota de flauta de verdad si ya está configurada
+        // Para los efectos, suena una nota de flauta de verdad si ya estÃ¡ configurada
         if (canal == 2 && HayNotas)
         {
             TocarNota(2);

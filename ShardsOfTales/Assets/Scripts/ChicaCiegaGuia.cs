@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
@@ -94,7 +94,7 @@ public class ChicaCiegaGuia : MonoBehaviour
 
     IEnumerator Caida()
     {
-        textoMensaje.text = "¡Se ha caído al agua! Vuelve a empezar.";
+        textoMensaje.text = "Â¡Se ha caÃ­do al agua! Vuelve a empezar.";
         textoMensaje.gameObject.SetActive(true);
         yield return new WaitForSeconds(1.2f);
         transform.position = posInicial;
@@ -105,7 +105,7 @@ public class ChicaCiegaGuia : MonoBehaviour
     {
         terminado = true;
         GameState.ninaCiegaAyudada = true;
-        textoMensaje.text = "¡La niña ha cruzado el río sana y salva!";
+        textoMensaje.text = "Â¡La niÃ±a ha cruzado el rÃ­o sana y salva!";
         textoMensaje.gameObject.SetActive(true);
         yield return new WaitForSeconds(3f);
         TransicionPagina.IrA(escenaSiguiente, true);

@@ -1,10 +1,10 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using System.Collections.Generic;
 
 public static class Ajustes
 {
     public const int VolumenPorDefecto = 8;
-    public static readonly int[] OpcionesFps = { 30, 60, 120, 0 }; // 0 = sin límite
+    public static readonly int[] OpcionesFps = { 30, 60, 120, 0 }; // 0 = sin lÃ­mite
 
     static bool cargado;
     static int general = VolumenPorDefecto;
@@ -66,7 +66,7 @@ public static class Ajustes
     public static int Musica { get { Cargar(); return musica; } }
     public static int SFX { get { Cargar(); return sfx; } }
 
-    // canal: 0 = general, 1 = música, 2 = efectos
+    // canal: 0 = general, 1 = mÃºsica, 2 = efectos
     public static int GetVolumen(int canal)
     {
         Cargar();
@@ -105,7 +105,7 @@ public static class Ajustes
         for (int c = 0; c < 3; c++) SetVolumen(c, VolumenPorDefecto);
     }
 
-    // ---------- Gráficos ----------
+    // ---------- GrÃ¡ficos ----------
 
     public static bool PantallaCompleta { get { Cargar(); return pantallaCompleta; } }
     public static bool VSync { get { Cargar(); return vsync; } }
@@ -200,7 +200,7 @@ public static class Ajustes
     {
         Cargar();
         int f = OpcionesFps[indiceFps];
-        return f <= 0 ? "Sin límite" : f + " FPS";
+        return f <= 0 ? "Sin lÃ­mite" : f + " FPS";
     }
 
     static void AplicarPantalla()

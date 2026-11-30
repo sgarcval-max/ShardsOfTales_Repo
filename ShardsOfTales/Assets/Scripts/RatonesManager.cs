@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using TMPro;
 using System;
 using System.Collections;
@@ -75,7 +75,7 @@ public class RatonesManager : MonoBehaviour
 
         ultimasNotas.Clear();
         if (OnMelodiaCorrecta != null) OnMelodiaCorrecta();
-        MostrarTemporal("¡Melodía correcta!");
+        MostrarTemporal("Â¡MelodÃ­a correcta!");
     }
 
     public int RatonCapturado(RatonHuidizo raton)
@@ -89,7 +89,7 @@ public class RatonesManager : MonoBehaviour
         {
             GameState.ratonesCompletados = true;
             if (rutina != null) StopCoroutine(rutina);
-            textoMensaje.text = "¡Has capturado a todos los ratones!";
+            textoMensaje.text = "Â¡Has capturado a todos los ratones!";
             textoMensaje.gameObject.SetActive(true);
             StartCoroutine(DesaparecenTodos());
         }

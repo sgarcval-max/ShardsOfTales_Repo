@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 
 [CreateAssetMenu(fileName = "NotasFlauta", menuName = "Shards of Tales/Notas de la flauta")]
 public class SO_NotasFlauta : ScriptableObject
@@ -13,7 +13,7 @@ public class SO_NotasFlauta : ScriptableObject
 
     [Range(0f, 1f)] public float volumen = 1f;
 
-    [Tooltip("Si est· marcada, al pulsar una nota nueva las que sigan pulsadas se desvanecen solas. Desm·rcala para poder mantener varias a la vez.")]
+    [Tooltip("Si est√° marcada, al pulsar una nota nueva las que sigan pulsadas se desvanecen solas. Desm√°rcala para poder mantener varias a la vez.")]
     public bool unaNotaALaVez = true;
 
     [Header("Al mantener la tecla")]

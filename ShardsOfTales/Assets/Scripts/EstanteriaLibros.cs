@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using TMPro;
 using System.Collections;
 
@@ -106,7 +106,7 @@ public class EstanteriaLibros : MonoBehaviour
 
         textoLibroAbierto.text = libro.nombreNivel +
             "\n<size=38>" + libro.TextoEstado() + "</size>" +
-            "\n<size=30>Haz clic en el libro para jugar � ESC para cerrar</size>";
+            "\n<size=30>Haz clic en el libro para jugar · ESC para cerrar</size>";
         textoLibroAbierto.gameObject.SetActive(true);
         animando = false;
     }

@@ -1,10 +1,10 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using TMPro;
 
-[CreateAssetMenu(fileName = "EstiloMenu", menuName = "Shards of Tales/Estilo del men˙")]
+[CreateAssetMenu(fileName = "EstiloMenu", menuName = "Shards of Tales/Estilo del men√∫")]
 public class SO_EstiloMenu : ScriptableObject
 {
-    [Header("Im·genes (opcionales: si est·n vacÌas se usan colores lisos)")]
+    [Header("Im√°genes (opcionales: si est√°n vac√≠as se usan colores lisos)")]
     public Sprite spriteFondoPanel;
     public Sprite spriteBoton;
     public Sprite spriteBotonResaltado;

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEditor;
 using System.IO;
 using System.Text;
@@ -39,7 +39,7 @@ public static class MigrarControles
         new[] { "*", "Input.GetKeyDown(KeyCode.E)", "Controles.Pulsado(Accion.Interactuar)" },
         new[] { "*", "Input.GetKeyDown(KeyCode.Space)", "Controles.Pulsado(Accion.Saltar)" },
 
-        // Notas de la flauta (torre, pueblo, r�o)
+        // Notas de la flauta (torre, pueblo, río)
         new[] { "*", "Input.GetKeyDown(teclas[i])", "Controles.Pulsado((Accion)((int)Accion.Nota1 + i))" },
 
         // Duelo: texto de ayuda y letras de los cuadros

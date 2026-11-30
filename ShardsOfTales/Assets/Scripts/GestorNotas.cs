@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class GestorNotas : MonoBehaviour
 {
@@ -6,7 +6,7 @@ public class GestorNotas : MonoBehaviour
 
     static GestorNotas instancia;
 
-    // Se llama cada fotograma, para cada nota, diciendo si su tecla est� pulsada
+    // Se llama cada fotograma, para cada nota, diciendo si su tecla está pulsada
     public static void Actualizar(int indice, bool mantenida)
     {
         if (instancia == null)

@@ -1,4 +1,4 @@
-using UnityEngine;
+Ôªøusing UnityEngine;
 using System.Collections;
 
 public enum LibroNivel
@@ -117,9 +117,9 @@ public class LibroEstanteria : MonoBehaviour
         sello = go.transform;
     }
 
-    // ---------- AnimaciÛn de abrir y cerrar ----------
+    // ---------- Animaci√≥n de abrir y cerrar ----------
 
-    // Para empezar con el libro ya abierto delante de la c·mara (al volver de un nivel)
+    // Para empezar con el libro ya abierto delante de la c√°mara (al volver de un nivel)
     public void PonerAbierto(Vector3 destino)
     {
         bloqueado = true;

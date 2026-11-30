@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
@@ -60,7 +60,7 @@ public class MinijuegoEquilibrio : MonoBehaviour
     {
         if (terminado || reiniciando) return;
 
-        // Viento: se mueve solo y cada vez más rápido
+        // Viento: se mueve solo y cada vez mÃ¡s rÃ¡pido
         fase += Time.deltaTime * velocidadViento * (1f + progreso * 0.8f);
         float ruido = Mathf.PerlinNoise(seed + fase, 0f);
         float normal = Mathf.Clamp((ruido - 0.5f) * 2f * 1.8f, -1f, 1f);
@@ -74,7 +74,7 @@ public class MinijuegoEquilibrio : MonoBehaviour
         x = Mathf.Clamp(x, -maxEq, maxEq);
         indicadorEquilibrio.anchoredPosition = new Vector2(x, 0f);
 
-        // ¿Está dentro de la zona del viento?
+        // Â¿EstÃ¡ dentro de la zona del viento?
         float distancia = Mathf.Abs(x - posViento);
         bool dentro = distancia <= indicadorViento.rect.width / 2f;
         imagenEquilibrio.color = dentro ? colorBien : colorMal;
@@ -91,7 +91,7 @@ public class MinijuegoEquilibrio : MonoBehaviour
             peligro += Time.deltaTime;
         }
 
-        // El niño avanza e se inclina
+        // El niÃ±o avanza e se inclina
         float nx = Mathf.Lerp(xInicio, xFin, Mathf.Clamp01(progreso));
         nino.position = new Vector3(nx, nino.position.y, nino.position.z);
         float inclinacion = Mathf.Clamp01(peligro / tiempoParaCaer) * inclinacionMax * lado;
@@ -107,7 +107,7 @@ public class MinijuegoEquilibrio : MonoBehaviour
     {
         reiniciando = true;
         nino.rotation = Quaternion.Euler(0f, 0f, -90f * lado);
-        textoMensaje.text = "¡El niño ha perdido el equilibrio! Inténtalo de nuevo.";
+        textoMensaje.text = "Â¡El niÃ±o ha perdido el equilibrio! IntÃ©ntalo de nuevo.";
         textoMensaje.gameObject.SetActive(true);
         yield return new WaitForSeconds(1.8f);
         textoMensaje.gameObject.SetActive(false);
@@ -119,7 +119,7 @@ public class MinijuegoEquilibrio : MonoBehaviour
     {
         terminado = true;
         GameState.ninoCojoAyudado = true;
-        textoMensaje.text = "¡El niño ha cruzado el tronco! La cueva está justo delante.";
+        textoMensaje.text = "Â¡El niÃ±o ha cruzado el tronco! La cueva estÃ¡ justo delante.";
         textoMensaje.gameObject.SetActive(true);
         yield return new WaitForSeconds(3f);
         TransicionPagina.IrA(escenaSiguiente, true);

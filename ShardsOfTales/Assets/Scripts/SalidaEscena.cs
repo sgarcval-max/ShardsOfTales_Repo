@@ -19,7 +19,7 @@ public class SalidaEscena : MonoBehaviour
     public int spawnDestino = 0;
     public CondicionSalida condicion = CondicionSalida.Ninguna;
     public string mensajeAviso = "Pulsa E para salir";
-    public string mensajeBloqueado = "No puedes salir todav�a";
+    public string mensajeBloqueado = "No puedes salir todavía";
 
     private bool cerca;
     private Coroutine rutina;
@@ -58,7 +58,7 @@ public class SalidaEscena : MonoBehaviour
         }
         else if (string.IsNullOrEmpty(escenaDestino))
         {
-            MostrarTemporal("Esta sala a�n no est� construida.");
+            MostrarTemporal("Esta sala aún no está construida.");
         }
         else
         {

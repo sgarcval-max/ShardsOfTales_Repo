@@ -1,4 +1,4 @@
-using UnityEngine;
+ï»¿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
@@ -10,7 +10,7 @@ public class MenuPrincipal : MonoBehaviour
     public Button botonOpciones;
     public Button botonSalir;
 
-    // Desmárcala si quieres que los botones conserven la imagen y los colores que tú les pongas
+    // DesmÃ¡rcala si quieres que los botones conserven la imagen y los colores que tÃº les pongas
     public bool usarEstiloAutomatico = true;
 
     private CanvasGroup grupo;

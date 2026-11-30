@@ -49,7 +49,7 @@ public class CofreInteract : MonoBehaviour
             }
             else
             {
-                MostrarTemporal("El cofre est� cerrado. Necesitas una llave.");
+                MostrarTemporal("El cofre está cerrado. Necesitas una llave.");
             }
         }
     }

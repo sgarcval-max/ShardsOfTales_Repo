@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
@@ -63,7 +63,7 @@ public static class EstiloUI
         s.navigation = n;
     }
 
-    // Pone la imagen de bot�n del estilo (si la hay)
+    // Pone la imagen de botón del estilo (si la hay)
     public static void AplicarBoton(Button b, Image img)
     {
         SO_EstiloMenu e = Skin;
