@@ -610,7 +610,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &442059606
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1114,13 +1114,21 @@ MonoBehaviour:
   player: {fileID: 2011721047}
   manager: {fileID: 25132130}
   sprite: {fileID: 654538224}
-  velocidad: 7
+  velocidadMin: 4
+  velocidadMax: 9
   radioHuida: 6
   radioCaptura: 1.3
   radioMelodia: 14
   duracionQuieto: 8
   limiteIzq: -19
   limiteDer: 19
+  alturaSaltoHuida: 0.25
+  frecuenciaSaltoHuida: 16
+  radioEsquina: 2.5
+  radioJugadorEsquina: 3.5
+  duracionEsquive: 0.6
+  velocidadEsquive: 11
+  esperaEntreEsquives: 1.2
   separacionSeguir: 1.1
   velocidadSeguir: 6
   alturaSuelo: 0.2
@@ -1235,13 +1243,21 @@ MonoBehaviour:
   player: {fileID: 2011721047}
   manager: {fileID: 25132130}
   sprite: {fileID: 714894229}
-  velocidad: 7
+  velocidadMin: 4
+  velocidadMax: 9
   radioHuida: 6
   radioCaptura: 1.3
   radioMelodia: 14
   duracionQuieto: 8
   limiteIzq: -19
   limiteDer: 19
+  alturaSaltoHuida: 0.25
+  frecuenciaSaltoHuida: 16
+  radioEsquina: 2.5
+  radioJugadorEsquina: 3.5
+  duracionEsquive: 0.6
+  velocidadEsquive: 11
+  esperaEntreEsquives: 1.2
   separacionSeguir: 1.1
   velocidadSeguir: 6
   alturaSuelo: 0.2
@@ -1620,6 +1636,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SalidaEscena
   textoMensaje: {fileID: 1766451287}
   escenaDestino: SCN_Bosque_00
+  adelante: 1
+  spawnDestino: 0
   condicion: 1
   mensajeAviso: Pulsa E para ir al bosque
   mensajeBloqueado: "A\xFAn quedan ratones por capturar"
@@ -1768,13 +1786,21 @@ MonoBehaviour:
   player: {fileID: 2011721047}
   manager: {fileID: 25132130}
   sprite: {fileID: 1118515750}
-  velocidad: 7
+  velocidadMin: 4
+  velocidadMax: 9
   radioHuida: 6
   radioCaptura: 1.3
   radioMelodia: 14
   duracionQuieto: 8
   limiteIzq: -19
   limiteDer: 19
+  alturaSaltoHuida: 0.25
+  frecuenciaSaltoHuida: 16
+  radioEsquina: 2.5
+  radioJugadorEsquina: 3.5
+  duracionEsquive: 0.6
+  velocidadEsquive: 11
+  esperaEntreEsquives: 1.2
   separacionSeguir: 1.1
   velocidadSeguir: 6
   alturaSuelo: 0.2
@@ -2245,7 +2271,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1511715324
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2828,13 +2854,21 @@ MonoBehaviour:
   player: {fileID: 2011721047}
   manager: {fileID: 25132130}
   sprite: {fileID: 1853955607}
-  velocidad: 7
+  velocidadMin: 4
+  velocidadMax: 9
   radioHuida: 6
   radioCaptura: 1.3
   radioMelodia: 14
   duracionQuieto: 8
   limiteIzq: -19
   limiteDer: 19
+  alturaSaltoHuida: 0.25
+  frecuenciaSaltoHuida: 16
+  radioEsquina: 2.5
+  radioJugadorEsquina: 3.5
+  duracionEsquive: 0.6
+  velocidadEsquive: 11
+  esperaEntreEsquives: 1.2
   separacionSeguir: 1.1
   velocidadSeguir: 6
   alturaSuelo: 0.2
@@ -2859,7 +2893,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1903772226
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3124,13 +3158,21 @@ MonoBehaviour:
   player: {fileID: 2011721047}
   manager: {fileID: 25132130}
   sprite: {fileID: 1947306237}
-  velocidad: 7
+  velocidadMin: 4
+  velocidadMax: 9
   radioHuida: 6
   radioCaptura: 1.3
   radioMelodia: 14
   duracionQuieto: 8
   limiteIzq: -19
   limiteDer: 19
+  alturaSaltoHuida: 0.25
+  frecuenciaSaltoHuida: 16
+  radioEsquina: 2.5
+  radioJugadorEsquina: 3.5
+  duracionEsquive: 0.6
+  velocidadEsquive: 11
+  esperaEntreEsquives: 1.2
   separacionSeguir: 1.1
   velocidadSeguir: 6
   alturaSuelo: 0.2

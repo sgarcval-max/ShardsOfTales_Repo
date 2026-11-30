@@ -1388,8 +1388,8 @@ MonoBehaviour:
   radio: 11
   altura: 5
   velocidadGiro: 12
-  offset: {x: 0, y: 8, z: -8}
-  rotacionJuego: {x: 45, y: 0, z: 0}
+  offset: {x: 0, y: 2.83, z: -3.13}
+  rotacionJuego: {x: 25.7, y: 0, z: 0}
   velocidadTransicion: 2
   velocidadSeguir: 5
   escOcupado: 0
