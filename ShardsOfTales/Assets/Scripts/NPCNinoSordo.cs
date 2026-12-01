@@ -8,19 +8,22 @@ public class NPCNinoSordo : MonoBehaviour
     public GameObject avisoInteractuar;
     public PlayerPlatformer2D player;
 
-    public string[] lineasSinPapel = {
+    public string[] lineasSinPapel =
+    {
         "(El niño te mira y mueve los labios, pero no oye nada de lo que le dices.)",
         "(No hay forma de hablar con él. Quizá escribiendo...)",
         "(Necesitas papel y algo con que escribir. Tal vez en el pueblo.)"
     };
 
-    public string[] lineasAyuda = {
+    public string[] lineasAyuda =
+    {
         "(Le entregas el papel y el bolígrafo.)",
         "Niño: Gracias. Los demás niños siguieron el camino del bosque, hacia la montaña.",
         "(Ya sabes hacia dónde seguir.)"
     };
 
-    public string[] lineasDespues = {
+    public string[] lineasDespues =
+    {
         "Niño: Sigue el camino hacia la montaña. ¡Suerte!"
     };
 
@@ -28,6 +31,7 @@ public class NPCNinoSordo : MonoBehaviour
     private int indice;
     private bool cerca;
     private bool hablando;
+    private MaquinaEscribir maquina;
 
     void Start()
     {
@@ -55,10 +59,20 @@ public class NPCNinoSordo : MonoBehaviour
 
     void Update()
     {
-        if (!hablando && cerca && Controles.Pulsado(Accion.Interactuar))
-            Iniciar();
-        else if (hablando && Controles.Pulsado(Accion.Interactuar))
+        if (!Controles.Pulsado(Accion.Interactuar)) return;
+
+        if (!hablando)
+        {
+            if (cerca) Iniciar();
+        }
+        else if (maquina != null && maquina.Escribiendo)
+        {
+            maquina.Completar();
+        }
+        else
+        {
             Siguiente();
+        }
     }
 
     void Iniciar()
@@ -73,10 +87,12 @@ public class NPCNinoSordo : MonoBehaviour
         else
             actual = lineasSinPapel;
 
-        textoDialogo.text = actual[0];
         panelDialogo.SetActive(true);
         avisoInteractuar.SetActive(false);
         player.enabled = false;
+
+        maquina = MaquinaEscribir.De(textoDialogo);
+        maquina.Escribir(actual[0]);
     }
 
     void Siguiente()
@@ -85,7 +101,7 @@ public class NPCNinoSordo : MonoBehaviour
         if (indice >= actual.Length)
             Terminar();
         else
-            textoDialogo.text = actual[indice];
+            maquina.Escribir(actual[indice]);
     }
 
     void Terminar()
@@ -93,6 +109,9 @@ public class NPCNinoSordo : MonoBehaviour
         hablando = false;
         panelDialogo.SetActive(false);
         player.enabled = true;
+
+        if (actual == lineasSinPapel)
+            GameState.ninoSordoHablado = true;
 
         if (actual == lineasAyuda)
         {

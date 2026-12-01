@@ -7,6 +7,7 @@ public static class GameState
     public static bool tienePapel = false;
     public static bool tieneBoligrafo = false;
     public static bool ninoSordoAyudado = false;
+    public static bool ninoSordoHablado = false;
     public static bool ninaCiegaAyudada = false;
     public static bool ninoCojoAyudado = false;
     public static bool flautistaCompletado = false;

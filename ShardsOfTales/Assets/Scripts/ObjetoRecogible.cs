@@ -21,7 +21,7 @@ public class ObjetoRecogible : MonoBehaviour
     {
         textoMensaje.gameObject.SetActive(false);
 
-        if (YaLoTengo())
+        if (YaLoTengo() || !GameState.ninoSordoHablado)
             gameObject.SetActive(false);
     }
 

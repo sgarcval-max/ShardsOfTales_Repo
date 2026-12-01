@@ -36,6 +36,7 @@ public class NPCConversacion : MonoBehaviour
     private int indice;
     private bool cerca;
     private bool hablando;
+    private MaquinaEscribir maquina;
 
     void Start()
     {
@@ -63,10 +64,20 @@ public class NPCConversacion : MonoBehaviour
 
     void Update()
     {
-        if (!hablando && cerca && Controles.Pulsado(Accion.Interactuar))
-            Iniciar();
-        else if (hablando && Controles.Pulsado(Accion.Interactuar))
+        if (!Controles.Pulsado(Accion.Interactuar)) return;
+
+        if (!hablando)
+        {
+            if (cerca) Iniciar();
+        }
+        else if (maquina != null && maquina.Escribiendo)
+        {
+            maquina.Completar();
+        }
+        else
+        {
             Siguiente();
+        }
     }
 
     bool YaHablado()
@@ -85,10 +96,12 @@ public class NPCConversacion : MonoBehaviour
         indice = 0;
         actual = YaHablado() ? lineasDespues : lineas;
 
-        textoDialogo.text = actual[0];
         panelDialogo.SetActive(true);
         avisoInteractuar.SetActive(false);
         player.enabled = false;
+
+        maquina = MaquinaEscribir.De(textoDialogo);
+        maquina.Escribir(actual[0]);
     }
 
     void Siguiente()
@@ -97,7 +110,7 @@ public class NPCConversacion : MonoBehaviour
         if (indice >= actual.Length)
             Terminar();
         else
-            textoDialogo.text = actual[indice];
+            maquina.Escribir(actual[indice]);
     }
 
     void Terminar()
