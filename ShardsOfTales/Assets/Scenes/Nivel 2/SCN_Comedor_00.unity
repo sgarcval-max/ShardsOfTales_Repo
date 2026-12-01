@@ -3148,6 +3148,10 @@ MonoBehaviour:
     pulso!"
   lineasDespues:
   - "Recuerda: ayuda a Lumiere en el comedor y a la se\xF1ora Potts en la cocina."
+  completadoSi: 1
+  lineasCompletado:
+  - "\xA1Magn\xEDfico! Las seis velas brillan y el comedor luce de lo m\xE1s rom\xE1ntico."
+  - "Merci beaucoup, mon ami. Ahora Bella y la Bestia podr\xE1n cenar a gusto."
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

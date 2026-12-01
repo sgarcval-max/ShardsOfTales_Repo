@@ -9,6 +9,15 @@ public enum AccionFinalConversacion
     BestiaHablada
 }
 
+public enum CondicionCompletado
+{
+    Ninguna,
+    Velas,
+    Cocina,
+    ComedorYCocina,
+    Rosa
+}
+
 public class NPCConversacion : MonoBehaviour
 {
     public GameObject panelDialogo;
@@ -31,6 +40,10 @@ public class NPCConversacion : MonoBehaviour
     {
         "Recuerda: ayuda a Lumiere en el comedor y a la señora Potts en la cocina."
     };
+
+    // Cuando ya se ha completado lo indicado en "Completado Si", dice esto y NO se lanza el evento
+    public CondicionCompletado completadoSi = CondicionCompletado.Ninguna;
+    public string[] lineasCompletado = new string[0];
 
     private string[] actual;
     private int indice;
@@ -90,11 +103,32 @@ public class NPCConversacion : MonoBehaviour
         }
     }
 
+    bool EstaCompletado()
+    {
+        switch (completadoSi)
+        {
+            case CondicionCompletado.Velas: return GameState.velasCompletadas;
+            case CondicionCompletado.Cocina: return GameState.cocinaCompletada;
+            case CondicionCompletado.ComedorYCocina:
+                return GameState.velasCompletadas && GameState.cocinaCompletada;
+            case CondicionCompletado.Rosa: return GameState.rosaSalvada;
+            default: return false;
+        }
+    }
+
+    string[] ElegirLineas()
+    {
+        if (EstaCompletado() && lineasCompletado != null && lineasCompletado.Length > 0)
+            return lineasCompletado;
+
+        return YaHablado() ? lineasDespues : lineas;
+    }
+
     void Iniciar()
     {
         hablando = true;
         indice = 0;
-        actual = YaHablado() ? lineasDespues : lineas;
+        actual = ElegirLineas();
 
         panelDialogo.SetActive(true);
         avisoInteractuar.SetActive(false);
@@ -119,7 +153,9 @@ public class NPCConversacion : MonoBehaviour
         panelDialogo.SetActive(false);
         player.enabled = true;
 
-        if (actual == lineas)
+        bool completado = (actual == lineasCompletado);
+
+        if (!completado && actual == lineas)
         {
             if (alTerminar == AccionFinalConversacion.DinDonHablado)
                 GameState.dinDonHablado = true;
@@ -129,7 +165,8 @@ public class NPCConversacion : MonoBehaviour
 
         if (cerca) avisoInteractuar.SetActive(true);
 
-        if (alAcabarConversacion != null)
+        // Si ya está todo hecho, no se vuelve a abrir el minijuego
+        if (!completado && alAcabarConversacion != null)
             alAcabarConversacion.Invoke();
     }
 }

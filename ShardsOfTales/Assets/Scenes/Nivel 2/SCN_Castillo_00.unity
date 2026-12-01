@@ -451,6 +451,8 @@ MonoBehaviour:
     importa!"
   lineasDespues:
   - "Vigila la rosa, por favor. \xA1No dejes que se marchite!"
+  completadoSi: 0
+  lineasCompletado: []
 --- !u!1 &239272896
 GameObject:
   m_ObjectHideFlags: 0
@@ -2714,6 +2716,10 @@ MonoBehaviour:
     importa!"
   lineasDespues:
   - "Recuerda: ayuda a Lumiere en el comedor y a la se\xF1ora Potts en la cocina."
+  completadoSi: 3
+  lineasCompletado:
+  - "\xA1Lo hab\xE9is conseguido! Lumiere y la se\xF1ora Potts est\xE1n encantados."
+  - "Ahora ve a hablar con la Bestia: te est\xE1 esperando en el castillo."
 --- !u!1 &1908583363
 GameObject:
   m_ObjectHideFlags: 0

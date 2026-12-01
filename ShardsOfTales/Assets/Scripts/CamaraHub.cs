@@ -11,26 +11,46 @@ public class CamaraHub : MonoBehaviour
     public Transform puntoEstanteria;
     public Transform puntoRetorno;
 
+    [Header("Cámara del menú (da vueltas por la sala)")]
     public Vector3 centro = new Vector3(0f, 1.5f, 0f);
     public float radio = 11f;
     public float altura = 5f;
     public float velocidadGiro = 12f;
 
-    public Vector3 offset = new Vector3(0f, 8f, -8f);
-    public Vector3 rotacionJuego = new Vector3(45f, 0f, 0f);
+    [Header("Cámara en tercera persona (se mueve con el ratón)")]
+    public float sensibilidad = 3f;
+    public float distancia = 9f;
+    public float alturaFoco = 1.6f;
+    public float pitchInicial = 30f;
+    public float pitchMin = 5f;
+    public float pitchMax = 70f;
+    public float radioColision = 0.35f;
 
-    public float velocidadTransicion = 2f;
-    public float velocidadSeguir = 5f;
+    [Header("Transiciones")]
+    public float duracionTransicion = 1.2f;
 
     [HideInInspector] public bool escOcupado;
 
     private Modo modo = Modo.Menu;
     private float angulo;
+    private float yaw;
+    private float pitch;
+    private float distanciaActual;
+    private bool cursorBloqueadoAntes;
     private Renderer[] rendersPlayer;
+
+    private float t;
+    private Vector3 desdePos;
+    private Quaternion desdeRot;
+
+    // ---------- Inicio ----------
 
     void Start()
     {
         rendersPlayer = player.GetComponentsInChildren<Renderer>();
+        pitch = pitchInicial;
+        yaw = 0f;
+        distanciaActual = distancia;
 
         if (HistorialEscenas.VieneDeUnNivel)
         {
@@ -43,9 +63,10 @@ public class CamaraHub : MonoBehaviour
         botonVolver.SetActive(false);
         panelMenu.SetActive(true);
 
-        Vector3 p = PosOrbita();
-        transform.position = p;
-        transform.rotation = RotOrbita(p);
+        Vector3 p;
+        Quaternion r;
+        PoseOrbita(out p, out r);
+        transform.SetPositionAndRotation(p, r);
     }
 
     void ColocarJugadorEnRetorno()
@@ -68,8 +89,10 @@ public class CamaraHub : MonoBehaviour
         botonVolver.SetActive(true);
         playerMovement.enabled = true;
 
-        transform.position = player.position + offset;
-        transform.rotation = Quaternion.Euler(rotacionJuego);
+        Vector3 p;
+        Quaternion r;
+        PoseJuego(out p, out r);
+        transform.SetPositionAndRotation(p, r);
     }
 
     // Al volver de un libro: la cámara empieza en la vista de la estantería
@@ -84,8 +107,7 @@ public class CamaraHub : MonoBehaviour
         playerMovement.enabled = false;
         MostrarPlayer(false);
 
-        transform.position = puntoEstanteria.position;
-        transform.rotation = puntoEstanteria.rotation;
+        transform.SetPositionAndRotation(puntoEstanteria.position, puntoEstanteria.rotation);
     }
 
     // Lo llama la estantería cuando el libro ya se ha cerrado
@@ -94,6 +116,14 @@ public class CamaraHub : MonoBehaviour
         escOcupado = false;
         SalirEstanteria();
     }
+
+    void OnDisable()
+    {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
+    }
+
+    // ---------- Cada fotograma ----------
 
     void Update()
     {
@@ -105,22 +135,35 @@ public class CamaraHub : MonoBehaviour
             Volver();
     }
 
+    // El cursor se oculta y se bloquea mientras se juega. Con Alt izquierda se libera.
+    bool CursorBloqueado()
+    {
+        return modo == Modo.Juego && !MenuOpciones.Ocupado && !Input.GetKey(KeyCode.LeftAlt);
+    }
+
     void LateUpdate()
     {
+        bool bloqueado = CursorBloqueado();
+        bool mirar = bloqueado && cursorBloqueadoAntes;
+        cursorBloqueadoAntes = bloqueado;
+
+        Cursor.lockState = bloqueado ? CursorLockMode.Locked : CursorLockMode.None;
+        Cursor.visible = !bloqueado;
+
+        Vector3 p;
+        Quaternion r;
+
         switch (modo)
         {
             case Modo.Menu:
                 angulo += velocidadGiro * Time.deltaTime;
-                Vector3 pm = PosOrbita();
-                transform.position = pm;
-                transform.rotation = RotOrbita(pm);
+                PoseOrbita(out p, out r);
+                transform.SetPositionAndRotation(p, r);
                 break;
 
             case Modo.AJuego:
-                Vector3 posJ = player.position + offset;
-                Quaternion rotJ = Quaternion.Euler(rotacionJuego);
-                Mover(posJ, rotJ, velocidadTransicion);
-                if (Llego(posJ, rotJ))
+                PoseJuego(out p, out r);
+                if (Avanzar(p, r))
                 {
                     modo = Modo.Juego;
                     playerMovement.enabled = true;
@@ -128,14 +171,18 @@ public class CamaraHub : MonoBehaviour
                 break;
 
             case Modo.Juego:
-                Mover(player.position + offset, Quaternion.Euler(rotacionJuego), velocidadSeguir);
+                if (mirar)
+                {
+                    yaw += Input.GetAxis("Mouse X") * sensibilidad;
+                    pitch = Mathf.Clamp(pitch - Input.GetAxis("Mouse Y") * sensibilidad, pitchMin, pitchMax);
+                }
+                PoseJuego(out p, out r);
+                transform.SetPositionAndRotation(p, r);
                 break;
 
             case Modo.AMenu:
-                Vector3 posM = PosOrbita();
-                Quaternion rotM = RotOrbita(posM);
-                Mover(posM, rotM, velocidadTransicion);
-                if (Llego(posM, rotM))
+                PoseOrbita(out p, out r);
+                if (Avanzar(p, r))
                 {
                     modo = Modo.Menu;
                     panelMenu.SetActive(true);
@@ -143,40 +190,71 @@ public class CamaraHub : MonoBehaviour
                 break;
 
             case Modo.AEstanteria:
-                Mover(puntoEstanteria.position, puntoEstanteria.rotation, velocidadTransicion);
-                if (Llego(puntoEstanteria.position, puntoEstanteria.rotation))
+                if (Avanzar(puntoEstanteria.position, puntoEstanteria.rotation))
                     modo = Modo.Estanteria;
                 break;
 
             case Modo.Estanteria:
-                transform.position = puntoEstanteria.position;
-                transform.rotation = puntoEstanteria.rotation;
+                transform.SetPositionAndRotation(puntoEstanteria.position, puntoEstanteria.rotation);
                 break;
         }
     }
 
-    Vector3 PosOrbita()
+    // ---------- Poses de la cámara ----------
+
+    // Cámara que da vueltas por la sala (menú)
+    void PoseOrbita(out Vector3 pos, out Quaternion rot)
     {
         float rad = angulo * Mathf.Deg2Rad;
-        return centro + new Vector3(Mathf.Sin(rad) * radio, altura, Mathf.Cos(rad) * radio);
+        pos = centro + new Vector3(Mathf.Sin(rad) * radio, altura, Mathf.Cos(rad) * radio);
+        rot = Quaternion.LookRotation(centro - pos);
     }
 
-    Quaternion RotOrbita(Vector3 pos)
+    // Cámara en tercera persona, detrás del jugador y sin atravesar paredes
+    void PoseJuego(out Vector3 pos, out Quaternion rot)
     {
-        return Quaternion.LookRotation(centro - pos);
+        Vector3 foco = player.position + Vector3.up * alturaFoco;
+        Quaternion q = Quaternion.Euler(pitch, yaw, 0f);
+        Vector3 haciaCamara = q * Vector3.back;
+
+        float d = distancia;
+        RaycastHit hit;
+        if (Physics.SphereCast(foco, radioColision, haciaCamara, out hit, distancia, ~0,
+                QueryTriggerInteraction.Ignore))
+        {
+            d = Mathf.Max(1.5f, hit.distance);
+        }
+
+        // Si hay una pared, la cámara se acerca de golpe; si se despeja, se aleja poco a poco
+        if (d < distanciaActual) distanciaActual = d;
+        else distanciaActual = Mathf.MoveTowards(distanciaActual, d, 20f * Time.deltaTime);
+
+        pos = foco + haciaCamara * distanciaActual;
+        rot = q;
     }
 
-    void Mover(Vector3 pos, Quaternion rot, float vel)
+    // ---------- Transiciones ----------
+
+    void EmpezarTransicion(Modo nuevo)
     {
-        float t = 1f - Mathf.Exp(-vel * Time.deltaTime);
-        transform.position = Vector3.Lerp(transform.position, pos, t);
-        transform.rotation = Quaternion.Slerp(transform.rotation, rot, t);
+        modo = nuevo;
+        t = 0f;
+        desdePos = transform.position;
+        desdeRot = transform.rotation;
     }
 
-    bool Llego(Vector3 pos, Quaternion rot)
+    // Avanza el viaje hacia una pose. Devuelve true cuando llega. Termina exactamente
+    // en la pose, así que el modo siguiente continúa sin ningún salto.
+    bool Avanzar(Vector3 destinoPos, Quaternion destinoRot)
     {
-        return Vector3.Distance(transform.position, pos) < 0.15f &&
-               Quaternion.Angle(transform.rotation, rot) < 1f;
+        t = Mathf.Min(1f, t + Time.deltaTime / Mathf.Max(0.1f, duracionTransicion));
+        float k = Mathf.SmoothStep(0f, 1f, t);
+
+        transform.SetPositionAndRotation(
+            Vector3.Lerp(desdePos, destinoPos, k),
+            Quaternion.Slerp(desdeRot, destinoRot, k));
+
+        return t >= 1f;
     }
 
     void MostrarPlayer(bool visible)
@@ -185,11 +263,16 @@ public class CamaraHub : MonoBehaviour
             r.enabled = visible;
     }
 
+    // ---------- Acciones (las llaman los botones y otros scripts) ----------
+
     public void Jugar()
     {
         if (modo != Modo.Menu) return;
 
-        modo = Modo.AJuego;
+        yaw = 0f;
+        pitch = pitchInicial;
+
+        EmpezarTransicion(Modo.AJuego);
         panelMenu.SetActive(false);
         botonVolver.SetActive(true);
     }
@@ -198,9 +281,9 @@ public class CamaraHub : MonoBehaviour
     {
         if (modo != Modo.Juego && modo != Modo.AJuego) return;
 
-        modo = Modo.AMenu;
         playerMovement.enabled = false;
         botonVolver.SetActive(false);
+        EmpezarTransicion(Modo.AMenu);
     }
 
     public bool PuedeEntrarEstanteria()
@@ -217,19 +300,19 @@ public class CamaraHub : MonoBehaviour
     {
         if (modo != Modo.Juego) return;
 
-        modo = Modo.AEstanteria;
         playerMovement.enabled = false;
         botonVolver.SetActive(false);
         MostrarPlayer(false);
+        EmpezarTransicion(Modo.AEstanteria);
     }
 
     public void SalirEstanteria()
     {
         if (modo != Modo.AEstanteria && modo != Modo.Estanteria) return;
 
-        modo = Modo.AJuego;
         botonVolver.SetActive(true);
         MostrarPlayer(true);
+        EmpezarTransicion(Modo.AJuego);
     }
 
     public void Salir()

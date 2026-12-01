@@ -1468,10 +1468,14 @@ MonoBehaviour:
   radio: 2.7
   altura: 3.24
   velocidadGiro: 12
-  offset: {x: 0, y: 0.9, z: -1.8}
-  rotacionJuego: {x: 13, y: 0, z: 0}
-  velocidadTransicion: 2
-  velocidadSeguir: 5
+  sensibilidad: 3
+  distancia: 1.98
+  alturaFoco: 0.85
+  pitchInicial: 30
+  pitchMin: 5
+  pitchMax: 70
+  radioColision: 0.35
+  duracionTransicion: 1.2
   escOcupado: 0
 --- !u!1 &453740650 stripped
 GameObject:

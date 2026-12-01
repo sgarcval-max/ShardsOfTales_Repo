@@ -454,6 +454,10 @@ MonoBehaviour:
     en el cazo. \xA1Solo puedes llevar uno cada vez!"
   lineasDespues:
   - "Recuerda: ayuda a Lumiere en el comedor y a la se\xF1ora Potts en la cocina."
+  completadoSi: 2
+  lineasCompletado:
+  - "\xA1Ay, querido! La cena huele de maravilla."
+  - "Gracias a ti, Bella y la Bestia cenar\xE1n como se merecen."
 --- !u!1 &850614527
 GameObject:
   m_ObjectHideFlags: 0

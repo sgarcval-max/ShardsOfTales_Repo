@@ -9,10 +9,12 @@ public class PlayerHubMovement : MonoBehaviour
 
     private CharacterController controller;
     private float verticalVelocity;
+    private Transform camara;
 
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        if (Camera.main != null) camara = Camera.main.transform;
     }
 
     void Update()
@@ -20,15 +22,28 @@ public class PlayerHubMovement : MonoBehaviour
         float h = Controles.EjeHorizontal();
         float v = Controles.EjeVertical();
 
-        Vector3 direction = Vector3.ClampMagnitude(new Vector3(h, 0f, v), 1f);
+        // Las teclas son relativas a hacia dónde mira la cámara
+        Vector3 adelante = Vector3.forward;
+        Vector3 derecha = Vector3.right;
 
-        if (direction.sqrMagnitude > 0.01f)
+        if (camara != null)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(direction);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+            adelante = camara.forward;
+            adelante.y = 0f;
+            if (adelante.sqrMagnitude < 0.0001f) adelante = Vector3.forward;
+            adelante.Normalize();
+            derecha = Vector3.Cross(Vector3.up, adelante);
         }
 
-        Vector3 move = direction * speed;
+        Vector3 direccion = Vector3.ClampMagnitude(adelante * v + derecha * h, 1f);
+
+        if (direccion.sqrMagnitude > 0.01f)
+        {
+            Quaternion destino = Quaternion.LookRotation(direccion);
+            transform.rotation = Quaternion.Slerp(transform.rotation, destino, rotationSpeed * Time.deltaTime);
+        }
+
+        Vector3 move = direccion * speed;
 
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;

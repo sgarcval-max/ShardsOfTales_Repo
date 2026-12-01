@@ -151,7 +151,7 @@ public class PausaMenu : MonoBehaviour
         destino = d;
 
         if (d == Destino.Hub)
-            textoConfirmar.text = "¿Volver al hub?\n<size=30>Se perderá el avance del minijuego en curso.</size>";
+            textoConfirmar.text = "¿Volver al menú?\n<size=30>Se perderá el avance del minijuego en curso.</size>";
         else
             textoConfirmar.text = "¿Salir del juego?\n<size=30>Todavía no hay partida guardada: se perderá el avance.</size>";
 
@@ -246,7 +246,7 @@ public class PausaMenu : MonoBehaviour
         // Página principal
         btnContinuar = CrearBoton(p0, "CONTINUAR", new Vector2(0f, 140f), new Vector2(600f, 96f), 44, Reanudar);
         btnOpciones = CrearBoton(p0, "OPCIONES", new Vector2(0f, 20f), new Vector2(600f, 96f), 44, AbrirOpciones);
-        btnHub = CrearBoton(p0, "VOLVER AL HUB", new Vector2(0f, -100f), new Vector2(600f, 96f), 44,
+        btnHub = CrearBoton(p0, "VOLVER AL MENÚ", new Vector2(0f, -100f), new Vector2(600f, 96f), 44,
             () => PedirConfirmacion(Destino.Hub));
         btnSalir = CrearBoton(p0, "SALIR DEL JUEGO", new Vector2(0f, -220f), new Vector2(600f, 96f), 44,
             () => PedirConfirmacion(Destino.Salir));
