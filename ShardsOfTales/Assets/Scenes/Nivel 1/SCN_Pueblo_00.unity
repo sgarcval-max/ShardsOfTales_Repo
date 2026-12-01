@@ -969,6 +969,57 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &585226869
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 585226871}
+  - component: {fileID: 585226870}
+  m_Layer: 0
+  m_Name: LlegadaPorPuerta
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &585226870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585226869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 910112a1cda288e43a879bd819093974, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LlegadaPorPuerta
+  player: {fileID: 2011721047}
+  posicionesX:
+  - -17
+  - 16
+  miraALaIzquierda: 0001
+  alturaJugador: 1
+  offsetCamara: {x: 0, y: 3, z: -12}
+--- !u!4 &585226871
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 585226869}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &610940668
 GameObject:
   m_ObjectHideFlags: 0
@@ -3640,6 +3691,7 @@ SceneRoots:
   - {fileID: 450350280}
   - {fileID: 288604637}
   - {fileID: 1073338705}
+  - {fileID: 585226871}
   - {fileID: 25132131}
   - {fileID: 51873556}
   - {fileID: 495168067}

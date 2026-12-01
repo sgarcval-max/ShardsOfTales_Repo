@@ -1,17 +1,18 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
 
 public class DueloRitmo : MonoBehaviour
 {
+    public GameObject panelDuelo;
     public RectTransform panelNotas;
     public RectTransform[] receptores;
     public RectTransform barraVida;
     public TMP_Text textoMensaje;
     public TMP_Text textoPuntos;
+    public PlayerPlatformer2D player;
 
     public float bpm = 110f;
     public float tiempoViaje = 1.8f;
@@ -41,8 +42,6 @@ public class DueloRitmo : MonoBehaviour
         public bool resuelta;
     }
 
-    private static bool esReintento;
-
     private List<Nota> notas = new List<Nota>();
     private int siguienteSpawn;
     private float tiempoCancion;
@@ -51,42 +50,34 @@ public class DueloRitmo : MonoBehaviour
     private int aciertos;
     private int fallos;
     private bool jugando;
+    private bool activo;
 
-    void Start()
+    void Awake()
     {
-        vida = vidaInicial;
-
-        float paso = 60f / bpm / 2f;
-        for (int i = 0; i < patron.Length; i++)
-        {
-            char c = patron[i];
-            if (c >= '0' && c <= '3')
-            {
-                Nota n = new Nota();
-                n.carril = c - '0';
-                n.tiempo = i * paso;
-                notas.Add(n);
-                ultimoTiempo = n.tiempo;
-            }
-        }
-
-        ActualizarUI();
-        PonerEtiquetas();
-        StartCoroutine(Secuencia());
+        if (panelDuelo != null) panelDuelo.SetActive(false);
     }
 
-    IEnumerator Secuencia()
+    // Lo llama la conversación con el flautista cuando termina
+    public void Iniciar()
     {
-        if (esReintento)
-        {
-            Mostrar("¡Otra vez!");
-            yield return new WaitForSeconds(1.5f);
-        }
-        else
-        {
-            Mostrar("El flautista te reta a un duelo musical.\nPulsa las teclas de abajo al ritmo.");
-            yield return new WaitForSeconds(3.5f);
-        }
+        if (activo) return;
+        activo = true;
+
+        panelDuelo.SetActive(true);
+        if (player != null) player.enabled = false;
+
+        PonerEtiquetas();
+        StartCoroutine(Partida(true));
+    }
+
+    IEnumerator Partida(bool primera)
+    {
+        Reiniciar();
+
+        Mostrar(primera
+            ? "¡Prepárate!\nPulsa las teclas de abajo al ritmo."
+            : "¡Otra vez!");
+        yield return new WaitForSeconds(primera ? 2.5f : 1.5f);
 
         for (int i = 3; i >= 1; i--)
         {
@@ -102,8 +93,49 @@ public class DueloRitmo : MonoBehaviour
         if (jugando) textoMensaje.gameObject.SetActive(false);
     }
 
+    void Reiniciar()
+    {
+        LimpiarNotas();
+        ConstruirNotas();
+
+        siguienteSpawn = 0;
+        vida = vidaInicial;
+        aciertos = 0;
+        fallos = 0;
+        ActualizarUI();
+    }
+
+    void ConstruirNotas()
+    {
+        notas.Clear();
+        ultimoTiempo = 0f;
+
+        float paso = 60f / bpm / 2f;
+        for (int i = 0; i < patron.Length; i++)
+        {
+            char c = patron[i];
+            if (c >= '0' && c <= '3')
+            {
+                Nota n = new Nota();
+                n.carril = c - '0';
+                n.tiempo = i * paso;
+                notas.Add(n);
+                ultimoTiempo = n.tiempo;
+            }
+        }
+    }
+
+    void LimpiarNotas()
+    {
+        foreach (Nota n in notas)
+            if (n.rt != null) Destroy(n.rt.gameObject);
+        notas.Clear();
+    }
+
     void Update()
     {
+        if (!activo) return;
+
         for (int c = 0; c < 4; c++)
         {
             Color col = colorCarril[c];
@@ -150,39 +182,39 @@ public class DueloRitmo : MonoBehaviour
             StartCoroutine(Final(true));
     }
 
-    void PonerEtiquetas()
+    Accion AccionCarril(int c)
     {
-        Accion[] carriles = { Accion.Izquierda, Accion.Abajo, Accion.Arriba, Accion.Derecha };
-        for (int c = 0; c < 4; c++)
+        switch (c)
         {
-            TMPro.TMP_Text t = receptores[c].GetComponentInChildren<TMPro.TMP_Text>();
-            if (t == null) continue;
-            t.enableAutoSizing = true;
-            t.fontSizeMin = 18f;
-            t.fontSizeMax = 70f;
-            t.text = Controles.TextoAccion(carriles[c]);
+            case 0: return Accion.Izquierda;
+            case 1: return Accion.Abajo;
+            case 2: return Accion.Arriba;
+            default: return Accion.Derecha;
         }
     }
 
     bool Pulsada(int c)
     {
-        switch (c)
-        {
-            case 0: return Controles.Pulsado(Accion.Izquierda);
-            case 1: return Controles.Pulsado(Accion.Abajo);
-            case 2: return Controles.Pulsado(Accion.Arriba);
-            default: return Controles.Pulsado(Accion.Derecha);
-        }
+        return Controles.Pulsado(AccionCarril(c));
     }
 
     bool Mantenida(int c)
     {
-        switch (c)
+        return Controles.Mantenido(AccionCarril(c));
+    }
+
+    // Las letras de los cuadros de abajo muestran las teclas que haya elegido el jugador
+    void PonerEtiquetas()
+    {
+        for (int c = 0; c < 4; c++)
         {
-            case 0: return Controles.Mantenido(Accion.Izquierda);
-            case 1: return Controles.Mantenido(Accion.Abajo);
-            case 2: return Controles.Mantenido(Accion.Arriba);
-            default: return Controles.Mantenido(Accion.Derecha);
+            TMP_Text t = receptores[c].GetComponentInChildren<TMP_Text>(true);
+            if (t == null) continue;
+
+            t.enableAutoSizing = true;
+            t.fontSizeMin = 18f;
+            t.fontSizeMax = 70f;
+            t.text = Controles.TextoAccion(AccionCarril(c));
         }
     }
 
@@ -252,16 +284,18 @@ public class DueloRitmo : MonoBehaviour
         textoMensaje.gameObject.SetActive(true);
     }
 
+    void Ocultar()
+    {
+        textoMensaje.gameObject.SetActive(false);
+    }
+
     IEnumerator Final(bool bueno)
     {
         jugando = false;
-
-        foreach (Nota n in notas)
-            if (n.rt != null) Destroy(n.rt.gameObject);
+        LimpiarNotas();
 
         if (bueno)
         {
-            esReintento = false;
             GameState.flautistaCompletado = true;
             GameState.finalFlautistaBueno = true;
 
@@ -271,11 +305,27 @@ public class DueloRitmo : MonoBehaviour
         }
         else
         {
-            esReintento = true;
+            Mostrar("¡Has fallado!\nEl flautista se ríe de ti...");
+            yield return new WaitForSeconds(2f);
+            Ocultar();
 
-            Mostrar("El flautista se ríe de ti...\n¡Inténtalo otra vez!");
-            yield return new WaitForSeconds(3f);
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            PanelDerrota.Mostrar(
+                "HAS PERDIDO",
+                "El flautista se marcha con todos los niños...\n(Final malo)",
+                () => StartCoroutine(Partida(false)),
+                IrAlMenu);
         }
+    }
+
+    // El jugador se rinde: el libro queda con el final malo (si no lo había completado ya)
+    void IrAlMenu()
+    {
+        if (!GameState.flautistaCompletado)
+        {
+            GameState.flautistaCompletado = true;
+            GameState.finalFlautistaBueno = false;
+        }
+
+        TransicionLibro.IrA(escenaFinal);
     }
 }
