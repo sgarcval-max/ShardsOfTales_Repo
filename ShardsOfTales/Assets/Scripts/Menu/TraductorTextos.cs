@@ -62,23 +62,41 @@ public class TraductorTextos : MonoBehaviour
 
     string Procesar(string texto)
     {
-        string r = Idioma.Traducir(texto);
-
-        // La tecla de interactuar que haya elegido el jugador
         string interactuar = Controles.TextoAccion(Accion.Interactuar);
+        string interactuarEn = Idioma.EnIngles(interactuar);
+
+        string saltar = Controles.TextoAccion(Accion.Saltar).ToUpper();
+        string saltarEn = Idioma.EnIngles(Controles.TextoAccion(Accion.Saltar)).ToUpper();
+
+        // 1. Volvemos a la tecla de fábrica, para poder traducir
         if (interactuar != "E")
         {
-            string nombre = Idioma.T(interactuar);
+            texto = texto.Replace("Pulsa " + interactuar + " ", "Pulsa E ")
+                         .Replace("Press " + interactuarEn + " ", "Press E ");
+        }
+
+        if (saltar != "ESPACIO")
+        {
+            texto = texto.Replace("Pulsa " + saltar, "Pulsa ESPACIO")
+                         .Replace("Press " + saltarEn, "Press SPACE");
+        }
+
+        // 2. Traducimos
+        string r = Idioma.Traducir(texto);
+
+        // 3. Ponemos la tecla que haya elegido el jugador
+        if (interactuar != "E")
+        {
+            string nombre = Idioma.EsIngles ? interactuarEn : interactuar;
             r = r.Replace("Pulsa E ", "Pulsa " + nombre + " ")
                  .Replace("Press E ", "Press " + nombre + " ");
         }
 
-        // La tecla de saltar (en el minijuego de las velas)
-        string saltar = Idioma.T(Controles.TextoAccion(Accion.Saltar)).ToUpper();
-        if (saltar != "ESPACIO" && saltar != "SPACE")
+        if (saltar != "ESPACIO")
         {
-            r = r.Replace("Pulsa ESPACIO", "Pulsa " + saltar)
-                 .Replace("Press SPACE", "Press " + saltar);
+            string nombre = Idioma.EsIngles ? saltarEn : saltar;
+            r = r.Replace("Pulsa ESPACIO", "Pulsa " + nombre)
+                 .Replace("Press SPACE", "Press " + nombre);
         }
 
         return r;

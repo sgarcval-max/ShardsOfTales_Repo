@@ -50,6 +50,14 @@ public static class Idioma
         if (AlCambiar != null) AlCambiar();
     }
 
+    // El texto en inglés, sin importar el idioma actual
+    public static string EnIngles(string texto)
+    {
+        Cargar();
+        if (string.IsNullOrEmpty(texto)) return texto;
+        return Traducir(texto, true);
+    }
+
     public static void Alternar()
     {
         Establecer(Actual == Lengua.Ingles ? Lengua.Espanol : Lengua.Ingles);
@@ -62,7 +70,11 @@ public static class Idioma
 
         actual = PlayerPrefs.GetInt("idioma", 0) == 1 ? Lengua.Ingles : Lengua.Espanol;
 
-        foreach (string[] par in Traducciones.Pares)
+        List<string[]> todos = new List<string[]>();
+        todos.AddRange(Traducciones.Pares);
+        todos.AddRange(TraduccionesJuego.Pares);
+
+        foreach (string[] par in todos)
         {
             string es = par[0];
             string en = par[1];
