@@ -366,7 +366,9 @@ MonoBehaviour:
   reduccionPorAcierto: 14
   tolerancia: 28
   reduccionTolerancia: 5
-  duracionAnillo: 1.8
+  duracionMin: 0.6
+  duracionMax: 3
+  variarCurva: 1
   centroRueda: {x: 0, y: -200}
   centroCandelabro: {x: 0, y: 170}
 --- !u!4 &211330442

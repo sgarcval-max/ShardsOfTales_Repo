@@ -19,7 +19,14 @@ public class MinijuegoVelas : MonoBehaviour
     public float reduccionPorAcierto = 14f;
     public float tolerancia = 28f;
     public float reduccionTolerancia = 5f;
-    public float duracionAnillo = 1.8f;
+    // Velocidad de cada ronda: se elige al azar entre estos dos valores (segundos que tarda el círculo)
+    public float duracionMin = 1.2f;
+    public float duracionMax = 2.4f;
+
+    // Si está marcada, además cada ronda se mueve de una forma distinta (constante, acelerando o frenando)
+    public bool variarCurva = true;
+
+    private float ultimaDuracion = -1f;
 
     public Vector2 centroRueda = new Vector2(0f, -200f);
     public Vector2 centroCandelabro = new Vector2(0f, 170f);
@@ -287,14 +294,43 @@ public class MinijuegoVelas : MonoBehaviour
         activo = false;
     }
 
+    float ElegirDuracion()
+    {
+        float d = Random.Range(duracionMin, duracionMax);
+
+        // Evita que dos rondas seguidas tengan casi la misma velocidad
+        for (int i = 0; i < 6 && Mathf.Abs(d - ultimaDuracion) < 0.35f; i++)
+            d = Random.Range(duracionMin, duracionMax);
+
+        ultimaDuracion = d;
+        return d;
+    }
+
+    static float Curva(float t, int tipo)
+    {
+        switch (tipo)
+        {
+            case 1: return Mathf.Pow(t, 1.4f);              // empieza lento y acelera
+            case 2: return 1f - Mathf.Pow(1f - t, 1.4f);    // empieza rápido y frena
+            default: return t;                               // velocidad constante
+        }
+    }
+
     IEnumerator Intento()
     {
         float objetivo = Mathf.Max(60f, diametroObjetivo - reduccionPorAcierto * aciertos);
         float tol = Mathf.Max(12f, tolerancia - reduccionTolerancia * aciertos);
 
+        float duracion = ElegirDuracion();
+        int curva = variarCurva ? Random.Range(0, 3) : 0;
+
+        // Más rápido = más anaranjado, más lento = más amarillo
+        float lentitud = Mathf.InverseLerp(duracionMin, duracionMax, duracion);
+        Color colorMovil = Color.Lerp(new Color(1f, 0.5f, 0.2f), new Color(1f, 0.95f, 0.45f), lentitud);
+
         anilloObjetivo.rectTransform.sizeDelta = new Vector2(objetivo, objetivo);
         anilloObjetivo.color = Color.white;
-        anilloMovil.color = new Color(1f, 0.9f, 0.4f);
+        anilloMovil.color = colorMovil;
         anilloObjetivo.gameObject.SetActive(true);
         anilloMovil.gameObject.SetActive(true);
 
@@ -303,8 +339,8 @@ public class MinijuegoVelas : MonoBehaviour
 
         while (t < 1f)
         {
-            t += Time.deltaTime / duracionAnillo;
-            float d = Mathf.Lerp(diametroInicial, 0f, Mathf.Clamp01(t));
+            t += Time.deltaTime / duracion;
+            float d = Mathf.Lerp(diametroInicial, 0f, Curva(Mathf.Clamp01(t), curva));
             anilloMovil.rectTransform.sizeDelta = new Vector2(d, d);
 
             if (Controles.Pulsado(Accion.Saltar) || Controles.ClicIzquierdo())

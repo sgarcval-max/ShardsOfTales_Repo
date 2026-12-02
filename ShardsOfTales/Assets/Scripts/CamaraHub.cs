@@ -127,7 +127,7 @@ public class CamaraHub : MonoBehaviour
 
     void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape) || escOcupado || MenuOpciones.Ocupado) return;
+        if (!Input.GetKeyDown(KeyCode.Escape) || escOcupado || MenuOpciones.Ocupado || SalirJuego.Ocupado) return;
 
         if (modo == Modo.AEstanteria || modo == Modo.Estanteria)
             SalirEstanteria();
@@ -317,7 +317,6 @@ public class CamaraHub : MonoBehaviour
 
     public void Salir()
     {
-        Debug.Log("Salir del juego");
-        Application.Quit();
+        SalirJuego.Preguntar();
     }
 }

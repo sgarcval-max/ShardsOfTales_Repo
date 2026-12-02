@@ -62,7 +62,7 @@ public class MenuPrincipal : MonoBehaviour
 
     void Update()
     {
-        if (MenuOpciones.Ocupado || EventSystem.current == null) return;
+        if (MenuOpciones.Ocupado || SalirJuego.Ocupado || EventSystem.current == null) return;
 
         if (EventSystem.current.currentSelectedGameObject == null && TeclaDeMenu())
             EventSystem.current.SetSelectedGameObject(botonJugar.gameObject);

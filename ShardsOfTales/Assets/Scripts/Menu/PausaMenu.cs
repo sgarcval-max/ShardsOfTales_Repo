@@ -69,7 +69,7 @@ public class PausaMenu : MonoBehaviour
 
     void Update()
     {
-        if (cambiandoEscena || MenuOpciones.Ocupado) return;
+        if (cambiandoEscena || MenuOpciones.Ocupado || SalirJuego.Ocupado) return;
 
         if (Input.GetKeyDown(KeyCode.Escape))
         {
@@ -168,12 +168,7 @@ public class PausaMenu : MonoBehaviour
         }
         else
         {
-            Time.timeScale = 1f;
-#if UNITY_EDITOR
-            UnityEditor.EditorApplication.isPlaying = false;
-#else
-            Application.Quit();
-#endif
+            SalirJuego.Salir();
         }
     }
 
