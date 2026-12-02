@@ -29,7 +29,7 @@ public class MaquinaEscribir : MonoBehaviour
     {
         if (rutina != null) StopCoroutine(rutina);
 
-        texto.text = contenido;
+        texto.text = Idioma.T(contenido);
         texto.maxVisibleCharacters = 0;
         rutina = StartCoroutine(Rutina());
     }

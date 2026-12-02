@@ -99,7 +99,7 @@ public class MenuOpciones : MonoBehaviour
     TMP_Text pie;
     TMP_Text mensaje;
 
-    Button btnSonido, btnControles, btnGraficos;
+    Button btnSonido, btnControles, btnGraficos, btnIdioma;
     Slider[] sliders = new Slider[3];
     TMP_Text[] textosVol = new TMP_Text[3];
     Button[,] botonesControl;
@@ -295,7 +295,29 @@ public class MenuOpciones : MonoBehaviour
         EstiloUI.NavVertical(btnControles);
         EstiloUI.NavVertical(btnGraficos);
 
+        btnIdioma = CrearBoton(p, TextoIdioma(), new Vector2(0f, -310f), new Vector2(620f, 110f), 44,
+            () => Idioma.Alternar());
+        EstiloUI.NavVertical(btnIdioma);
+
+        SelectorFila selIdioma = btnIdioma.gameObject.AddComponent<SelectorFila>();
+        selIdioma.alCambiar = d => Idioma.Alternar();
+
+        Idioma.AlCambiar += RefrescarBotonIdioma;
+
         primeros[(int)Pagina.Principal] = btnSonido;
+    }
+
+    static string TextoIdioma()
+    {
+        return Idioma.EsIngles ? "LANGUAGE: ENGLISH" : "IDIOMA: ESPAÑOL";
+    }
+
+    void RefrescarBotonIdioma()
+    {
+        if (btnIdioma == null) return;
+
+        TMP_Text t = btnIdioma.GetComponentInChildren<TMP_Text>();
+        if (t != null) t.text = TextoIdioma();
     }
 
     void ConstruirSonido(RectTransform p)
