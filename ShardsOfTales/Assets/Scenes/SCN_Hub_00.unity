@@ -406,13 +406,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 196121815}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.285, y: 1.9, z: 6.66}
+  m_LocalRotation: {x: 0.7058716, y: 0, z: 0, w: 0.70833987}
+  m_LocalPosition: {x: 0, y: 0.88, z: -4.73}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_Father: {fileID: 1773798760}
+  m_LocalEulerAnglesHint: {x: 89.8, y: 0, z: 0}
 --- !u!1 &202943858
 GameObject:
   m_ObjectHideFlags: 0
@@ -1035,8 +1035,8 @@ RectTransform:
   m_GameObject: {fileID: 352475610}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.23, y: 1.23, z: 1.23}
+  m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1243532761}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1369,7 +1369,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 100
-  field of view: 60
+  field of view: 70
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -1463,19 +1463,23 @@ MonoBehaviour:
   panelMenu: {fileID: 1262400135}
   botonVolver: {fileID: 668963184}
   puntoEstanteria: {fileID: 202943859}
+  puntoCamaraLibro: {fileID: 2094661609}
   puntoRetorno: {fileID: 16835305}
   centro: {x: 0, y: 1.5, z: 0}
-  radio: 2.7
+  radio: 2.22
   altura: 3.24
   velocidadGiro: 12
   sensibilidad: 3
-  distancia: 1.98
-  alturaFoco: 0.85
-  pitchInicial: 30
-  pitchMin: 5
-  pitchMax: 70
-  radioColision: 0.35
+  alturaOjos: 0.7
+  limiteVertical: 80
+  balanceoActivado: 1
+  amplitudVertical: 0.05
+  amplitudLateral: 0.035
+  pasosPorSegundo: 1.8
+  inclinacion: 0.4
+  velocidadReferencia: 5
   duracionTransicion: 1.2
+  duracionVistaLibro: 0.9
   escOcupado: 0
 --- !u!1 &453740650 stripped
 GameObject:
@@ -4384,8 +4388,8 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -7029948723529949830, guid: d486e2628f7d75240a20f863b437bc79, type: 3}
   m_PrefabInstance: {fileID: 1572318354}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &1474641671
-MeshCollider:
+--- !u!65 &1474641675
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -4402,10 +4406,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 1
-  m_CookingOptions: 30
-  m_Mesh: {fileID: -462981019419857548, guid: d486e2628f7d75240a20f863b437bc79, type: 3}
+  serializedVersion: 3
+  m_Size: {x: 0.019999998, y: 0.019999996, z: 0.008345317}
+  m_Center: {x: 0, y: -4.1451734e-11, z: -0.0041726683}
 --- !u!1 &1475791907
 GameObject:
   m_ObjectHideFlags: 0
@@ -4794,7 +4797,7 @@ PrefabInstance:
       addedObject: {fileID: 1314173376}
     - targetCorrespondingSourceObject: {fileID: -7029948723529949830, guid: d486e2628f7d75240a20f863b437bc79, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1474641671}
+      addedObject: {fileID: 1474641675}
   m_SourcePrefab: {fileID: 100100000, guid: d486e2628f7d75240a20f863b437bc79, type: 3}
 --- !u!1 &1677719339
 GameObject:
@@ -4830,7 +4833,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHubMovement
   speed: 2
   gravity: -20
-  rotationSpeed: 10
 --- !u!143 &1677719341
 CharacterController:
   m_ObjectHideFlags: 0
@@ -5156,6 +5158,7 @@ Transform:
   - {fileID: 1715185323}
   - {fileID: 602781111}
   - {fileID: 1460540799}
+  - {fileID: 196121816}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1773798761
@@ -5420,6 +5423,37 @@ MeshCollider:
   m_Convex: 1
   m_CookingOptions: 30
   m_Mesh: {fileID: -2005475787124032521, guid: d486e2628f7d75240a20f863b437bc79, type: 3}
+--- !u!1 &2094661608
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2094661609}
+  m_Layer: 0
+  m_Name: Camara_Libro
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2094661609
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2094661608}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.71453375, y: 0, z: 0, w: 0.699601}
+  m_LocalPosition: {x: -0.285, y: 2.199, z: 3.177}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 91.21, y: 0, z: 0}
 --- !u!1 &2095422578 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8391222552659086748, guid: d486e2628f7d75240a20f863b437bc79, type: 3}
@@ -5522,7 +5556,7 @@ SceneRoots:
   - {fileID: 1773798760}
   - {fileID: 16835305}
   - {fileID: 202943859}
-  - {fileID: 196121816}
+  - {fileID: 2094661609}
   - {fileID: 1185140998}
   - {fileID: 328866487}
   - {fileID: 461806851}

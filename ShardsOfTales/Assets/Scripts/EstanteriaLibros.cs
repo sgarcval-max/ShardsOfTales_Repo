@@ -41,11 +41,13 @@ public class EstanteriaLibros : MonoBehaviour
             yield break;
         }
 
-        libro.PonerAbierto(puntoLibro.position);
+        libro.PonerAbierto(puntoLibro.position, puntoLibro.rotation);
 
         while (TransicionLibro.Ocupada) yield return null;
         yield return new WaitForSeconds(0.5f);
 
+        // La cámara baja a la estantería mientras el libro se cierra
+        camara.VerEstanteria();
         yield return libro.Cerrar();
 
         animando = false;
@@ -102,7 +104,9 @@ public class EstanteriaLibros : MonoBehaviour
         libro.resaltado = false;
         actual = null;
 
-        yield return StartCoroutine(libro.Abrir(puntoLibro.position));
+        // La cámara viaja a ver el libro desde arriba a la vez que el libro se abre
+        camara.VerLibro();
+        yield return StartCoroutine(libro.Abrir(puntoLibro.position, puntoLibro.rotation));
 
         textoLibroAbierto.text = libro.nombreNivel +
             "\n<size=38>" + libro.TextoEstado() + "</size>" +
@@ -116,6 +120,8 @@ public class EstanteriaLibros : MonoBehaviour
         animando = true;
         textoLibroAbierto.gameObject.SetActive(false);
 
+        // La cámara vuelve a su punto normal mientras el libro vuelve a la balda
+        camara.VerEstanteria();
         yield return StartCoroutine(abierto.Cerrar());
 
         abierto = null;

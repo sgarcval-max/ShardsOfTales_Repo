@@ -119,21 +119,26 @@ public class LibroEstanteria : MonoBehaviour
 
     // ---------- Animación de abrir y cerrar ----------
 
-    // Para empezar con el libro ya abierto delante de la cámara (al volver de un nivel)
-    public void PonerAbierto(Vector3 destino)
+    // Para empezar con el libro ya abierto (al volver de un nivel)
+    public void PonerAbierto(Vector3 destinoPos, Quaternion destinoRot)
     {
         bloqueado = true;
-        transform.position = destino;
+        transform.SetPositionAndRotation(destinoPos, destinoRot);
         transform.localScale = new Vector3(escalaBase.x * escalaAbierto, escalaBase.y, escalaBase.z);
         rend.material.color = colorPaginas;
     }
 
-    public IEnumerator Abrir(Vector3 destino)
+    public IEnumerator Abrir(Vector3 destinoPos, Quaternion destinoRot)
     {
         bloqueado = true;
 
         Vector3 desde = transform.position;
-        yield return Animar(0.7f, t => transform.position = Vector3.Lerp(desde, destino, t));
+        Quaternion rotDesde = transform.rotation;
+        yield return Animar(0.7f, t =>
+        {
+            transform.position = Vector3.Lerp(desde, destinoPos, t);
+            transform.rotation = Quaternion.Slerp(rotDesde, destinoRot, t);
+        });
 
         Vector3 escA = escalaBase;
         Vector3 escB = new Vector3(escalaBase.x * escalaAbierto, escalaBase.y, escalaBase.z);
@@ -155,7 +160,12 @@ public class LibroEstanteria : MonoBehaviour
         });
 
         Vector3 desde = transform.position;
-        yield return Animar(0.6f, t => transform.position = Vector3.Lerp(desde, posBase, t));
+        Quaternion rotDesde = transform.rotation;
+        yield return Animar(0.6f, t =>
+        {
+            transform.position = Vector3.Lerp(desde, posBase, t);
+            transform.rotation = Quaternion.Slerp(rotDesde, rotBase, t);
+        });
 
         transform.rotation = rotBase;
         resaltado = false;
