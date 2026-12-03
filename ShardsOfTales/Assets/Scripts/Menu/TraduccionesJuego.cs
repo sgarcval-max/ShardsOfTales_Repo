@@ -15,6 +15,7 @@ public static class TraduccionesJuego
         new[] { "Pulsa E para volver al pueblo", "Press E to go back to the village" },
         new[] { "Pulsa E para ir al río", "Press E to go to the river" },
         new[] { "Pulsa E para volver al castillo", "Press E to go back to the castle" },
+        new[] { "Pulsa E para volver a la torre", "Press E to go back to the tower" },
         new[] { "Pulsa E para entrar al comedor", "Press E to enter the dining room" },
         new[] { "Pulsa E para entrar a la cocina", "Press E to enter the kitchen" },
         new[] { "Pulsa E para entrar a la sala de la rosa", "Press E to enter the rose room" },

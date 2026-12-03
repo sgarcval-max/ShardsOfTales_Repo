@@ -46,9 +46,10 @@ public class EstanteriaLibros : MonoBehaviour
         while (TransicionLibro.Ocupada) yield return null;
         yield return new WaitForSeconds(0.5f);
 
-        // La cámara baja a la estantería mientras el libro se cierra
+        // El libro se cierra y, cuando empieza a volver a la balda, la cámara baja a la estantería
+        yield return libro.CerrarPaginas();
         camara.VerEstanteria();
-        yield return libro.Cerrar();
+        yield return libro.VolverABalda();
 
         animando = false;
         camara.TerminarLlegada();
@@ -120,9 +121,12 @@ public class EstanteriaLibros : MonoBehaviour
         animando = true;
         textoLibroAbierto.gameObject.SetActive(false);
 
-        // La cámara vuelve a su punto normal mientras el libro vuelve a la balda
+        // Primero se cierra el libro...
+        yield return StartCoroutine(abierto.CerrarPaginas());
+
+        // ...y cuando empieza a volver a la balda, la cámara vuelve a su punto
         camara.VerEstanteria();
-        yield return StartCoroutine(abierto.Cerrar());
+        yield return StartCoroutine(abierto.VolverABalda());
 
         abierto = null;
         camara.escOcupado = false;

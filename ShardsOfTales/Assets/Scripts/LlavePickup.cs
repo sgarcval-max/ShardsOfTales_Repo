@@ -8,6 +8,12 @@ public class LlavePickup : MonoBehaviour
 
     private bool recogida;
 
+    void Start()
+    {
+        // Si ya tienes la llave (por ejemplo, al volver a la torre desde el pueblo), no vuelve a aparecer
+        if (GameState.tieneLlave) gameObject.SetActive(false);
+    }
+
     void OnTriggerEnter(Collider other)
     {
         if (recogida || !other.CompareTag("Player")) return;

@@ -149,7 +149,8 @@ public class LibroEstanteria : MonoBehaviour
         });
     }
 
-    public IEnumerator Cerrar()
+    // Primer tiempo: el libro se cierra, sin moverse del sitio
+    public IEnumerator CerrarPaginas()
     {
         Vector3 escA = transform.localScale;
         Color colA = rend.material.color;
@@ -158,7 +159,11 @@ public class LibroEstanteria : MonoBehaviour
             transform.localScale = Vector3.Lerp(escA, escalaBase, t);
             rend.material.color = Color.Lerp(colA, color, t);
         });
+    }
 
+    // Segundo tiempo: el libro vuelve a su hueco de la balda
+    public IEnumerator VolverABalda()
+    {
         Vector3 desde = transform.position;
         Quaternion rotDesde = transform.rotation;
         yield return Animar(0.6f, t =>
@@ -170,6 +175,13 @@ public class LibroEstanteria : MonoBehaviour
         transform.rotation = rotBase;
         resaltado = false;
         bloqueado = false;
+    }
+
+    // Las dos cosas seguidas
+    public IEnumerator Cerrar()
+    {
+        yield return CerrarPaginas();
+        yield return VolverABalda();
     }
 
     IEnumerator Animar(float duracion, System.Action<float> paso)

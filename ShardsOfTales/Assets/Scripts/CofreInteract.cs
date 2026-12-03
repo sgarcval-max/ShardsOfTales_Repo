@@ -15,6 +15,13 @@ public class CofreInteract : MonoBehaviour
     void Start()
     {
         textoMensaje.gameObject.SetActive(false);
+
+        // Si ya tienes la partitura (por ejemplo, al volver a la torre desde el pueblo), el cofre sigue abierto
+        if (GameState.tienePartitura)
+        {
+            abierto = true;
+            spriteCofre.color = colorAbierto;
+        }
     }
 
     void OnTriggerEnter(Collider other)
