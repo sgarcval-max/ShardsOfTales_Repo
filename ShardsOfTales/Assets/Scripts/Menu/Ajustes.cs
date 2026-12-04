@@ -10,6 +10,7 @@ public static class Ajustes
     static int general = VolumenPorDefecto;
     static int musica = VolumenPorDefecto;
     static int sfx = VolumenPorDefecto;
+    static int sensibilidad = 5;
 
     static bool pantallaCompleta = true;
     static bool vsync;
@@ -37,6 +38,7 @@ public static class Ajustes
         general = Mathf.Clamp(PlayerPrefs.GetInt("vol_general", VolumenPorDefecto), 0, 10);
         musica = Mathf.Clamp(PlayerPrefs.GetInt("vol_musica", VolumenPorDefecto), 0, 10);
         sfx = Mathf.Clamp(PlayerPrefs.GetInt("vol_sfx", VolumenPorDefecto), 0, 10);
+        sensibilidad = Mathf.Clamp(PlayerPrefs.GetInt("sensibilidad", 5), 1, 10);
 
         resoluciones.Clear();
         foreach (Resolution r in Screen.resolutions)
@@ -103,6 +105,26 @@ public static class Ajustes
     public static void RestaurarSonido()
     {
         for (int c = 0; c < 3; c++) SetVolumen(c, VolumenPorDefecto);
+    }
+
+    // ---------- Juego ----------
+
+    public const int SensibilidadPorDefecto = 5;
+
+    // De 1 a 10 (10 = 100 %)
+    public static int Sensibilidad { get { Cargar(); return sensibilidad; } }
+
+    public static void SetSensibilidad(int valor)
+    {
+        Cargar();
+        sensibilidad = Mathf.Clamp(valor, 1, 10);
+        PlayerPrefs.SetInt("sensibilidad", sensibilidad);
+        PlayerPrefs.Save();
+    }
+
+    public static void RestaurarSensibilidad()
+    {
+        SetSensibilidad(SensibilidadPorDefecto);
     }
 
     // ---------- Gráficos ----------

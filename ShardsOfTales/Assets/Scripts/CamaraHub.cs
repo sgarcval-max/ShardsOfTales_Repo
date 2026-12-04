@@ -19,7 +19,7 @@ public class CamaraHub : MonoBehaviour
     public float velocidadGiro = 12f;
 
     [Header("Primera persona")]
-    public float sensibilidad = 3f;
+    public float sensibilidadMaxima = 6f;   // velocidad de la cámara con la sensibilidad del menú a 10 (100 %)
     public float alturaOjos = 0.7f;      // sobre el centro del jugador (unos 1,7 m del suelo)
     public float limiteVertical = 80f;
 
@@ -201,8 +201,9 @@ public class CamaraHub : MonoBehaviour
             case Modo.Juego:
                 if (mirar)
                 {
-                    yaw += Input.GetAxis("Mouse X") * sensibilidad;
-                    pitch = Mathf.Clamp(pitch - Input.GetAxis("Mouse Y") * sensibilidad,
+                    float sens = sensibilidadMaxima * Ajustes.Sensibilidad / 10f;
+                    yaw += Input.GetAxis("Mouse X") * sens;
+                    pitch = Mathf.Clamp(pitch - Input.GetAxis("Mouse Y") * sens,
                         -limiteVertical, limiteVertical);
                 }
 

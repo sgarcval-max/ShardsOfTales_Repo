@@ -61,7 +61,9 @@ public class SelectorFila : MonoBehaviour, IMoveHandler
 
 public class MenuOpciones : MonoBehaviour
 {
-    enum Pagina { Principal, Sonido, Controles, Graficos }
+    enum Pagina { Principal, Sonido, Controles, Graficos, Juego }
+
+    const int NumPaginas = 5;
 
     public static MenuOpciones Instancia;
     static int frameCierre = -10;
@@ -82,26 +84,29 @@ public class MenuOpciones : MonoBehaviour
         Instancia.Mostrar(alCerrar);
     }
 
-    static readonly string[] titulos = { "OPCIONES", "SONIDO", "CONTROLES", "GRÁFICOS" };
+    static readonly string[] titulos = { "OPCIONES", "SONIDO", "CONTROLES", "GRÁFICOS", "JUEGO" };
 
     static readonly string[] pies =
     {
         "W/S o flechas: moverse   ·   Intro o clic: entrar   ·   ESC: cerrar",
         "W/S o flechas: elegir   ·   A/D o flechas izq./der.: cambiar volumen   ·   ESC: atrás",
         "Elige una casilla con Intro o clic y pulsa la tecla nueva   ·   Retroceso: quitar   ·   ESC: atrás",
-        "W/S o flechas: elegir   ·   A/D o flechas izq./der.: cambiar   ·   Intro: siguiente valor   ·   ESC: atrás"
+        "W/S o flechas: elegir   ·   A/D o flechas izq./der.: cambiar   ·   Intro: siguiente valor   ·   ESC: atrás",
+        "W/S o flechas: elegir   ·   A/D o flechas izq./der.: cambiar el valor   ·   ESC: atrás"
     };
 
     RectTransform raiz;
     GameObject[] paginas;
-    Selectable[] primeros = new Selectable[4];
+    Selectable[] primeros = new Selectable[NumPaginas];
     TMP_Text titulo;
     TMP_Text pie;
     TMP_Text mensaje;
 
-    Button btnSonido, btnControles, btnGraficos, btnIdioma;
+    Button btnSonido, btnControles, btnGraficos, btnJuego, btnIdioma;
     Slider[] sliders = new Slider[3];
     TMP_Text[] textosVol = new TMP_Text[3];
+    Slider sliderSensibilidad;
+    TMP_Text textoSensibilidad;
     Button[,] botonesControl;
     List<System.Action> refrescosGraficos = new List<System.Action>();
     List<KeyCode> teclasValidas = new List<KeyCode>();
@@ -135,6 +140,7 @@ public class MenuOpciones : MonoBehaviour
 
     void OnDestroy()
     {
+        Idioma.AlCambiar -= RefrescarBotonIdioma;
         if (EventSystem.current != null) EventSystem.current.sendNavigationEvents = true;
     }
 
@@ -166,7 +172,8 @@ public class MenuOpciones : MonoBehaviour
             case Pagina.Principal: Cerrar(); break;
             case Pagina.Sonido: IrAPagina(Pagina.Principal, btnSonido); break;
             case Pagina.Controles: IrAPagina(Pagina.Principal, btnControles); break;
-            default: IrAPagina(Pagina.Principal, btnGraficos); break;
+            case Pagina.Graficos: IrAPagina(Pagina.Principal, btnGraficos); break;
+            default: IrAPagina(Pagina.Principal, btnJuego); break;
         }
     }
 
@@ -229,6 +236,7 @@ public class MenuOpciones : MonoBehaviour
         if (p == Pagina.Sonido) RefrescarSonido();
         if (p == Pagina.Controles) RefrescarControles();
         if (p == Pagina.Graficos) RefrescarGraficos();
+        if (p == Pagina.Juego) RefrescarJuego();
 
         Seleccionar(seleccionar != null ? seleccionar : primeros[(int)p]);
     }
@@ -265,9 +273,9 @@ public class MenuOpciones : MonoBehaviour
         pie = Texto(panel, "", 24, new Vector2(0f, -405f), new Vector2(1400f, 40f),
             TextAlignmentOptions.Center, new Color(0.8f, 0.75f, 0.6f));
 
-        paginas = new GameObject[4];
-        RectTransform[] ps = new RectTransform[4];
-        for (int i = 0; i < 4; i++)
+        paginas = new GameObject[NumPaginas];
+        RectTransform[] ps = new RectTransform[NumPaginas];
+        for (int i = 0; i < NumPaginas; i++)
         {
             ps[i] = Hijo("Pagina_" + i, panel);
             Estirar(ps[i]);
@@ -278,24 +286,28 @@ public class MenuOpciones : MonoBehaviour
         ConstruirSonido(ps[1]);
         ConstruirControles(ps[2]);
         ConstruirGraficos(ps[3]);
+        ConstruirJuego(ps[4]);
 
         raiz.gameObject.SetActive(false);
     }
 
     void ConstruirPrincipal(RectTransform p)
     {
-        btnSonido = CrearBoton(p, "SONIDO", new Vector2(0f, 110f), new Vector2(620f, 110f), 48,
+        btnSonido = CrearBoton(p, "SONIDO", new Vector2(0f, 190f), new Vector2(620f, 100f), 46,
             () => IrAPagina(Pagina.Sonido, primeros[(int)Pagina.Sonido]));
-        btnControles = CrearBoton(p, "CONTROLES", new Vector2(0f, -30f), new Vector2(620f, 110f), 48,
+        btnControles = CrearBoton(p, "CONTROLES", new Vector2(0f, 70f), new Vector2(620f, 100f), 46,
             () => IrAPagina(Pagina.Controles, primeros[(int)Pagina.Controles]));
-        btnGraficos = CrearBoton(p, "GRÁFICOS", new Vector2(0f, -170f), new Vector2(620f, 110f), 48,
+        btnGraficos = CrearBoton(p, "GRÁFICOS", new Vector2(0f, -50f), new Vector2(620f, 100f), 46,
             () => IrAPagina(Pagina.Graficos, primeros[(int)Pagina.Graficos]));
+        btnJuego = CrearBoton(p, "JUEGO", new Vector2(0f, -170f), new Vector2(620f, 100f), 46,
+            () => IrAPagina(Pagina.Juego, primeros[(int)Pagina.Juego]));
 
         EstiloUI.NavVertical(btnSonido);
         EstiloUI.NavVertical(btnControles);
         EstiloUI.NavVertical(btnGraficos);
+        EstiloUI.NavVertical(btnJuego);
 
-        btnIdioma = CrearBoton(p, TextoIdioma(), new Vector2(0f, -310f), new Vector2(620f, 110f), 44,
+        btnIdioma = CrearBoton(p, TextoIdioma(), new Vector2(0f, -290f), new Vector2(620f, 100f), 42,
             () => Idioma.Alternar());
         EstiloUI.NavVertical(btnIdioma);
 
@@ -320,6 +332,23 @@ public class MenuOpciones : MonoBehaviour
         if (t != null) t.text = TextoIdioma();
     }
 
+    // Una fila con nombre, slider y número (de 0 a 10)
+    Slider CrearFilaSlider(RectTransform p, string nombre, int tamanoEtiqueta, float y, out TMP_Text valor)
+    {
+        Image filaFondo = Fondo(p, "FilaFondo", new Vector2(0f, y), new Vector2(1300f, 120f), new Color(0f, 0f, 0f, 0f));
+        Texto(p, nombre, tamanoEtiqueta, new Vector2(-500f, y), new Vector2(300f, 80f),
+            TextAlignmentOptions.Left, EstiloUI.Crema);
+
+        Slider s = CrearSlider(p, new Vector2(60f, y), new Vector2(700f, 44f));
+        valor = Texto(p, "8", 54, new Vector2(510f, y), new Vector2(120f, 80f),
+            TextAlignmentOptions.Center, EstiloUI.Dorado);
+
+        FilaResaltada fr = s.gameObject.AddComponent<FilaResaltada>();
+        fr.fondo = filaFondo;
+
+        return s;
+    }
+
     void ConstruirSonido(RectTransform p)
     {
         string[] nombres = { "GENERAL", "MÚSICA", "EFECTOS" };
@@ -327,19 +356,8 @@ public class MenuOpciones : MonoBehaviour
         for (int i = 0; i < 3; i++)
         {
             int canal = i;
-            float y = 130f - i * 150f;
-
-            Image filaFondo = Fondo(p, "FilaFondo", new Vector2(0f, y), new Vector2(1300f, 120f), new Color(0f, 0f, 0f, 0f));
-            Texto(p, nombres[i], 46, new Vector2(-500f, y), new Vector2(300f, 80f),
-                TextAlignmentOptions.Left, EstiloUI.Crema);
-
-            Slider s = CrearSlider(p, new Vector2(60f, y), new Vector2(700f, 44f));
-            TMP_Text valor = Texto(p, "8", 54, new Vector2(510f, y), new Vector2(120f, 80f),
-                TextAlignmentOptions.Center, EstiloUI.Dorado);
-
-            FilaResaltada fr = s.gameObject.AddComponent<FilaResaltada>();
-            fr.fondo = filaFondo;
-
+            TMP_Text valor;
+            Slider s = CrearFilaSlider(p, nombres[i], 46, 130f - i * 150f, out valor);
             s.onValueChanged.AddListener(v => CambioVolumen(canal, Mathf.RoundToInt(v)));
 
             sliders[i] = s;
@@ -371,6 +389,35 @@ public class MenuOpciones : MonoBehaviour
             sliders[i].SetValueWithoutNotify(v);
             textosVol[i].text = v.ToString();
         }
+    }
+
+    void ConstruirJuego(RectTransform p)
+    {
+        sliderSensibilidad = CrearFilaSlider(p, "SENSIBILIDAD", 38, 130f, out textoSensibilidad);
+        sliderSensibilidad.minValue = 1f;
+        sliderSensibilidad.onValueChanged.AddListener(v => CambioSensibilidad(Mathf.RoundToInt(v)));
+
+        Button reset = CrearBoton(p, "RESTABLECER", new Vector2(0f, -320f), new Vector2(560f, 80f), 34, () =>
+        {
+            Ajustes.RestaurarSensibilidad();
+            RefrescarJuego();
+        });
+        EstiloUI.NavVertical(reset);
+
+        primeros[(int)Pagina.Juego] = sliderSensibilidad;
+    }
+
+    void CambioSensibilidad(int valor)
+    {
+        Ajustes.SetSensibilidad(valor);
+        textoSensibilidad.text = valor.ToString();
+    }
+
+    void RefrescarJuego()
+    {
+        int v = Ajustes.Sensibilidad;
+        sliderSensibilidad.SetValueWithoutNotify(v);
+        textoSensibilidad.text = v.ToString();
     }
 
     void ConstruirControles(RectTransform p)
