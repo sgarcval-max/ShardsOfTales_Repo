@@ -20,7 +20,7 @@ public static class Decorador
     public const string CapaCercano = "Capa3_Cercano_3D";
 
     // Pon false si no quieres los carteles con el nombre de cada pieza
-    public const bool Etiquetas = true;
+    public static bool Etiquetas = false;
 
     // ---------- Capas ----------
 
@@ -223,6 +223,24 @@ public static class Decorador
 
         Selection.activeGameObject = Raiz().gameObject;
         EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+    }
+
+    [MenuItem("Shards of Tales/Decorado/Quitar carteles de nombre")]
+    static void QuitarEtiquetas()
+    {
+        int n = 0;
+
+        TextMeshPro[] textos = Object.FindObjectsByType<TextMeshPro>(FindObjectsSortMode.None);
+        foreach (TextMeshPro t in textos)
+        {
+            if (t.gameObject.name != "Etiqueta") continue;
+
+            Undo.DestroyObjectImmediate(t.gameObject);
+            n++;
+        }
+
+        EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene());
+        Debug.Log("Carteles quitados: " + n);
     }
 
     [MenuItem("Shards of Tales/Decorado/Borrar decorado de la escena")]
