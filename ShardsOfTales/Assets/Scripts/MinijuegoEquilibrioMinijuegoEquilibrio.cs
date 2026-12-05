@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
 
@@ -13,15 +12,17 @@ public class MinijuegoEquilibrio : MonoBehaviour
     public TMP_Text textoMensaje;
 
     public Transform nino;
-    public float xInicio = -7f;
-    public float xFin = 7f;
+    public Transform puntoSuelo;     // dónde está el niño al empezar (en el suelo)
+    public Transform inicio;         // principio del tronco
+    public Transform fin;            // final del tronco
 
     public float velocidadJugador = 450f;
     public float velocidadViento = 0.6f;
     public float duracionCruce = 15f;
     public float tiempoParaCaer = 2f;
     public float inclinacionMax = 30f;
-    public string escenaSiguiente = "SCN_Bosque_00";
+    public float duracionEntrada = 1.4f;
+    public string escenaSiguiente = "SCN_Cueva_00";
 
     public Color colorBien = new Color(0.3f, 1f, 0.3f);
     public Color colorMal = new Color(1f, 0.25f, 0.25f);
@@ -33,12 +34,13 @@ public class MinijuegoEquilibrio : MonoBehaviour
     private float lado = 1f;
     private bool terminado;
     private bool reiniciando;
+    private bool listo;
 
     void Start()
     {
         seed = Random.Range(0f, 100f);
         textoMensaje.gameObject.SetActive(false);
-        Reiniciar();
+        StartCoroutine(Entrada());
     }
 
     float MaxX(RectTransform ind)
@@ -46,19 +48,38 @@ public class MinijuegoEquilibrio : MonoBehaviour
         return barra.rect.width / 2f - ind.rect.width / 2f;
     }
 
-    void Reiniciar()
+    // El niño empieza en el suelo y camina hasta el principio del tronco
+    IEnumerator Entrada()
     {
+        listo = false;
         fase = 0f;
         progreso = 0f;
         peligro = 0f;
         indicadorEquilibrio.anchoredPosition = Vector2.zero;
-        nino.position = new Vector3(xInicio, nino.position.y, nino.position.z);
         nino.rotation = Quaternion.identity;
+
+        Vector3 desde = puntoSuelo != null ? puntoSuelo.position : inicio.position;
+        nino.position = desde;
+
+        if (puntoSuelo != null)
+        {
+            float t = 0f;
+            while (t < 1f)
+            {
+                t += Time.deltaTime / Mathf.Max(0.1f, duracionEntrada);
+                nino.position = Vector3.Lerp(desde, inicio.position, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t)));
+                yield return null;
+            }
+        }
+
+        nino.position = inicio.position;
+        reiniciando = false;
+        listo = true;
     }
 
     void Update()
     {
-        if (terminado || reiniciando) return;
+        if (terminado || reiniciando || !listo) return;
 
         // Viento: se mueve solo y cada vez más rápido
         fase += Time.deltaTime * velocidadViento * (1f + progreso * 0.8f);
@@ -68,7 +89,7 @@ public class MinijuegoEquilibrio : MonoBehaviour
         indicadorViento.anchoredPosition = new Vector2(posViento, 0f);
 
         // Jugador: mueve su marcador con A y D
-        float input = Input.GetAxisRaw("Horizontal");
+        float input = Controles.EjeHorizontal();
         float x = indicadorEquilibrio.anchoredPosition.x + input * velocidadJugador * Time.deltaTime;
         float maxEq = MaxX(indicadorEquilibrio);
         x = Mathf.Clamp(x, -maxEq, maxEq);
@@ -91,9 +112,8 @@ public class MinijuegoEquilibrio : MonoBehaviour
             peligro += Time.deltaTime;
         }
 
-        // El niño avanza e se inclina
-        float nx = Mathf.Lerp(xInicio, xFin, Mathf.Clamp01(progreso));
-        nino.position = new Vector3(nx, nino.position.y, nino.position.z);
+        // El niño sube por el tronco y se inclina
+        nino.position = Vector3.Lerp(inicio.position, fin.position, Mathf.Clamp01(progreso));
         float inclinacion = Mathf.Clamp01(peligro / tiempoParaCaer) * inclinacionMax * lado;
         nino.rotation = Quaternion.Euler(0f, 0f, -inclinacion);
 
@@ -111,8 +131,8 @@ public class MinijuegoEquilibrio : MonoBehaviour
         textoMensaje.gameObject.SetActive(true);
         yield return new WaitForSeconds(1.8f);
         textoMensaje.gameObject.SetActive(false);
-        Reiniciar();
-        reiniciando = false;
+
+        StartCoroutine(Entrada());
     }
 
     IEnumerator Victoria()
