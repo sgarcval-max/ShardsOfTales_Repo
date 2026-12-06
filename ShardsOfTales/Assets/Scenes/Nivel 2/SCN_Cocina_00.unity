@@ -1868,11 +1868,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SalidaEscena
   textoMensaje: {fileID: 850614529}
-  escenaDestino: SCN_Castillo_00
+  escenaDestino: SCN_Comedor_00
   adelante: 0
-  spawnDestino: 2
+  spawnDestino: 1
   condicion: 0
-  mensajeAviso: Pulsa E para volver al castillo
+  mensajeAviso: Pulsa E para volver al comedor
   mensajeBloqueado: "No puedes salir todav\xEDa"
 --- !u!1 &1895478031
 GameObject:

@@ -8,9 +8,11 @@ public class CastilloManager : MonoBehaviour
     public GameObject bestia;
     public TMP_Text textoMensaje;
 
-    // X donde aparece el jugador: inicio, puerta comedor, puerta cocina, puerta rosa
-    public float[] posicionesX = { -17f, -7f, 1f, 13f };
-    public Vector3 offsetCamara = new Vector3(0f, 3f, -12f);
+    // Dónde aparece el jugador según la puerta: inicio, puerta del comedor, (libre),
+    // y lo alto de la escalera (sala de la rosa)
+    public float[] posicionesX = { -2f, 6.6f, 6.6f, 4.5f };
+    public float[] posicionesY = { 1f, 1f, 1f, 8.8f };
+    public Vector3 offsetCamara = new Vector3(0f, 2.5f, -9f);
 
     public bool forzarMinijuegosParaPruebas = false;
 
@@ -29,9 +31,11 @@ public class CastilloManager : MonoBehaviour
         int indice = Mathf.Clamp(GameState.spawnCastillo, 0, posicionesX.Length - 1);
         GameState.spawnCastillo = 0;
 
+        float y = indice < posicionesY.Length ? posicionesY[indice] : 1f;
+
         CharacterController cc = player.GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
-        player.position = new Vector3(posicionesX[indice], 1f, 0f);
+        player.position = new Vector3(posicionesX[indice], y, 0f);
         if (cc != null) cc.enabled = true;
 
         Camera cam = Camera.main;
