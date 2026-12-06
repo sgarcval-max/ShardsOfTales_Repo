@@ -192,6 +192,11 @@ public static class TraduccionesJuego
         new[] { "Con papel y bolígrafo os entenderéis. ¡Gracias por ayudarle!", "With paper and pen you'll understand each other. Thank you for helping him!" },
         new[] { "(Ya tienes el papel y el bolígrafo. ¡Vuelve con el niño sordo!)", "(You now have the paper and the pen. Go back to the deaf boy!)" },
         
+                // ---------- Diálogo: los niños capturados (cueva) ----------
+        new[] { "Niño: ¡Ayúdanos! El flautista nos hechizó con su melodía y no podemos movernos.", "Boy: Help us! The Piper bewitched us with his melody and we can't move." },
+        new[] { "Niña: Tengo miedo... Quiero volver a casa con mi mamá.", "Girl: I'm scared... I want to go home to my mom." },
+        new[] { "Niño: Tú puedes vencerlo. ¡Toca mejor que él!", "Boy: You can beat him. Play better than he does!" },
+        
         // ---------- Diálogo: el flautista (cueva) ----------
         new[] { "Vaya, vaya... Has llegado hasta mi cueva.", "Well, well... You've made it to my cave." },
         new[] { "Los niños ya me pertenecen. Mi melodía los ha hechizado.", "The children are mine now. My melody has bewitched them." },
