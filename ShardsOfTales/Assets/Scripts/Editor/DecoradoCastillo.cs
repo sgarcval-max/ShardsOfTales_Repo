@@ -42,7 +42,7 @@ public static class DecoradoCastillo
 
         Decorador.Prop3D("Techo", new Vector3(0f, 10.6f, 1f), new Vector3(19.4f, 1f, 6f), Oscuro, true);
 
-        // ----- La escalera: una rampa invisible y su dibujo 2D -----
+        // ----- La escalera: solo el dibujo 2D (se sube con la tecla de arriba) -----
         Vector2 p0 = new Vector2(XE(120f), 0f);
         Vector2 p1 = new Vector2(XE(500f), YE(715f));
         Vector2 dir = (p1 - p0).normalized;
@@ -51,21 +51,21 @@ public static class DecoradoCastillo
         float angulo = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
         Vector2 mitad = (p0 + p1) * 0.5f;
 
-        Vector2 centroRampa = mitad - normal * 0.3f;
-        GameObject rampa = Decorador.Prop3D("Rampa_Escaleras", new Vector3(centroRampa.x, centroRampa.y, 0f),
-            new Vector3(largo + 0.4f, 0.6f, 3f), Oscuro, true);
-        rampa.transform.rotation = Quaternion.Euler(0f, 0f, angulo);
-        rampa.GetComponent<MeshRenderer>().enabled = false;
-
         Vector2 centroDibujo = mitad - normal * 0.5f;
         GameObject dibujo = Decorador.Sprite2D("Escaleras", Decorador.CapaMedio,
             new Vector3(centroDibujo.x, centroDibujo.y, 0.6f), new Vector2(largo, 1f),
             new Color(0.5f, 0.42f, 0.38f));
         dibujo.transform.rotation = Quaternion.Euler(0f, 0f, angulo);
 
-        // El descansillo de arriba
+        // El descansillo de arriba, con una barrera invisible en su borde izquierdo
         Decorador.Prop3D("Descansillo", new Vector3(5.4f, p1.y - 0.25f, 0f), new Vector3(3.8f, 0.5f, 3f),
             new Color(0.5f, 0.44f, 0.42f), true);
+        GameObject barrera = Decorador.Prop3D("Barrera_Descansillo",
+            new Vector3(3.35f, p1.y + 1.85f, 0f), new Vector3(0.3f, 3.7f, 3f), Oscuro, true);
+        barrera.GetComponent<MeshRenderer>().enabled = false;
+
+        // El recorrido de la escalera: se sube y se baja con las teclas de arriba y abajo
+        PrepararEscalera(p0, p1);
 
         // ----- Decorado -----
         Decorador.Sprite2D("Fondo_Pared", Decorador.CapaFondo, new Vector3(0f, 5f, 3.5f),
@@ -224,6 +224,35 @@ public static class DecoradoCastillo
     }
 
     // ---------- Ayudas ----------
+
+    // Crea el recorrido de la escalera y lo conecta con el jugador
+    static void PrepararEscalera(Vector2 p0, Vector2 p1)
+    {
+        GameObject viejo = DecoradoAyuda.Buscar("Escalera_Castillo", false);
+        if (viejo != null) Undo.DestroyObjectImmediate(viejo);
+
+        GameObject jugador = DecoradoAyuda.Buscar("Player_2D");
+        if (jugador == null) return;
+
+        GameObject esc = new GameObject("Escalera_Castillo");
+        Undo.RegisterCreatedObjectUndo(esc, "Castillo");
+
+        GameObject pie = DecoradoAyuda.Punto("Escalera_Pie", new Vector3(p0.x, 1f, 0f));
+        GameObject cima = DecoradoAyuda.Punto("Escalera_Cima", new Vector3(p1.x, p1.y + 1f, 0f));
+        GameObject arriba = DecoradoAyuda.Punto("Escalera_Descansillo", new Vector3(4.2f, p1.y + 1.05f, 0f));
+
+        pie.transform.SetParent(esc.transform, true);
+        cima.transform.SetParent(esc.transform, true);
+        arriba.transform.SetParent(esc.transform, true);
+
+        EscaleraCastillo ec = esc.AddComponent<EscaleraCastillo>();
+        SerializedObject so = new SerializedObject(ec);
+        so.FindProperty("player").objectReferenceValue = jugador.GetComponent<PlayerPlatformer2D>();
+        so.FindProperty("pie").objectReferenceValue = pie.transform;
+        so.FindProperty("cima").objectReferenceValue = cima.transform;
+        so.FindProperty("descansillo").objectReferenceValue = arriba.transform;
+        so.ApplyModifiedProperties();
+    }
 
     static void Puerta(string nombre, Vector3 pos, Color color)
     {
