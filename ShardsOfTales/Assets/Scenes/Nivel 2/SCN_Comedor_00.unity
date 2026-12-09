@@ -3681,6 +3681,10 @@ MonoBehaviour:
   target: {fileID: 551789556}
   offset: {x: 0, y: 2.5, z: -9}
   smoothSpeed: 5
+  velocidadPuntoFijo: 2.5
+  usarLimites: 1
+  limiteMin: {x: -8.4, y: 0}
+  limiteMax: {x: 8.4, y: 10.1}
 --- !u!114 &1773885848
 MonoBehaviour:
   m_ObjectHideFlags: 0

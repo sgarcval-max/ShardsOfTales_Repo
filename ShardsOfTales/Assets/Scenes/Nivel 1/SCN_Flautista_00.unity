@@ -3512,6 +3512,9 @@ MonoBehaviour:
   offset: {x: 0, y: 3, z: -12}
   smoothSpeed: 5
   velocidadPuntoFijo: 2.5
+  usarLimites: 1
+  limiteMin: {x: -8.3, y: 0}
+  limiteMax: {x: 8.3, y: 38.4}
 --- !u!1 &1223800834
 GameObject:
   m_ObjectHideFlags: 0
