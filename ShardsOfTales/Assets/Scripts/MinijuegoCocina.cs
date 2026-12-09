@@ -14,6 +14,8 @@ public class MinijuegoCocina : MonoBehaviour
     public float radioInteraccion = 2.6f;
     public float tiempoCocinar = 3f;
     public Transform[] puntosCocina;   // los 6 muebles del decorado: olla, sartén, cazo, despensa, caja de carne y nevera
+    public bool vistaLateral = true;   // cocina de lado: solo cuenta la distancia en X
+    public float alturaMarca = 1.4f;   // a qué altura se pone la marca sobre cada mueble
 
     class Punto
     {
@@ -139,9 +141,9 @@ public class MinijuegoCocina : MonoBehaviour
         p.nombre = nombre;
         p.ing = ing;
         p.esFuente = esFuente;
-        p.pos = new Vector3(centro.x, 0f, centro.z);
+        p.pos = new Vector3(centro.x, 0f, vistaLateral ? 0f : centro.z);
         p.marcador = Crear(PrimitiveType.Cube, "Marca_" + titulo[(int)ing],
-            new Vector3(centro.x, 1.2f, centro.z), new Vector3(1.1f, 0.3f, 1.1f),
+            new Vector3(centro.x, alturaMarca, centro.z), new Vector3(1.1f, 0.3f, 1.1f),
             colorIng[(int)ing], false);
         p.marcador.SetActive(esFuente);
         puntos.Add(p);

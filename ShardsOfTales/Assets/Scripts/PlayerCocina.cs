@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 
+// El jugador de la cocina, vista de lado: se mueve a izquierda y derecha
 [RequireComponent(typeof(CharacterController))]
 public class PlayerCocina : MonoBehaviour
 {
@@ -15,9 +16,6 @@ public class PlayerCocina : MonoBehaviour
     void Update()
     {
         float h = Controles.EjeHorizontal();
-        float v = Controles.EjeVertical();
-
-        Vector3 dir = Vector3.ClampMagnitude(new Vector3(h, 0f, v), 1f);
-        controller.Move(dir * speed * Time.deltaTime);
+        controller.Move(new Vector3(h * speed * Time.deltaTime, 0f, 0f));
     }
 }

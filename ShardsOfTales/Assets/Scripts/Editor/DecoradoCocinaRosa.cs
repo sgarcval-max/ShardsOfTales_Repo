@@ -2,7 +2,7 @@
 using UnityEditor;
 using UnityEditor.SceneManagement;
 
-// Reconstruye la cocina y la sala de la rosa siguiendo el layout (Layout_BellaYBestia.png)
+// Reconstruye la cocina (vista de lado) y la sala de la rosa siguiendo el layout (Layout_BellaYBestia.png)
 public static class DecoradoCocinaRosa
 {
     static readonly Vector3 OffsetCamara = new Vector3(0f, 2.5f, -9f);
@@ -10,82 +10,144 @@ public static class DecoradoCocinaRosa
     static readonly Color Oscuro = new Color(0.22f, 0.2f, 0.22f);
     static readonly Color Madera = new Color(0.5f, 0.33f, 0.22f);
 
-    // ======================== COCINA (vista desde arriba) ========================
+    // ======================== COCINA (de lado) ========================
 
     [MenuItem("Shards of Tales/Decorado/Reconstruir la cocina")]
     static void Cocina()
     {
         if (!DecoradoAyuda.EsEscena("SCN_Cocina_00", "Cocina")) return;
 
-        // El minijuego tiene que tener el campo nuevo (Paso 1)
         GameObject mj = DecoradoAyuda.Buscar("MinijuegoCocina");
-        if (mj == null) return;
+        GameObject jugador = DecoradoAyuda.Buscar("Player_Cocina");
+        GameObject potts = DecoradoAyuda.Buscar("Potts");
+        if (mj == null || jugador == null || potts == null) return;
 
+        // El minijuego tiene que tener los campos nuevos (Paso 1)
         MinijuegoCocina script = mj.GetComponent<MinijuegoCocina>();
-        if (script == null || new SerializedObject(script).FindProperty("puntosCocina") == null)
+        SerializedObject comprobar = script != null ? new SerializedObject(script) : null;
+        if (comprobar == null ||
+            comprobar.FindProperty("puntosCocina") == null ||
+            comprobar.FindProperty("vistaLateral") == null ||
+            comprobar.FindProperty("alturaMarca") == null)
         {
             EditorUtility.DisplayDialog("Cocina",
-                "MinijuegoCocina todavía no tiene el campo Puntos Cocina. Haz primero el Paso 1.", "Vale");
+                "MinijuegoCocina todavía no tiene los campos nuevos. Haz primero el Paso 1.", "Vale");
             return;
         }
 
         Decorador.BorrarInterno();
 
-        Color pared = new Color(0.45f, 0.3f, 0.2f);
+        Color pared = new Color(0.95f, 0.88f, 0.7f);
+        Color azulejo = new Color(0.9f, 0.55f, 0.3f);
+        Color cristal = new Color(0.7f, 0.85f, 0.95f);
 
-        // Capa 1: el suelo de baldosas (2D, plano). Las naranjas van sobre la base crema.
-        Plano("Suelo_Base", Decorador.CapaFondo, new Vector3(0f, 0f, 0f), new Vector2(24f, 14f),
-            new Color(1f, 0.95f, 0.78f), -10);
+        // ----- Capa 1: la pared del fondo, los azulejos y las ventanas (2D) -----
+        Decorador.Sprite2D("Fondo_Pared", Decorador.CapaFondo, new Vector3(0f, 5.5f, 4.6f),
+            new Vector2(60f, 24f), pared);
+        Decorador.Sprite2D("Fondo_Azulejos", Decorador.CapaFondo, new Vector3(0f, 1.6f, 4.5f),
+            new Vector2(60f, 3.2f), azulejo);
+        Decorador.Sprite2D("Ventana_1", Decorador.CapaFondo, new Vector3(6f, 6.2f, 4.4f),
+            new Vector2(3f, 3.4f), cristal);
+        Decorador.Sprite2D("Ventana_2", Decorador.CapaFondo, new Vector3(9.8f, 6.2f, 4.4f),
+            new Vector2(3f, 3.4f), cristal);
 
-        for (int ix = 0; ix < 12; ix++)
+        // ----- Capa 3: el suelo y las paredes laterales (3D, con colisión) -----
+        Decorador.Prop3D("Suelo", new Vector3(0f, -0.5f, 1f), new Vector3(60f, 1f, 6f),
+            new Color(0.8f, 0.62f, 0.42f), true);
+
+        GameObject oeste = Decorador.Prop3D("Pared_Oeste", new Vector3(-12f, 5.5f, 1f),
+            new Vector3(1f, 12f, 6f), pared, true);
+        GameObject este = Decorador.Prop3D("Pared_Este", new Vector3(12f, 5.5f, 1f),
+            new Vector3(1f, 12f, 6f), pared, true);
+        oeste.GetComponent<MeshRenderer>().enabled = false;
+        este.GetComponent<MeshRenderer>().enabled = false;
+
+        // ----- Capa 3: el estante y el mueble en L (3D) -----
+        float[] alturas = { 2.6f, 3.8f, 5f };
+        for (int i = 0; i < alturas.Length; i++)
+            Decorador.Prop3D("Estante_Balda_" + (i + 1), new Vector3(-3f, alturas[i], 3.2f),
+                new Vector3(8.4f, 0.2f, 1f), Madera);
+
+        float[] postes = { -7.2f, -3f, 1.2f };
+        for (int i = 0; i < postes.Length; i++)
+            Decorador.Prop3D("Estante_Poste_" + (i + 1), new Vector3(postes[i], 2.6f, 3.2f),
+                new Vector3(0.25f, 5.2f, 1f), Madera);
+
+        Decorador.Prop3D("Mueble_L_Fondo", new Vector3(6.5f, 0.7f, 3f), new Vector3(10f, 1.4f, 1.4f), Madera);
+        Decorador.Prop3D("Mueble_L_Pie", new Vector3(10.9f, 0.7f, 1.6f), new Vector3(1.4f, 1.4f, 1.6f), Madera);
+
+        // Chip, la tacita, encima de la encimera (decorativa)
+        Decorador.Sprite2D("Chip", Decorador.CapaMedio, new Vector3(9.3f, 1.75f, 3f),
+            new Vector2(0.7f, 0.7f), new Color(0.95f, 0.95f, 0.9f));
+
+        // ----- Los seis muebles del minijuego: a la izquierda se coge, a la derecha se deja -----
+        GameObject[] muebles = new GameObject[6];
+        muebles[0] = Mueble("Olla", 2.8f, new Color(0.5f, 0.5f, 0.55f));
+        muebles[1] = Mueble("Sarten", 5.4f, new Color(0.2f, 0.2f, 0.22f));
+        muebles[2] = Mueble("Cazo", 8f, new Color(0.85f, 0.4f, 0.2f));
+        muebles[3] = Mueble("Despensa", -5.2f, new Color(0.4f, 0.28f, 0.2f));
+        muebles[4] = Mueble("Caja_Carne", -2.6f, new Color(0.6f, 0.65f, 0.7f));
+        muebles[5] = Mueble("Nevera", 0f, new Color(0.8f, 0.9f, 0.95f));
+
+        // ----- Tus objetos de siempre, de lado -----
+        DecoradoAyuda.Mover("Player_Cocina", new Vector3(-7.6f, 1f, 0f));
+        Transform sprJugador = DecoradoAyuda.BuscarEn(jugador.transform, "SPR_Player_Cocina");
+        if (sprJugador != null && sprJugador != jugador.transform)
         {
-            for (int iz = 0; iz < 7; iz++)
-            {
-                if ((ix + iz) % 2 == 0) continue;
-
-                Plano("Baldosa_" + ix + "_" + iz, Decorador.CapaFondo,
-                    new Vector3(-11f + 2f * ix, 0f, -6f + 2f * iz), new Vector2(2f, 2f),
-                    new Color(1f, 0.7f, 0.35f), -9);
-            }
+            Undo.RecordObject(sprJugador, "Cocina");
+            sprJugador.localPosition = Vector3.zero;
+            sprJugador.localRotation = Quaternion.identity;
+            sprJugador.localScale = new Vector3(0.8f, 2f, 1f);
         }
 
-        // Capa 3: las paredes (3D)
-        Decorador.Prop3D("Pared_Norte", new Vector3(0f, 1.25f, 7.5f), new Vector3(26f, 2.5f, 1f), pared, true);
-        Decorador.Prop3D("Pared_Sur", new Vector3(0f, 1.25f, -7.5f), new Vector3(26f, 2.5f, 1f), pared, true);
-        Decorador.Prop3D("Pared_Oeste", new Vector3(-12.5f, 1.25f, 0f), new Vector3(1f, 2.5f, 16f), pared, true);
-        Decorador.Prop3D("Pared_Este", new Vector3(12.5f, 1.25f, 0f), new Vector3(1f, 2.5f, 16f), pared, true);
+        // Potts, sobre el pie del mueble en L
+        DecoradoAyuda.Mover("Potts", new Vector3(10.9f, 0f, 0f));
+        DecoradoAyuda.Trigger("Potts", new Vector3(0f, 1.5f, 0f), new Vector3(3.2f, 3.4f, 4f));
+        Transform sprPotts = DecoradoAyuda.BuscarEn(potts.transform, "SPR_Potts");
+        if (sprPotts != null && sprPotts != potts.transform)
+        {
+            Undo.RecordObject(sprPotts, "Cocina");
+            sprPotts.localPosition = new Vector3(0f, 2.05f, 1.6f);
+            sprPotts.localRotation = Quaternion.identity;
+            sprPotts.localScale = new Vector3(1.2f, 1.2f, 1f);
+        }
 
-        // Capa 3: los seis muebles del minijuego (3D). Arriba se deja, abajo se coge.
-        GameObject[] muebles = new GameObject[6];
-        muebles[0] = Mueble("Olla", -6f, 5.5f, new Color(0.5f, 0.5f, 0.55f));
-        muebles[1] = Mueble("Sarten", 0f, 5.5f, new Color(0.2f, 0.2f, 0.22f));
-        muebles[2] = Mueble("Cazo", 6f, 5.5f, new Color(0.85f, 0.4f, 0.2f));
-        muebles[3] = Mueble("Despensa", -9f, -5f, new Color(0.4f, 0.28f, 0.2f));
-        muebles[4] = Mueble("Caja_Carne", 0f, -5f, new Color(0.6f, 0.65f, 0.7f));
-        muebles[5] = Mueble("Nevera", 9f, -5f, new Color(0.8f, 0.9f, 0.95f));
+        // La puerta del comedor, en el extremo izquierdo
+        Puerta("Puerta_Castillo", new Vector3(-10.6f, 0f, 0f), new Color(1f, 0.6f, 0.25f));
 
-        // Capa 3: los estantes (pared izquierda) y el mueble en L (pared derecha), en 3D
-        Decorador.Prop3D("Estante_1", new Vector3(-11.3f, 1.5f, 4.8f), new Vector3(1.4f, 3f, 3.6f), Madera, true);
-        Decorador.Prop3D("Estante_2", new Vector3(-11.3f, 1.5f, -4.8f), new Vector3(1.4f, 3f, 3.6f), Madera, true);
-        Decorador.Prop3D("Mueble_L_Pared", new Vector3(11.1f, 0.6f, 0.5f), new Vector3(1.8f, 1.2f, 6f), Madera, true);
-        Decorador.Prop3D("Mueble_L_Pie", new Vector3(8.8f, 0.6f, 3.5f), new Vector3(2.8f, 1.2f, 1.8f), Madera, true);
+        // ----- La cámara: ahora sigue al jugador, de lado -----
+        Camera cam = Camera.main;
+        if (cam != null)
+        {
+            Undo.RecordObject(cam.transform, "Cocina");
+            cam.transform.rotation = Quaternion.identity;
+            cam.transform.position = new Vector3(-7.6f, 3.5f, -9f);
 
-        // Chip, la tacita, encima del mueble en L (decorativa)
-        Plano("Chip", Decorador.CapaMedio, new Vector3(11.1f, 1.25f, 2.2f), new Vector2(0.7f, 0.7f),
-            new Color(0.95f, 0.95f, 0.9f), 1);
+            CameraFollow cf = cam.GetComponent<CameraFollow>();
+            if (cf == null) cf = Undo.AddComponent<CameraFollow>(cam.gameObject);
 
-        // Potts se mueve junto al mueble en L, como en el layout
-        DecoradoAyuda.Mover("Potts", new Vector3(8.2f, 0f, 0.5f));
+            SerializedObject sc = new SerializedObject(cf);
+            SerializedProperty objetivo = sc.FindProperty("target");
+            objetivo.objectReferenceValue = jugador.transform;
+            if (objetivo.objectReferenceValue == null) objetivo.objectReferenceValue = jugador;
+            sc.FindProperty("offset").vector3Value = OffsetCamara;
+            sc.FindProperty("smoothSpeed").floatValue = 5f;
+            sc.ApplyModifiedProperties();
+        }
 
-        // Se conectan los 6 muebles al minijuego
+        DecoradoAyuda.FondoCamara(new Color(0.16f, 0.1f, 0.06f));
+
+        // ----- Se conectan los muebles al minijuego -----
         SerializedObject so = new SerializedObject(script);
         SerializedProperty lista = so.FindProperty("puntosCocina");
         lista.arraySize = muebles.Length;
         for (int i = 0; i < muebles.Length; i++)
             lista.GetArrayElementAtIndex(i).objectReferenceValue = muebles[i].transform;
-        so.ApplyModifiedProperties();
 
-        DecoradoAyuda.FondoCamara(new Color(0.16f, 0.1f, 0.06f));
+        so.FindProperty("vistaLateral").boolValue = true;
+        so.FindProperty("alturaMarca").floatValue = 1.4f;
+        so.FindProperty("radioInteraccion").floatValue = 1.4f;
+        so.ApplyModifiedProperties();
 
         Terminar("Cocina reconstruida.");
     }
@@ -165,19 +227,10 @@ public static class DecoradoCocinaRosa
 
     // ---------- Ayudas ----------
 
-    // Un dibujo 2D tumbado en el suelo (para la vista desde arriba)
-    static GameObject Plano(string nombre, string capa, Vector3 centro, Vector2 tamano, Color color, int orden)
+    // Un mueble del minijuego de la cocina: 2 de ancho, 1,2 de alto, sin colisión
+    static GameObject Mueble(string nombre, float x, Color color)
     {
-        GameObject g = Decorador.Sprite2D(nombre, capa, centro, tamano, color);
-        g.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
-        g.GetComponent<SpriteRenderer>().sortingOrder = orden;
-        return g;
-    }
-
-    // Un mueble del minijuego: 3 de ancho, 1 de alto, 2 de fondo, con colisión
-    static GameObject Mueble(string nombre, float x, float z, Color color)
-    {
-        return Decorador.Prop3D(nombre, new Vector3(x, 0.5f, z), new Vector3(3f, 1f, 2f), color, true);
+        return Decorador.Prop3D(nombre, new Vector3(x, 0.6f, 1.2f), new Vector3(2f, 1.2f, 1.2f), color);
     }
 
     static void Puerta(string nombre, Vector3 pos, Color color)
@@ -192,6 +245,7 @@ public static class DecoradoCocinaRosa
         {
             Undo.RecordObject(h, "Decorado");
             h.localPosition = new Vector3(0f, 1.7f, 0.4f);
+            h.localRotation = Quaternion.identity;
             h.localScale = new Vector3(2.2f, 3.4f, 1f);
 
             SpriteRenderer sr = h.GetComponent<SpriteRenderer>();
