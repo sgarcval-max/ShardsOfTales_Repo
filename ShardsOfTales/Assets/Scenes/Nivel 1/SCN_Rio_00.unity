@@ -4361,7 +4361,7 @@ MonoBehaviour:
   alturaPorPaso: 0.255
   zNina: -0.5
   escenaSiguiente: SCN_Tronco_00
-  forzarFlautaParaPruebas: 1
+  forzarFlautaParaPruebas: 0
   volverAlInicioAlFallar: 1
 --- !u!4 &1648543171
 Transform:

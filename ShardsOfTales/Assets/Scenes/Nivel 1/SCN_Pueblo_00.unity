@@ -347,7 +347,7 @@ MonoBehaviour:
   textoMensaje: {fileID: 1766451287}
   totalRatones: 5
   melodia: 010000000300000005000000
-  forzarFlautaParaPruebas: 1
+  forzarFlautaParaPruebas: 0
   esperaDesaparecer: 2
 --- !u!4 &25132131
 Transform:
