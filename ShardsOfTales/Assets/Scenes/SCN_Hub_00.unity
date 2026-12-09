@@ -1469,7 +1469,7 @@ MonoBehaviour:
   radio: 2.22
   altura: 3.24
   velocidadGiro: 12
-  sensibilidad: 3
+  sensibilidadMaxima: 6
   alturaOjos: 0.7
   limiteVertical: 80
   balanceoActivado: 1
@@ -3434,6 +3434,11 @@ MonoBehaviour:
   flautistaFinalBueno: 1
   bellaBestiaCompletado: 1
   bellaBestiaFinalBueno: 0
+  tieneFlauta: 0
+  ratonesCompletados: 0
+  ninoSordoHablado: 0
+  tienePapel: 0
+  tieneBoligrafo: 0
 --- !u!4 &1185140998
 Transform:
   m_ObjectHideFlags: 0
@@ -3990,7 +3995,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.13725491, g: 0.12156863, b: 0.1254902, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
