@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class PuzzleNotas : MonoBehaviour
 {
@@ -45,6 +45,32 @@ public class PuzzleNotas : MonoBehaviour
         {
             Poner(plataformas[siguiente], true);
             siguiente++;
+        }
+    }
+
+    private CharacterController jugador;
+
+    // Las plataformas encendidas solo son sólidas si estás encima de ellas.
+    // Desde abajo o desde el lado las atraviesas, así que nunca puedes quedarte atrapado.
+    void Update()
+    {
+        if (jugador == null)
+        {
+            PlayerPlatformer2D p = FindFirstObjectByType<PlayerPlatformer2D>();
+            if (p != null) jugador = p.GetComponent<CharacterController>();
+            if (jugador == null) return;
+        }
+
+        float pies = jugador.bounds.min.y;
+        int encendidas = Mathf.Min(siguiente, plataformas.Length);
+
+        for (int i = 0; i < encendidas; i++)
+        {
+            Renderer r = plataformas[i].GetComponent<Renderer>();
+            Collider c = plataformas[i].GetComponent<Collider>();
+            if (r == null || c == null) continue;
+
+            c.enabled = pies >= r.bounds.max.y - 0.05f;
         }
     }
 
