@@ -25,11 +25,14 @@ public class CamaraHub : MonoBehaviour
 
     [Header("Movimiento de la cámara al andar")]
     public bool balanceoActivado = true;
-    public float amplitudVertical = 0.05f;
-    public float amplitudLateral = 0.035f;
-    public float pasosPorSegundo = 1.8f;
-    public float inclinacion = 0.4f;
+    public float amplitudVertical = 0.05f;    // cuánto sube y baja en total en cada paso (metros)
+    public float amplitudLateral = 0.03f;     // cuánto se mece a cada lado (metros)
+    public float pasosPorSegundo = 2.2f;
+    public float inclinacion = 0.45f;         // la cabeza se ladea al apoyar cada pie (grados)
+    public float cabeceo = 0.5f;              // la cabeza cae un poco al pisar (grados)
     public float velocidadReferencia = 5f;
+    public float suavizado = 22f;             // más alto = movimiento más seco; más bajo = más blando
+    public float respiracion = 0.004f;        // movimiento muy pequeño al estar quieto (metros)
 
     [Header("Transiciones")]
     public float duracionTransicion = 1.2f;
@@ -46,6 +49,10 @@ public class CamaraHub : MonoBehaviour
     private CharacterController cc;
     private float bobTimer;
     private float pesoBob;
+    private bool andandoAntes;
+    private Vector3 bobPos;
+    private float bobRoll;
+    private float bobPitch;
 
     private float t = 1f;
     private float duracionActual = 1f;
@@ -250,23 +257,19 @@ public class CamaraHub : MonoBehaviour
     {
         Vector3 ojos = player.position + Vector3.up * alturaOjos;
 
-        float x = 0f;
-        float y = 0f;
-        float roll = 0f;
-
-        if (balanceoActivado)
-        {
-            x = Mathf.Cos(bobTimer) * amplitudLateral * pesoBob;
-            y = Mathf.Sin(bobTimer * 2f) * amplitudVertical * pesoBob;
-            roll = Mathf.Cos(bobTimer) * inclinacion * pesoBob;
-        }
-
         Quaternion giro = Quaternion.Euler(0f, yaw, 0f);
-        pos = ojos + giro * Vector3.right * x + Vector3.up * y;
-        rot = Quaternion.Euler(pitch, yaw, 0f) * Quaternion.Euler(0f, 0f, roll);
+        Vector3 bob = balanceoActivado ? bobPos : Vector3.zero;
+        float roll = balanceoActivado ? bobRoll : 0f;
+        float cabeceoActual = balanceoActivado ? bobPitch : 0f;
+
+        pos = ojos + giro * bob;
+        rot = Quaternion.Euler(pitch + cabeceoActual, yaw, 0f) * Quaternion.Euler(0f, 0f, roll);
     }
 
-    // El balanceo aparece al andar (más rápido si vas más rápido) y se apaga suavemente al parar
+    // El balanceo imita el caminar de una persona:
+    //  - la cabeza sube y baja una vez por paso, con el golpe seco al pisar y la subida suave
+    //  - se mece de lado a lado una vez por cada dos pasos, y se ladea un poco
+    //  - cabecea muy poco al pisar, y respira al estar quieta
     void ActualizarBalanceo()
     {
         bool andando = false;
@@ -280,13 +283,41 @@ public class CamaraHub : MonoBehaviour
             andando = cc.isGrounded && vel > 0.5f;
         }
 
-        pesoBob = Mathf.MoveTowards(pesoBob, andando ? 1f : 0f, Time.deltaTime * 5f);
+        // Al empezar a andar, el primer paso arranca justo al pisar
+        if (andando && !andandoAntes && pesoBob < 0.05f)
+            bobTimer = Mathf.Round(bobTimer / Mathf.PI) * Mathf.PI;
+        andandoAntes = andando;
 
-        if (andando)
+        // Aparece rápido al empezar a andar y se apaga más despacio al parar
+        pesoBob = Mathf.MoveTowards(pesoBob, andando ? 1f : 0f, Time.deltaTime * (andando ? 7f : 4f));
+
+        // Un paso = media vuelta (π). Más rápido si vas más rápido.
+        float ritmo = Mathf.Clamp(vel / Mathf.Max(0.1f, velocidadReferencia), 0.5f, 1.3f);
+        if (andando || pesoBob > 0.01f)
         {
-            float ritmo = Mathf.Clamp(vel / Mathf.Max(0.1f, velocidadReferencia), 0.5f, 1.3f);
             bobTimer += Time.deltaTime * pasosPorSegundo * Mathf.PI * ritmo;
+            if (bobTimer > Mathf.PI * 2f) bobTimer -= Mathf.PI * 2f;
         }
+
+        float fuerza = pesoBob * Mathf.Clamp(ritmo, 0.7f, 1.1f);
+
+        float s = Mathf.Sin(bobTimer);
+        float paso = Mathf.Abs(s) - 0.637f;   // la cabeza cae al pisar (golpe seco) y sube suave
+
+        float respira = Mathf.Sin(Time.time * 1.6f) * respiracion * (1f - pesoBob);
+
+        Vector3 objetivoPos = new Vector3(
+            s * amplitudLateral * fuerza,
+            paso * amplitudVertical * fuerza + respira,
+            0f);
+        float objetivoRoll = s * inclinacion * fuerza;
+        float objetivoCabeceo = -paso * cabeceo * fuerza;
+
+        // El suavizado redondea el movimiento para que no sea mecánico
+        float k = 1f - Mathf.Exp(-suavizado * Time.deltaTime);
+        bobPos = Vector3.Lerp(bobPos, objetivoPos, k);
+        bobRoll = Mathf.Lerp(bobRoll, objetivoRoll, k);
+        bobPitch = Mathf.Lerp(bobPitch, objetivoCabeceo, k);
     }
 
     // ---------- Transiciones ----------

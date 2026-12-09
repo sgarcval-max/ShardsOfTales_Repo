@@ -139,12 +139,14 @@ public class SalirJuego : MonoBehaviour
             t += Time.unscaledDeltaTime / DuracionFundido;
             float k = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t));
 
-            fundido.color = new Color(0f, 0f, 0f, k);
+            Color c = ColoresJuego.Fundido;
+            c.a = k;
+            fundido.color = c;
             AudioListener.volume = volumenInicial * (1f - k);
             yield return null;
         }
 
-        fundido.color = Color.black;
+        fundido.color = ColoresJuego.Fundido;
         yield return new WaitForSecondsRealtime(0.3f);
 
         AudioListener.volume = volumenInicial;
