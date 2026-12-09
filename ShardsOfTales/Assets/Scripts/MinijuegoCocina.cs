@@ -13,6 +13,7 @@ public class MinijuegoCocina : MonoBehaviour
 
     public float radioInteraccion = 2.6f;
     public float tiempoCocinar = 3f;
+    public Transform[] puntosCocina;   // los 6 muebles del decorado: olla, sartén, cazo, despensa, caja de carne y nevera
 
     class Punto
     {
@@ -70,6 +71,13 @@ public class MinijuegoCocina : MonoBehaviour
 
     void ConstruirCocina()
     {
+        // Si el decorado de la escena ya tiene los 6 muebles, no se crea el escenario de prueba
+        if (MueblesDeLaEscena())
+        {
+            UsarMueblesDeLaEscena();
+            return;
+        }
+
         Color crema = new Color(1f, 0.95f, 0.78f);
         Color naranja = new Color(1f, 0.7f, 0.35f);
 
@@ -99,6 +107,44 @@ public class MinijuegoCocina : MonoBehaviour
         AnadirPunto("la despensa", Ingrediente.Espaguetis, true, new Vector3(-9f, 0f, -5f), new Color(0.4f, 0.28f, 0.2f));
         AnadirPunto("la caja de carne", Ingrediente.Albondigas, true, new Vector3(0f, 0f, -5f), new Color(0.6f, 0.65f, 0.7f));
         AnadirPunto("la nevera", Ingrediente.Tomate, true, new Vector3(9f, 0f, -5f), new Color(0.8f, 0.9f, 0.95f));
+    }
+
+    bool MueblesDeLaEscena()
+    {
+        if (puntosCocina == null || puntosCocina.Length != 6) return false;
+
+        foreach (Transform t in puntosCocina)
+            if (t == null) return false;
+
+        return true;
+    }
+
+    void UsarMueblesDeLaEscena()
+    {
+        string[] nombres = { "la olla", "la sartén", "el cazo", "la despensa", "la caja de carne", "la nevera" };
+        Ingrediente[] ingredientes =
+        {
+            Ingrediente.Espaguetis, Ingrediente.Albondigas, Ingrediente.Tomate,
+            Ingrediente.Espaguetis, Ingrediente.Albondigas, Ingrediente.Tomate
+        };
+
+        for (int i = 0; i < 6; i++)
+            AnadirPuntoEscena(nombres[i], ingredientes[i], i >= 3, puntosCocina[i].position);
+    }
+
+    // Igual que AnadirPunto, pero sin crear el mueble (ya está en la escena): solo la marca y el punto
+    void AnadirPuntoEscena(string nombre, Ingrediente ing, bool esFuente, Vector3 centro)
+    {
+        Punto p = new Punto();
+        p.nombre = nombre;
+        p.ing = ing;
+        p.esFuente = esFuente;
+        p.pos = new Vector3(centro.x, 0f, centro.z);
+        p.marcador = Crear(PrimitiveType.Cube, "Marca_" + titulo[(int)ing],
+            new Vector3(centro.x, 1.2f, centro.z), new Vector3(1.1f, 0.3f, 1.1f),
+            colorIng[(int)ing], false);
+        p.marcador.SetActive(esFuente);
+        puntos.Add(p);
     }
 
     void AnadirPunto(string nombre, Ingrediente ing, bool esFuente, Vector3 centro, Color colorMueble)
