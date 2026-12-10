@@ -47,6 +47,13 @@ public class CameraFollow : MonoBehaviour
         transform.position = pos;
     }
 
+    // Dónde estaría la cámara si el jugador estuviera en esta posición (con los límites aplicados)
+    public Vector3 PosicionPara(Vector3 posJugador)
+    {
+        Vector3 pos = posJugador + offset;
+        return usarLimites ? Limitar(pos) : pos;
+    }
+
     // Evita que el borde de la pantalla salga del escenario
     Vector3 Limitar(Vector3 pos)
     {

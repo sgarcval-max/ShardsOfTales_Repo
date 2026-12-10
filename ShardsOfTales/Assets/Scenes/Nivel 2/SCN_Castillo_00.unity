@@ -689,8 +689,14 @@ MonoBehaviour:
   pie: {fileID: 788077054}
   cima: {fileID: 834362956}
   descansillo: {fileID: 801938690}
+  escenaDestino: SCN_SalaRosa_00
+  adelante: 1
+  condicion: 4
+  mensajeBloqueado: "A\xFAn no puedes entrar. Habla primero con la Bestia."
+  textoMensaje: {fileID: 1953148300}
   velocidad: 5
   radioPie: 1.8
+  esperaAntesDeBajar: 0.9
 --- !u!4 &196204950
 Transform:
   m_ObjectHideFlags: 0
@@ -874,6 +880,7 @@ MonoBehaviour:
   player: {fileID: 1124103493}
   bestia: {fileID: 128967693}
   textoMensaje: {fileID: 1953148300}
+  escalera: {fileID: 196204949}
   posicionesX:
   - -2
   - 6.6
@@ -1662,7 +1669,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 1124103493}
-  offset: {x: 0, y: 2.5, z: -9}
+  offset: {x: 0, y: -2.91, z: -4.84}
   smoothSpeed: 5
   velocidadPuntoFijo: 2.5
   usarLimites: 1
@@ -3713,7 +3720,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1908583363}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6d975c58c259c454682c73ea0fb2fdff, type: 3}
   m_Name: 
@@ -4277,8 +4284,8 @@ SceneRoots:
   - {fileID: 1393694815}
   - {fileID: 1908583366}
   - {fileID: 1770336716}
+  - {fileID: 196204950}
   - {fileID: 255564473}
   - {fileID: 1256990057}
   - {fileID: 1710375074}
   - {fileID: 721488080}
-  - {fileID: 196204950}

@@ -2850,7 +2850,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 287906678}
-  offset: {x: 0, y: 2.5, z: -9}
+  offset: {x: 0, y: -2.91, z: -5.4}
   smoothSpeed: 5
   velocidadPuntoFijo: 2.5
   usarLimites: 1

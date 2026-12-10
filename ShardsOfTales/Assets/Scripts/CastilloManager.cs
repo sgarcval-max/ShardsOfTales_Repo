@@ -7,6 +7,7 @@ public class CastilloManager : MonoBehaviour
     public Transform player;
     public GameObject bestia;
     public TMP_Text textoMensaje;
+    public EscaleraCastillo escalera;
 
     // Dónde aparece el jugador según la puerta: inicio, puerta del comedor, (libre),
     // y lo alto de la escalera (sala de la rosa)
@@ -40,6 +41,9 @@ public class CastilloManager : MonoBehaviour
 
         Camera cam = Camera.main;
         if (cam != null) cam.transform.position = player.position + offsetCamara;
+
+        // Al volver de la sala de la rosa, el jugador baja solo por la escalera
+        if (indice == 3 && escalera != null) escalera.EmpezarBajando();
 
         bool listos = GameState.velasCompletadas && GameState.cocinaCompletada;
         bestia.SetActive(listos);
