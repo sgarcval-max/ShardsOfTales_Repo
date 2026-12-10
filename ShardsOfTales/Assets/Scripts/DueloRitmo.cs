@@ -6,6 +6,22 @@ using System.Collections.Generic;
 
 public class DueloRitmo : MonoBehaviour
 {
+    [System.Serializable]
+    public class FaseDuelo
+    {
+        public string nombre = "Normal";
+        public float bpm = 110f;               // velocidad de la música
+        public float tiempoViaje = 1.8f;       // lo que tarda cada nota en bajar (menos = más rápido)
+        public float ventana = 0.18f;          // margen para acertar, en segundos (menos = más difícil)
+        public float vidaInicial = 0.5f;
+        public float vidaAcierto = 0.03f;
+        public float vidaFallo = 0.07f;
+
+        // 0 a 3 = carril de la nota. El punto es un silencio. Cada carácter dura medio tiempo.
+        [TextArea(2, 6)]
+        public string patron = "0.1.2.3.1.2.0.3.0123.3210.0.2.1.3.0.1.2.3.1.0.3.2.0.1.1.2.2.3.3.0.0.1230.3210.0.2.1.3.0.1.2.3.1.3.0.";
+    }
+
     public GameObject panelDuelo;
     public RectTransform panelNotas;
     public RectTransform[] receptores;
@@ -14,17 +30,49 @@ public class DueloRitmo : MonoBehaviour
     public TMP_Text textoPuntos;
     public PlayerPlatformer2D player;
 
-    public float bpm = 110f;
-    public float tiempoViaje = 1.8f;
-    public float ventana = 0.18f;
     public float yInicio = 650f;
-    public float vidaInicial = 0.5f;
-    public float vidaAcierto = 0.03f;
-    public float vidaFallo = 0.07f;
     public string escenaFinal = "SCN_Hub_00";
 
-    // 0 a 3 = carril de la nota. El punto es un silencio.
-    public string patron = "0.1.2.3.1.2.0.3.0123.3210.0.2.1.3.0.1.2.3.1.0.3.2.0.1.1.2.2.3.3.0.0.1230.3210.0.2.1.3.0.1.2.3.1.3.0.";
+    [Header("Fases")]
+    public int faseInicial = 0;                  // para probar: 0 fácil, 1 normal, 2 difícil
+    public bool reintentarDesdeLaFase1 = false;  // si pierdes: ¿vuelves a la fase 1 o repites la fase actual?
+
+    public FaseDuelo[] fases =
+    {
+        new FaseDuelo
+        {
+            nombre = "Fácil",
+            bpm = 90f,
+            tiempoViaje = 2.2f,
+            ventana = 0.24f,
+            vidaInicial = 0.6f,
+            vidaAcierto = 0.05f,
+            vidaFallo = 0.04f,
+            patron = "0.1.2.3.1.2.0.3.1.2.3.0.2.1.3.0.1.2.3.1.0.3.2.1.0.2.1.3.2.0.3.1."
+        },
+        new FaseDuelo
+        {
+            nombre = "Normal",
+            bpm = 110f,
+            tiempoViaje = 1.8f,
+            ventana = 0.18f,
+            vidaInicial = 0.5f,
+            vidaAcierto = 0.03f,
+            vidaFallo = 0.07f,
+            patron = "0.1.2.3.1.2.0.3.0123.3210.0.2.1.3.0.1.2.3.1.0.3.2.0.1.1.2.2.3.3.0.0.1230.3210.0.2.1.3.0.1.2.3.1.3.0."
+        },
+        new FaseDuelo
+        {
+            nombre = "Difícil",
+            bpm = 125f,
+            tiempoViaje = 1.45f,
+            ventana = 0.14f,
+            vidaInicial = 0.45f,
+            vidaAcierto = 0.025f,
+            vidaFallo = 0.09f,
+            patron = "0123.3210.0213.1302.00.11.22.33.0123.3210.01.23.32.10.0.3.0.3.1.2.1.2.0123.3210.0213.1302.0123.3210."
+        }
+    };
 
     public Color[] colorCarril =
     {
@@ -43,6 +91,7 @@ public class DueloRitmo : MonoBehaviour
     }
 
     private List<Nota> notas = new List<Nota>();
+    private int faseActual;
     private int siguienteSpawn;
     private float tiempoCancion;
     private float ultimoTiempo;
@@ -52,9 +101,15 @@ public class DueloRitmo : MonoBehaviour
     private bool jugando;
     private bool activo;
 
+    FaseDuelo Fase
+    {
+        get { return fases[Mathf.Clamp(faseActual, 0, fases.Length - 1)]; }
+    }
+
     void Awake()
     {
         if (panelDuelo != null) panelDuelo.SetActive(false);
+        if (fases == null || fases.Length == 0) fases = new FaseDuelo[] { new FaseDuelo() };
     }
 
     // Lo llama la conversación con el flautista cuando termina
@@ -63,21 +118,34 @@ public class DueloRitmo : MonoBehaviour
         if (activo) return;
         activo = true;
 
+        faseActual = Mathf.Clamp(faseInicial, 0, fases.Length - 1);
+
         panelDuelo.SetActive(true);
         if (player != null) player.enabled = false;
 
         PonerEtiquetas();
-        StartCoroutine(Partida(true));
+        StartCoroutine(Partida(true, false));
     }
 
-    IEnumerator Partida(bool primera)
+    // Empieza la fase actual: saludo (solo la primera vez), título de la fase y cuenta atrás
+    IEnumerator Partida(bool primera, bool repeticion)
     {
         Reiniciar();
 
-        Mostrar(primera
-            ? "¡Prepárate!\nPulsa las teclas de abajo al ritmo."
-            : "¡Otra vez!");
-        yield return new WaitForSeconds(primera ? 2.5f : 1.5f);
+        if (primera)
+        {
+            Mostrar("¡Prepárate!\nPulsa las teclas de abajo al ritmo.");
+            yield return new WaitForSeconds(2.5f);
+        }
+
+        if (repeticion)
+        {
+            Mostrar("¡Otra vez!");
+            yield return new WaitForSeconds(1.2f);
+        }
+
+        Mostrar("FASE " + (faseActual + 1) + ": " + Fase.nombre.ToUpper());
+        yield return new WaitForSeconds(1.6f);
 
         for (int i = 3; i >= 1; i--)
         {
@@ -86,7 +154,7 @@ public class DueloRitmo : MonoBehaviour
         }
 
         Mostrar("¡Ya!");
-        tiempoCancion = -tiempoViaje;
+        tiempoCancion = -Fase.tiempoViaje;
         jugando = true;
 
         yield return new WaitForSeconds(0.8f);
@@ -99,7 +167,7 @@ public class DueloRitmo : MonoBehaviour
         ConstruirNotas();
 
         siguienteSpawn = 0;
-        vida = vidaInicial;
+        vida = Fase.vidaInicial;
         aciertos = 0;
         fallos = 0;
         ActualizarUI();
@@ -110,7 +178,8 @@ public class DueloRitmo : MonoBehaviour
         notas.Clear();
         ultimoTiempo = 0f;
 
-        float paso = 60f / bpm / 2f;
+        string patron = Fase.patron;
+        float paso = 60f / Fase.bpm / 2f;
         for (int i = 0; i < patron.Length; i++)
         {
             char c = patron[i];
@@ -147,8 +216,11 @@ public class DueloRitmo : MonoBehaviour
 
         tiempoCancion += Time.deltaTime;
 
+        float viaje = Fase.tiempoViaje;
+        float margen = Fase.ventana;
+
         while (siguienteSpawn < notas.Count &&
-               notas[siguienteSpawn].tiempo - tiempoCancion <= tiempoViaje)
+               notas[siguienteSpawn].tiempo - tiempoCancion <= viaje)
         {
             CrearVisual(notas[siguienteSpawn]);
             siguienteSpawn++;
@@ -165,11 +237,11 @@ public class DueloRitmo : MonoBehaviour
             if (n.resuelta) continue;
 
             float restante = n.tiempo - tiempoCancion;
-            float y = yReceptor + (restante / tiempoViaje) * (yInicio - yReceptor);
+            float y = yReceptor + (restante / viaje) * (yInicio - yReceptor);
             float x = receptores[n.carril].anchoredPosition.x;
             n.rt.anchoredPosition = new Vector2(x, y);
 
-            if (restante < -ventana) Fallo(n);
+            if (restante < -margen) Fallo(n);
         }
 
         if (vida <= 0f)
@@ -178,7 +250,7 @@ public class DueloRitmo : MonoBehaviour
             return;
         }
 
-        if (siguienteSpawn >= notas.Count && tiempoCancion > ultimoTiempo + ventana + 0.5f)
+        if (siguienteSpawn >= notas.Count && tiempoCancion > ultimoTiempo + margen + 0.5f)
             StartCoroutine(Final(true));
     }
 
@@ -221,7 +293,7 @@ public class DueloRitmo : MonoBehaviour
     void Intentar(int carril)
     {
         Nota mejor = null;
-        float mejorDif = ventana;
+        float mejorDif = Fase.ventana;
 
         for (int i = 0; i < siguienteSpawn; i++)
         {
@@ -244,7 +316,7 @@ public class DueloRitmo : MonoBehaviour
         n.resuelta = true;
         Destroy(n.rt.gameObject);
         aciertos++;
-        vida = Mathf.Clamp01(vida + vidaAcierto);
+        vida = Mathf.Clamp01(vida + Fase.vidaAcierto);
         ActualizarUI();
     }
 
@@ -253,7 +325,7 @@ public class DueloRitmo : MonoBehaviour
         n.resuelta = true;
         Destroy(n.rt.gameObject);
         fallos++;
-        vida = Mathf.Clamp01(vida - vidaFallo);
+        vida = Mathf.Clamp01(vida - Fase.vidaFallo);
         ActualizarUI();
     }
 
@@ -275,7 +347,8 @@ public class DueloRitmo : MonoBehaviour
     void ActualizarUI()
     {
         barraVida.localScale = new Vector3(vida, 1f, 1f);
-        textoPuntos.text = "Aciertos: " + aciertos + "   Fallos: " + fallos;
+        textoPuntos.text = "Fase " + (faseActual + 1) + "/" + fases.Length +
+                           "   Aciertos: " + aciertos + "   Fallos: " + fallos;
     }
 
     void Mostrar(string texto)
@@ -296,6 +369,17 @@ public class DueloRitmo : MonoBehaviour
 
         if (bueno)
         {
+            // Si quedan fases, se pasa a la siguiente
+            if (faseActual < fases.Length - 1)
+            {
+                Mostrar("¡Fase superada!");
+                yield return new WaitForSeconds(2f);
+
+                faseActual++;
+                yield return Partida(false, false);
+                yield break;
+            }
+
             GameState.flautistaCompletado = true;
             GameState.finalFlautistaBueno = true;
 
@@ -312,9 +396,16 @@ public class DueloRitmo : MonoBehaviour
             PanelDerrota.Mostrar(
                 "HAS PERDIDO",
                 "El flautista se marcha con todos los niños...\n(Final malo)",
-                () => StartCoroutine(Partida(false)),
+                Reintentar,
                 IrAlMenu);
         }
+    }
+
+    // Volver a intentar: repite la fase actual (o empieza desde la primera, según la casilla)
+    void Reintentar()
+    {
+        if (reintentarDesdeLaFase1) faseActual = 0;
+        StartCoroutine(Partida(false, true));
     }
 
     // El jugador se rinde: el libro queda con el final malo (si no lo había completado ya)
