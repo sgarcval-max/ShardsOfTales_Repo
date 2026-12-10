@@ -1861,7 +1861,7 @@ GameObject:
   - component: {fileID: 476376862}
   - component: {fileID: 476376863}
   m_Layer: 0
-  m_Name: SPR_Casa_E_Pared
+  m_Name: SPR_CasaA.3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1931,7 +1931,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 57f4c3ada74c06d4c9ab03974c9a1c85, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1aa3f8330070e794f9580d4ee300b0ba, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -3759,7 +3759,7 @@ GameObject:
   - component: {fileID: 962947110}
   - component: {fileID: 962947111}
   m_Layer: 0
-  m_Name: SPR_Casa_C_Pared
+  m_Name: SPR_CasaB.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3829,7 +3829,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: a0e8b6a50cc8f9b468bb964bdeb8e6e1, type: 3}
+  m_Sprite: {fileID: 21300000, guid: cb39b32bdc160854f85a8fbe83a18181, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5219,7 +5219,7 @@ GameObject:
   - component: {fileID: 1316642409}
   - component: {fileID: 1316642410}
   m_Layer: 0
-  m_Name: SPR_Casa_B_Pared
+  m_Name: SPR_CasaA.2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5234,7 +5234,7 @@ Transform:
   m_GameObject: {fileID: 1316642408}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -11.49, y: 3.98, z: 1.6}
+  m_LocalPosition: {x: -11.8, y: 3.98, z: 1.6}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -5289,7 +5289,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 2b20ba0209e2b7d409a1daea63c52b61, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e5138c6152a51044aa3a85f8c3030f30, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5674,7 +5674,7 @@ GameObject:
   - component: {fileID: 1428824457}
   - component: {fileID: 1428824458}
   m_Layer: 0
-  m_Name: SPR_Casa_F_Pared
+  m_Name: SPR_CasaC.3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5689,7 +5689,7 @@ Transform:
   m_GameObject: {fileID: 1428824456}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 15.99, y: 3.98, z: 2}
+  m_LocalPosition: {x: 15.99, y: 4.91, z: 2}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -5744,7 +5744,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 4f264979c3a6d7146a20d9bf99f8b570, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c8f54c94908b80447a717b0dc8d9fef5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5892,7 +5892,7 @@ GameObject:
   - component: {fileID: 1460197672}
   - component: {fileID: 1460197673}
   m_Layer: 0
-  m_Name: SPR_Casa_A_Pared
+  m_Name: SPR_CasaC.1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5907,7 +5907,7 @@ Transform:
   m_GameObject: {fileID: 1460197671}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17.28, y: 3.98, z: 2}
+  m_LocalPosition: {x: -17.89, y: 4.91, z: 2}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -5962,7 +5962,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 4f264979c3a6d7146a20d9bf99f8b570, type: 3}
+  m_Sprite: {fileID: 21300000, guid: af0047c287901f14d980fb8990c31b41, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -8805,7 +8805,7 @@ GameObject:
   - component: {fileID: 1974707743}
   - component: {fileID: 1974707744}
   m_Layer: 0
-  m_Name: SPR_Casa_D_Pared
+  m_Name: SPR_CasaB.2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -8875,7 +8875,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: feb9e1babdc64bb478d1aeadec34d3b6, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6ee52fd8e1befe344b30547b5f0058b7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

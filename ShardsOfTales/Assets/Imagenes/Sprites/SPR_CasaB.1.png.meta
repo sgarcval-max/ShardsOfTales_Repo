@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: a0e8b6a50cc8f9b468bb964bdeb8e6e1
+guid: cb39b32bdc160854f85a8fbe83a18181
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6076467490512445634
-    second: Casa2_VariacionTextura1_0
+      213: -2592799529226238262
+    second: SPR_CasaB.1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,7 +113,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Casa2_VariacionTextura1_0
+      name: SPR_CasaB.1_0
       rect:
         serializedVersion: 2
         x: 0
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2c02435fcf2f35450800000000000000
-      internalID: 6076467490512445634
+      spriteID: ac68baeb096840cd0800000000000000
+      internalID: -2592799529226238262
       vertices: []
       indices: 
       edges: []

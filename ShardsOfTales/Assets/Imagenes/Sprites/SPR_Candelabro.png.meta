@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 4f264979c3a6d7146a20d9bf99f8b570
+guid: 102b6d628d190fe428e3b85a80d0cadb
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -7232433369616817445
-    second: Casa1_VariacionTextura1_0
+      213: -4932582416052197652
+    second: SPR_Candelabro (1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Casa1_VariacionTextura1_0
+      name: SPR_Candelabro (1)_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 1000
-        height: 1000
+        width: 172
+        height: 537
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: bd2ee4e5b2c31ab90800000000000000
-      internalID: -7232433369616817445
+      spriteID: ce6eed13d62fb8bb0800000000000000
+      internalID: -4932582416052197652
       vertices: []
       indices: 
       edges: []
