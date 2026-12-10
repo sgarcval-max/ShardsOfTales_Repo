@@ -1171,7 +1171,7 @@ Transform:
   m_GameObject: {fileID: 529326306}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.4999995, y: 0.85, z: 0.8}
+  m_LocalPosition: {x: 4.5799994, y: 0.85, z: 0.8}
   m_LocalScale: {x: 0.9, y: 1.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1726,6 +1726,66 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &836469826
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 836469828}
+  - component: {fileID: 836469827}
+  m_Layer: 0
+  m_Name: Intro_Cueva
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &836469827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 836469826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00daa8710971bfd48821ef1a6c8665f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IntroCueva
+  jugarSecuencia: 1
+  player: {fileID: 658105745}
+  puntoCamara: {fileID: 892840411}
+  panelDialogo: {fileID: 2124330968}
+  textoDialogo: {fileID: 1681771807}
+  esperaInicial: 2.5
+  tiempoMaximoViaje: 4
+  tiempoVuelta: 1.5
+  lineasNinos:
+  - "Ni\xF1o: \xA1Ay\xFAdanos! El flautista nos hechiz\xF3 con su melod\xEDa y no
+    podemos movernos."
+  - "Ni\xF1a: Tengo miedo... Quiero volver a casa con mi mam\xE1."
+  - "Ni\xF1o: T\xFA puedes vencerlo. \xA1Toca mejor que \xE9l!"
+  lineasFlautista:
+  - "Flautista: \xA1Silencio, ni\xF1os! Alguien se acerca a mi cueva..."
+  - "Flautista: Ja, ja, ja... Que venga. Nadie me quita mi m\xFAsica."
+--- !u!4 &836469828
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 836469826}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &841297822
 GameObject:
   m_ObjectHideFlags: 0
@@ -1752,7 +1812,7 @@ Transform:
   m_GameObject: {fileID: 841297822}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.9000001, y: 0.85, z: 0.8}
+  m_LocalPosition: {x: 2.18, y: 0.85, z: 0.8}
   m_LocalScale: {x: 0.9, y: 1.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1947,7 +2007,7 @@ Transform:
   m_GameObject: {fileID: 865518779}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.3007058, w: 0.95371693}
-  m_LocalPosition: {x: 10.429999, y: 1.1, z: 0.3}
+  m_LocalPosition: {x: 7.07, y: 1.1, z: 0.3}
   m_LocalScale: {x: 0.18, y: 1.5, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2012,6 +2072,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &892840410
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 892840411}
+  m_Layer: 0
+  m_Name: Punto_Camara_Ninos
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &892840411
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 892840410}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 9, y: 2.4, z: -7.2000003}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &984550505
 GameObject:
   m_ObjectHideFlags: 0
@@ -3132,7 +3223,7 @@ Transform:
   m_GameObject: {fileID: 1267685966}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.28, y: 0, z: 0}
+  m_LocalPosition: {x: 7.9200006, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3875,8 +3966,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.4, y: 2.4, z: 4}
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Size: {x: 3.9467545, y: 2.4, z: 4}
+  m_Center: {x: 3.6361394, y: 1, z: 0}
 --- !u!4 &1649619904
 Transform:
   m_ObjectHideFlags: 0
@@ -5039,7 +5130,7 @@ Transform:
   m_GameObject: {fileID: 2053648070}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.3499999, y: 0.85, z: 0.8}
+  m_LocalPosition: {x: 3.4299998, y: 0.85, z: 0.8}
   m_LocalScale: {x: 0.9, y: 1.7, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5702,5 +5793,7 @@ SceneRoots:
   - {fileID: 435073652}
   - {fileID: 1225796797}
   - {fileID: 1649619904}
+  - {fileID: 892840411}
+  - {fileID: 836469828}
   - {fileID: 1703384135}
   - {fileID: 2084019590}

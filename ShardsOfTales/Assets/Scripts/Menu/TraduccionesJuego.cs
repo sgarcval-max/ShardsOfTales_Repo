@@ -197,6 +197,10 @@ public static class TraduccionesJuego
         new[] { "Niña: Tengo miedo... Quiero volver a casa con mi mamá.", "Girl: I'm scared... I want to go home to my mom." },
         new[] { "Niño: Tú puedes vencerlo. ¡Toca mejor que él!", "Boy: You can beat him. Play better than he does!" },
         
+                // ---------- Diálogo: entrada de la cueva (el flautista) ----------
+        new[] { "Flautista: ¡Silencio, niños! Alguien se acerca a mi cueva...", "Piper: Quiet, children! Someone is approaching my cave..." },
+        new[] { "Flautista: Ja, ja, ja... Que venga. Nadie me quita mi música.", "Piper: Ha, ha, ha... Let them come. Nobody takes my music from me." },
+        
         // ---------- Diálogo: el flautista (cueva) ----------
         new[] { "Vaya, vaya... Has llegado hasta mi cueva.", "Well, well... You've made it to my cave." },
         new[] { "Los niños ya me pertenecen. Mi melodía los ha hechizado.", "The children are mine now. My melody has bewitched them." },
