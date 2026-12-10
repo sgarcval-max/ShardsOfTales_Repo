@@ -1,28 +1,84 @@
 ﻿using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using TMPro;
 using System.Collections;
 using System.Collections.Generic;
 
 public class MinijuegoRosa : MonoBehaviour
 {
+    [System.Serializable]
+    public class FaseRosa
+    {
+        public string nombre = "Normal";
+        public int totalMoscas = 10;              // moscas que hay que derrotar para pasar la fase
+        public int maxActivas = 4;                // máximo de moscas a la vez en pantalla
+        public float velocidadInicial = 170f;
+        public float incrementoVelocidad = 15f;   // lo que aumenta la velocidad con cada mosca derrotada
+        public float intervaloInicial = 2.2f;     // segundos entre una mosca y la siguiente
+        public float intervaloMinimo = 0.9f;
+        public float reduccionIntervalo = 0.12f;
+
+        [Range(0f, 1f)]
+        public float probabilidadRafaga = 0.15f;  // probabilidad de que salgan varias a la vez
+        public int tamanoRafaga = 2;              // cuántas salen a la vez, como máximo, en una ráfaga
+    }
+
     public GameObject panel;
     public TMP_Text textoInfo;
     public TMP_Text textoMensaje;
     public MonoBehaviour player;
 
-    public int totalMoscas = 10;
     public int toquesMaximos = 3;
-    public int maxActivas = 4;
-    public float velocidadInicial = 170f;
-    public float incrementoVelocidad = 15f;
-    public float intervaloInicial = 2.2f;
-    public float intervaloMinimo = 0.9f;
-    public float reduccionIntervalo = 0.12f;
     public string teclasPosibles = "ASDFQWERZXCV";
     public bool reintentarAlPerder = true;
     public string escenaFinal = "SCN_Hub_00";
+
+    [Header("Fases")]
+    public int faseInicial = 0;                   // para probar: 0 fácil, 1 normal, 2 difícil
+    public bool reintentarDesdeLaFase1 = false;   // si pierdes: ¿vuelves a la fase 1 o repites la fase actual?
+
+    public FaseRosa[] fases =
+    {
+        new FaseRosa
+        {
+            nombre = "Fácil",
+            totalMoscas = 6,
+            maxActivas = 2,
+            velocidadInicial = 130f,
+            incrementoVelocidad = 8f,
+            intervaloInicial = 2.8f,
+            intervaloMinimo = 1.6f,
+            reduccionIntervalo = 0.1f,
+            probabilidadRafaga = 0f,
+            tamanoRafaga = 1
+        },
+        new FaseRosa
+        {
+            nombre = "Normal",
+            totalMoscas = 10,
+            maxActivas = 4,
+            velocidadInicial = 170f,
+            incrementoVelocidad = 15f,
+            intervaloInicial = 2.2f,
+            intervaloMinimo = 0.9f,
+            reduccionIntervalo = 0.12f,
+            probabilidadRafaga = 0.15f,
+            tamanoRafaga = 2
+        },
+        new FaseRosa
+        {
+            nombre = "Difícil",
+            totalMoscas = 15,
+            maxActivas = 6,
+            velocidadInicial = 200f,
+            incrementoVelocidad = 12f,
+            intervaloInicial = 1.8f,
+            intervaloMinimo = 0.8f,
+            reduccionIntervalo = 0.12f,
+            probabilidadRafaga = 0.35f,
+            tamanoRafaga = 3
+        }
+    };
 
     public Vector2 centroRosa = new Vector2(0f, 40f);
     public float radioRosa = 80f;
@@ -48,6 +104,7 @@ public class MinijuegoRosa : MonoBehaviour
     private Image florCentro;
     private List<Mosca> moscas = new List<Mosca>();
 
+    private int faseActual;
     private bool activo;
     private bool jugando;
     private bool victoria;
@@ -56,6 +113,11 @@ public class MinijuegoRosa : MonoBehaviour
     private float intervalo;
     private float tiempoSpawn;
 
+    FaseRosa Fase
+    {
+        get { return fases[Mathf.Clamp(faseActual, 0, fases.Length - 1)]; }
+    }
+
     Vector2 PuntoRosa
     {
         get { return centroRosa + new Vector2(0f, 70f); }
@@ -63,6 +125,8 @@ public class MinijuegoRosa : MonoBehaviour
 
     void Start()
     {
+        if (fases == null || fases.Length == 0) fases = new FaseRosa[] { new FaseRosa() };
+
         contenedor = panel.GetComponent<RectTransform>();
         circulo = CrearCirculo(128);
 
@@ -190,6 +254,7 @@ public class MinijuegoRosa : MonoBehaviour
         player.enabled = false;
         panel.SetActive(true);
 
+        faseActual = 0;
         Reiniciar();
         textoInfo.text = "La rosa está a salvo";
         Mostrar("La rosa luce preciosa. ¡Gracias por cuidarla!");
@@ -207,16 +272,30 @@ public class MinijuegoRosa : MonoBehaviour
         player.enabled = false;
         panel.SetActive(true);
 
-        bool primera = true;
+        faseActual = Mathf.Clamp(faseInicial, 0, fases.Length - 1);
+
+        bool intro = true;
+        bool repetir = false;
 
         while (true)
         {
             Reiniciar();
 
-            Mostrar(primera
-                ? "Pulsa la tecla que lleva cada mosca para derrotarla\nantes de que toque la rosa."
-                : "¡Otra vez! Protege la rosa.");
-            yield return new WaitForSeconds(primera ? 3.5f : 1.8f);
+            if (intro)
+            {
+                Mostrar("Pulsa la tecla que lleva cada mosca para derrotarla\nantes de que toque la rosa.");
+                yield return new WaitForSeconds(3.5f);
+                intro = false;
+            }
+            else if (repetir)
+            {
+                Mostrar("¡Otra vez! Protege la rosa.");
+                yield return new WaitForSeconds(1.8f);
+                repetir = false;
+            }
+
+            Mostrar("FASE " + (faseActual + 1) + ": " + Fase.nombre.ToUpper());
+            yield return new WaitForSeconds(1.6f);
             Ocultar();
 
             victoria = false;
@@ -225,13 +304,27 @@ public class MinijuegoRosa : MonoBehaviour
 
             LimpiarMoscas();
 
-            if (victoria) break;
+            if (victoria)
+            {
+                // Si quedan fases, se pasa a la siguiente
+                if (faseActual < fases.Length - 1)
+                {
+                    Mostrar("¡Fase superada!");
+                    yield return new WaitForSeconds(2f);
+                    faseActual++;
+                    continue;
+                }
+
+                break;
+            }
 
             if (reintentarAlPerder)
             {
                 Mostrar("La rosa se ha marchitado...\n¡Inténtalo de nuevo!");
                 yield return new WaitForSeconds(3f);
-                primera = false;
+
+                if (reintentarDesdeLaFase1) faseActual = 0;
+                repetir = true;
             }
             else
             {
@@ -257,6 +350,7 @@ public class MinijuegoRosa : MonoBehaviour
         if (!jugando) return;
 
         float dt = Time.deltaTime;
+        FaseRosa f = Fase;
 
         // Teclas
         foreach (char ch in Controles.TextoEscrito())
@@ -264,17 +358,26 @@ public class MinijuegoRosa : MonoBehaviour
             if (char.IsLetter(ch)) Intentar(char.ToUpper(ch));
         }
 
-        // Aparecen moscas
+        // Aparecen moscas, a veces varias a la vez
         tiempoSpawn -= dt;
-        if (tiempoSpawn <= 0f && Vivas() < maxActivas && derrotadas + Vivas() < totalMoscas)
+        if (tiempoSpawn <= 0f && Vivas() < f.maxActivas && derrotadas + Vivas() < f.totalMoscas)
         {
-            Aparecer();
-            intervalo = Mathf.Max(intervaloMinimo, intervalo - reduccionIntervalo);
-            tiempoSpawn = intervalo;
+            int cuantas = 1;
+            if (f.tamanoRafaga > 1 && Random.value < f.probabilidadRafaga)
+                cuantas = Random.Range(2, f.tamanoRafaga + 1);
+
+            // No más de las que caben en pantalla ni de las que faltan
+            cuantas = Mathf.Min(cuantas, f.maxActivas - Vivas());
+            cuantas = Mathf.Min(cuantas, f.totalMoscas - derrotadas - Vivas());
+
+            for (int i = 0; i < cuantas; i++) Aparecer();
+
+            intervalo = Mathf.Max(f.intervaloMinimo, intervalo - f.reduccionIntervalo);
+            tiempoSpawn = intervalo * (cuantas > 1 ? 1.4f : 1f);   // tras una ráfaga hay más respiro
         }
 
         // Vuelan hacia la rosa
-        float vel = velocidadInicial + incrementoVelocidad * derrotadas;
+        float vel = f.velocidadInicial + f.incrementoVelocidad * derrotadas;
 
         for (int i = moscas.Count - 1; i >= 0; i--)
         {
@@ -303,13 +406,13 @@ public class MinijuegoRosa : MonoBehaviour
             m.alaDer.localScale = new Vector3(1f, aleteo, 1f);
         }
 
-        // ¿Ha terminado?
+        // ¿Ha terminado la fase?
         if (toques >= toquesMaximos)
         {
             victoria = false;
             jugando = false;
         }
-        else if (derrotadas >= totalMoscas)
+        else if (derrotadas >= f.totalMoscas)
         {
             victoria = true;
             jugando = false;
@@ -433,7 +536,7 @@ public class MinijuegoRosa : MonoBehaviour
         LimpiarMoscas();
         derrotadas = 0;
         toques = 0;
-        intervalo = intervaloInicial;
+        intervalo = Fase.intervaloInicial;
         tiempoSpawn = 0.8f;
         ColorearRosa();
         RefrescarHud();
@@ -443,8 +546,9 @@ public class MinijuegoRosa : MonoBehaviour
 
     void RefrescarHud()
     {
-        textoInfo.text = "Moscas derrotadas: " + derrotadas + "/" + totalMoscas +
-                         "     ·     Salud de la rosa: " + (toquesMaximos - toques) + "/" + toquesMaximos;
+        textoInfo.text = "Fase " + (faseActual + 1) + "/" + fases.Length +
+                         "   ·   Moscas derrotadas: " + derrotadas + "/" + Fase.totalMoscas +
+                         "   ·   Salud de la rosa: " + (toquesMaximos - toques) + "/" + toquesMaximos;
     }
 
     void Mostrar(string texto)

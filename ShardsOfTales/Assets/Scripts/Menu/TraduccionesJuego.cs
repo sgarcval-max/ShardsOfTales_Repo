@@ -145,6 +145,8 @@ public static class TraduccionesJuego
         new[] { "Bella y la Bestia hacen las paces y el maleficio se rompe.", "Belle and the Beast make peace and the curse is broken." },
         new[] { "La rosa está a salvo", "The rose is safe" },
         new[] { "La rosa luce preciosa. ¡Gracias por cuidarla!", "The rose looks beautiful. Thank you for taking care of it!" },
+        new[] { "Fase {0}/{1}   ·   Moscas derrotadas: {2}/{3}   ·   Salud de la rosa: {4}/{5}",
+                "Phase {0}/{1}   ·   Flies defeated: {2}/{3}   ·   Rose health: {4}/{5}" },
 
         // ---------- Diálogo: el flautista (torre) ----------
         new[] { "Ay... estoy enfermo y no puedo salir de la torre.", "Ah... I'm sick and I can't leave the tower." },
