@@ -843,7 +843,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab8f89657b3dab24c95d07a874722b8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCocina
-  speed: 6
+  speed: 4.5
 --- !u!143 &287906680
 CharacterController:
   m_ObjectHideFlags: 0

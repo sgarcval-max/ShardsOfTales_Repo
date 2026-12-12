@@ -2998,8 +2998,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5518806132af1bd42b45db805217d6b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerPlatformer2D
-  speed: 6
-  jumpHeight: 2.5
+  speed: 4.5
+  jumpHeight: 1.5
   gravity: -25
   climbSpeed: 4
   sprite: {fileID: 1756345428}
