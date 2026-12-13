@@ -284,8 +284,38 @@ Transform:
   - {fileID: 2115668606}
   - {fileID: 1101245281}
   - {fileID: 1057630121}
-  - {fileID: 865518780}
   m_Father: {fileID: 1225796797}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &137321421
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 137321422}
+  m_Layer: 0
+  m_Name: Punto_Duelo_Camara
+  m_TagString: Untagged
+  m_Icon: {fileID: 7250588514170254948, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &137321422
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 137321421}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.6, y: 2.6, z: -4.0800004}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &157905162
 GameObject:
@@ -580,6 +610,79 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &248649719
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 248649721}
+  - component: {fileID: 248649720}
+  m_Layer: 0
+  m_Name: Preparacion_Duelo
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &248649720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 248649719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f927b5fad1aa12248a17bfb05b831d3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PreparacionDuelo
+  puntoCamara: {fileID: 137321422}
+  caminantes:
+  - quien: {fileID: 658105747}
+    destino: {fileID: 1858130146}
+    velocidad: 4
+    mirarAlLlegar: 1
+  - quien: {fileID: 1267685967}
+    destino: {fileID: 948485789}
+    velocidad: 3.5
+    mirarAlLlegar: 2
+  - quien: {fileID: 841297823}
+    destino: {fileID: 654010396}
+    velocidad: 3
+    mirarAlLlegar: 2
+  - quien: {fileID: 2053648071}
+    destino: {fileID: 1345771516}
+    velocidad: 3
+    mirarAlLlegar: 2
+  - quien: {fileID: 529326307}
+    destino: {fileID: 1130545036}
+    velocidad: 3
+    mirarAlLlegar: 2
+  desactivar:
+  - {fileID: 658105745}
+  - {fileID: 1267685969}
+  - {fileID: 1649619902}
+  avisoInteractuar: {fileID: 1895172729}
+  pausaFinal: 0.6
+  tiempoMaximo: 10
+--- !u!4 &248649721
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 248649719}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &283497587
 GameObject:
   m_ObjectHideFlags: 0
@@ -1271,7 +1374,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &469554961
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1339,6 +1442,7 @@ GameObject:
   m_Component:
   - component: {fileID: 529326307}
   - component: {fileID: 529326308}
+  - component: {fileID: 529326309}
   m_Layer: 0
   m_Name: SPR_Nino_Capturado_3
   m_TagString: Untagged
@@ -1420,6 +1524,21 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &529326309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 529326306}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab9740ed9d2ad84cbdfd61bfdc7a78b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MirarDondeVa
+  sprites: []
+  imagenMiraALaDerecha: 1
+  movimientoMinimo: 0.002
 --- !u!1 &555889376
 GameObject:
   m_ObjectHideFlags: 0
@@ -1684,6 +1803,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 614126960}
   m_CullTransparentMesh: 1
+--- !u!1 &654010395
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 654010396}
+  m_Layer: 0
+  m_Name: Punto_Duelo_Nino_1
+  m_TagString: Untagged
+  m_Icon: {fileID: 3936346786652291628, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &654010396
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 654010395}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 6.69, y: 1, z: 3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &658105744
 GameObject:
   m_ObjectHideFlags: 0
@@ -1793,7 +1943,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &662066938
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2435,6 +2585,7 @@ GameObject:
   m_Component:
   - component: {fileID: 841297823}
   - component: {fileID: 841297824}
+  - component: {fileID: 841297825}
   m_Layer: 0
   m_Name: SPR_Nino_Capturado_1
   m_TagString: Untagged
@@ -2516,6 +2667,21 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &841297825
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 841297822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab9740ed9d2ad84cbdfd61bfdc7a78b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MirarDondeVa
+  sprites: []
+  imagenMiraALaDerecha: 1
+  movimientoMinimo: 0.002
 --- !u!1 &850684617
 GameObject:
   m_ObjectHideFlags: 0
@@ -2646,11 +2812,11 @@ Transform:
   m_GameObject: {fileID: 865518779}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: 0.3007058, w: 0.95371693}
-  m_LocalPosition: {x: 6.54, y: 1.1, z: 0.3}
-  m_LocalScale: {x: 0.18, y: 1.5, z: 1}
+  m_LocalPosition: {x: -0.8500004, y: 1.1, z: 0.3}
+  m_LocalScale: {x: 0.18000002, y: 1.5000002, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 126211503}
+  m_Father: {fileID: 1267685967}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &865518781
 SpriteRenderer:
@@ -2924,6 +3090,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &948485788
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 948485789}
+  m_Layer: 0
+  m_Name: Punto_Duelo_Flautista
+  m_TagString: Untagged
+  m_Icon: {fileID: 419385456094870383, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &948485789
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948485788}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 11.89, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &961574235
 GameObject:
   m_ObjectHideFlags: 0
@@ -3410,6 +3607,37 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1130545035
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1130545036}
+  m_Layer: 0
+  m_Name: Punto_Duelo_Nino_3
+  m_TagString: Untagged
+  m_Icon: {fileID: 3936346786652291628, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1130545036
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1130545035}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 9.76, y: 1, z: 3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1157322849
 GameObject:
   m_ObjectHideFlags: 0
@@ -4301,6 +4529,7 @@ GameObject:
   - component: {fileID: 1267685967}
   - component: {fileID: 1267685968}
   - component: {fileID: 1267685969}
+  - component: {fileID: 1267685970}
   m_Layer: 0
   m_Name: Flautista
   m_TagString: Untagged
@@ -4322,6 +4551,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1236921273}
+  - {fileID: 865518780}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1267685968
@@ -4386,6 +4616,21 @@ MonoBehaviour:
   - "Recuerda: ayuda a Lumiere en el comedor y a la se\xF1ora Potts en la cocina."
   completadoSi: 0
   lineasCompletado: []
+--- !u!114 &1267685970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1267685966}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab9740ed9d2ad84cbdfd61bfdc7a78b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MirarDondeVa
+  sprites: []
+  imagenMiraALaDerecha: 1
+  movimientoMinimo: 0.002
 --- !u!1 &1275351750
 GameObject:
   m_ObjectHideFlags: 0
@@ -4585,6 +4830,37 @@ Transform:
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: -0.5, z: 1}
   m_LocalScale: {x: 30, y: 1, z: 6}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1345771515
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1345771516}
+  m_Layer: 0
+  m_Name: Punto_Duelo_Nino_2
+  m_TagString: Untagged
+  m_Icon: {fileID: 3936346786652291628, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1345771516
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1345771515}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 8.17, y: 1, z: 3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -5683,7 +5959,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.15686275, g: 0.09803922, b: 0.05882353, a: 1}
+  m_Color: {r: 0.15686275, g: 0.09803922, b: 0.05882353, a: 0}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -5782,6 +6058,7 @@ MonoBehaviour:
   - {r: 0, g: 0.85, b: 1, a: 1}
   - {r: 0.25, g: 0.9, b: 0.25, a: 1}
   - {r: 0.95, g: 0.2, b: 0.25, a: 1}
+  preparacion: {fileID: 248649720}
 --- !u!4 &1703384135
 Transform:
   m_ObjectHideFlags: 0
@@ -5876,6 +6153,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1739266710}
   m_CullTransparentMesh: 1
+--- !u!1 &1858130145
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1858130146}
+  m_Layer: 0
+  m_Name: Punto_Duelo_Jugador
+  m_TagString: Untagged
+  m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1858130146
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1858130145}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 5.08, y: 1, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1878658966
 GameObject:
   m_ObjectHideFlags: 0
@@ -6410,6 +6718,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2053648071}
   - component: {fileID: 2053648072}
+  - component: {fileID: 2053648073}
   m_Layer: 0
   m_Name: SPR_Nino_Capturado_2
   m_TagString: Untagged
@@ -6491,6 +6800,21 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &2053648073
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053648070}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab9740ed9d2ad84cbdfd61bfdc7a78b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MirarDondeVa
+  sprites: []
+  imagenMiraALaDerecha: 1
+  movimientoMinimo: 0.002
 --- !u!1 &2061862049
 GameObject:
   m_ObjectHideFlags: 0
@@ -7093,3 +7417,10 @@ SceneRoots:
   - {fileID: 836469828}
   - {fileID: 1703384135}
   - {fileID: 2084019590}
+  - {fileID: 137321422}
+  - {fileID: 1858130146}
+  - {fileID: 948485789}
+  - {fileID: 654010396}
+  - {fileID: 1345771516}
+  - {fileID: 1130545036}
+  - {fileID: 248649721}

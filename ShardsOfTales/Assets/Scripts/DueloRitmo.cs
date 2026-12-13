@@ -112,10 +112,33 @@ public class DueloRitmo : MonoBehaviour
         if (fases == null || fases.Length == 0) fases = new FaseDuelo[] { new FaseDuelo() };
     }
 
+    public PreparacionDuelo preparacion;   // la secuencia de antes del duelo (si está, se hace primero)
+
+    private bool preparando;
+
     // Lo llama la conversación con el flautista cuando termina
     public void Iniciar()
     {
-        if (activo) return;
+        if (activo || preparando) return;
+
+        if (preparacion != null)
+            StartCoroutine(PrepararYEmpezar());
+        else
+            Empezar();
+    }
+
+    // Primero la secuencia (cámara y personajes) y, cuando todo está en su sitio, el duelo
+    IEnumerator PrepararYEmpezar()
+    {
+        preparando = true;
+        yield return preparacion.Preparar();
+        preparando = false;
+
+        Empezar();
+    }
+
+    void Empezar()
+    {
         activo = true;
 
         faseActual = Mathf.Clamp(faseInicial, 0, fases.Length - 1);
