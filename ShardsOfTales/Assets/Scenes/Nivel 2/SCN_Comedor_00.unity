@@ -1292,6 +1292,7 @@ GameObject:
   - component: {fileID: 551789556}
   - component: {fileID: 551789555}
   - component: {fileID: 551789554}
+  - component: {fileID: 551789557}
   m_Layer: 0
   m_Name: Player_2D
   m_TagString: Player
@@ -1357,6 +1358,21 @@ Transform:
   - {fileID: 327422414}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &551789557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 551789553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab9740ed9d2ad84cbdfd61bfdc7a78b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MirarDondeVa
+  sprites: []
+  imagenMiraALaDerecha: 0
+  movimientoMinimo: 0.002
 --- !u!1 &584923990
 GameObject:
   m_ObjectHideFlags: 0

@@ -26,9 +26,9 @@ public class LlegadaPorPuerta : MonoBehaviour
         player.position = new Vector3(posicionesX[indice], alturaJugador, player.position.z);
         if (cc != null) cc.enabled = true;
 
-        PlayerPlatformer2D pp = player.GetComponent<PlayerPlatformer2D>();
-        if (pp != null && pp.sprite != null && indice < miraALaIzquierda.Length)
-            pp.sprite.flipX = miraALaIzquierda[indice];
+        MirarDondeVa giro = player.GetComponent<MirarDondeVa>();
+        if (giro != null && indice < miraALaIzquierda.Length)
+            giro.Mirar(!miraALaIzquierda[indice]);
 
         Camera cam = Camera.main;
         if (cam != null) cam.transform.position = player.position + offsetCamara;

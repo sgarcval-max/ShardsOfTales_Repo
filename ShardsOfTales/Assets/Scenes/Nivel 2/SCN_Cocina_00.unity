@@ -808,6 +808,7 @@ GameObject:
   - component: {fileID: 287906678}
   - component: {fileID: 287906680}
   - component: {fileID: 287906679}
+  - component: {fileID: 287906681}
   m_Layer: 0
   m_Name: Player_Cocina
   m_TagString: Player
@@ -869,6 +870,21 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &287906681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 287906677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6ab9740ed9d2ad84cbdfd61bfdc7a78b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MirarDondeVa
+  sprites: []
+  imagenMiraALaDerecha: 0
+  movimientoMinimo: 0.002
 --- !u!1 &321032154
 GameObject:
   m_ObjectHideFlags: 0
