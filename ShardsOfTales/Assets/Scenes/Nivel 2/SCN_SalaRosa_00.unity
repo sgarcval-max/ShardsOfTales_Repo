@@ -1879,6 +1879,37 @@ Transform:
   - {fileID: 1395818365}
   m_Father: {fileID: 714595473}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &797784260
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 797784261}
+  m_Layer: 0
+  m_Name: Punto_Camara_Rosa
+  m_TagString: Untagged
+  m_Icon: {fileID: 7250588514170254948, guid: 0000000000000000d000000000000000, type: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &797784261
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 797784260}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.32, y: 2.14, z: -1.72}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &843555509
 GameObject:
   m_ObjectHideFlags: 0
@@ -3853,6 +3884,58 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1481673095}
   m_CullTransparentMesh: 1
+--- !u!1 &1501815563
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1501815565}
+  - component: {fileID: 1501815564}
+  m_Layer: 0
+  m_Name: Preparacion_Rosa
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1501815564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1501815563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f927b5fad1aa12248a17bfb05b831d3b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PreparacionDuelo
+  puntoCamara: {fileID: 797784261}
+  caminantes: []
+  desactivar:
+  - {fileID: 1744806628}
+  - {fileID: 892078241}
+  avisoInteractuar: {fileID: 693972315}
+  pausaFinal: 0.6
+  tiempoMaximo: 10
+--- !u!4 &1501815565
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1501815563}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1507616086
 GameObject:
   m_ObjectHideFlags: 0
@@ -5353,6 +5436,14 @@ MonoBehaviour:
   teclasPosibles: ASDFQWERZXCV
   reintentarAlPerder: 1
   escenaFinal: SCN_Hub_00
+  spritesRosa:
+  - {fileID: 1372493034}
+  - {fileID: 1163854318}
+  - {fileID: 2052641639}
+  - {fileID: 1586172007}
+  preparacion: {fileID: 1501815564}
+  colorFondoPanel: {r: 0, g: 0, b: 0, a: 0.3}
+  proporcionRadio: 0.8
   faseInicial: 0
   reintentarDesdeLaFase1: 0
   fases:
@@ -6195,6 +6286,8 @@ SceneRoots:
   - {fileID: 892078239}
   - {fileID: 1659837128}
   - {fileID: 714595473}
+  - {fileID: 797784261}
+  - {fileID: 1501815565}
   - {fileID: 1753015292}
   - {fileID: 2012038207}
   - {fileID: 1417909284}

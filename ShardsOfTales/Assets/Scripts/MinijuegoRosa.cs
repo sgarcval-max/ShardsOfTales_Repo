@@ -28,10 +28,16 @@ public class MinijuegoRosa : MonoBehaviour
     public TMP_Text textoMensaje;
     public MonoBehaviour player;
 
-    public int toquesMaximos = 3;
+    public int toquesMaximos = 4;
     public string teclasPosibles = "ASDFQWERZXCV";
     public bool reintentarAlPerder = true;
     public string escenaFinal = "SCN_Hub_00";
+
+    [Header("La rosa del decorado")]
+    public GameObject[] spritesRosa;                  // los 4 dibujos de la rosa, de sana a marchita
+    public PreparacionDuelo preparacion;              // la secuencia de antes del minijuego (la cámara)
+    public Color colorFondoPanel = new Color(0f, 0f, 0f, 0.3f);   // el velo del panel, para que se vea la sala
+    public float proporcionRadio = 0.8f;              // hasta dónde llegan las moscas dentro del dibujo (1 = el borde)
 
     [Header("Fases")]
     public int faseInicial = 0;                   // para probar: 0 fácil, 1 normal, 2 difícil
@@ -80,6 +86,7 @@ public class MinijuegoRosa : MonoBehaviour
         }
     };
 
+    // Solo se usan si no hay rosa del decorado (la rosa de círculos de antes)
     public Vector2 centroRosa = new Vector2(0f, 40f);
     public float radioRosa = 80f;
 
@@ -106,12 +113,17 @@ public class MinijuegoRosa : MonoBehaviour
 
     private int faseActual;
     private bool activo;
+    private bool preparando;
     private bool jugando;
     private bool victoria;
     private int derrotadas;
     private int toques;
     private float intervalo;
     private float tiempoSpawn;
+
+    private bool usaRosaDelDecorado;
+    private Vector2 objetivo;        // dónde está la rosa dentro del panel
+    private float radioActual;       // lo grande que se ve
 
     FaseRosa Fase
     {
@@ -120,7 +132,12 @@ public class MinijuegoRosa : MonoBehaviour
 
     Vector2 PuntoRosa
     {
-        get { return centroRosa + new Vector2(0f, 70f); }
+        get { return usaRosaDelDecorado ? objetivo : centroRosa + new Vector2(0f, 70f); }
+    }
+
+    float RadioRosa
+    {
+        get { return usaRosaDelDecorado ? radioActual : radioRosa; }
     }
 
     void Start()
@@ -130,13 +147,74 @@ public class MinijuegoRosa : MonoBehaviour
         contenedor = panel.GetComponent<RectTransform>();
         circulo = CrearCirculo(128);
 
-        DibujarRosa();
+        usaRosaDelDecorado = HayRosaDelDecorado();
+
+        if (usaRosaDelDecorado)
+        {
+            // El panel pasa a ser un velo, para que se vea la rosa de la sala
+            Image fondo = panel.GetComponent<Image>();
+            if (fondo != null) fondo.color = colorFondoPanel;
+        }
+        else
+        {
+            DibujarRosa();
+        }
 
         textoInfo.transform.SetAsLastSibling();
         textoMensaje.transform.SetAsLastSibling();
         textoMensaje.gameObject.SetActive(false);
 
         panel.SetActive(false);
+    }
+
+    bool HayRosaDelDecorado()
+    {
+        if (spritesRosa == null || spritesRosa.Length == 0) return false;
+
+        foreach (GameObject g in spritesRosa)
+            if (g == null) return false;
+
+        return true;
+    }
+
+    // ---------- La rosa del decorado ----------
+
+    // Enseña solo el dibujo que toca según los toques recibidos
+    void MostrarRosa()
+    {
+        int estado = Mathf.Clamp(toques, 0, spritesRosa.Length - 1);
+
+        for (int i = 0; i < spritesRosa.Length; i++)
+            spritesRosa[i].SetActive(i == estado);
+    }
+
+    // Calcula dónde está en el panel el dibujo de la rosa y lo grande que se ve
+    void ActualizarObjetivo()
+    {
+        GameObject activa = spritesRosa[Mathf.Clamp(toques, 0, spritesRosa.Length - 1)];
+        Renderer r = activa.GetComponentInChildren<Renderer>();
+        Camera cam = Camera.main;
+        if (r == null || cam == null) return;
+
+        Canvas canvas = panel.GetComponentInParent<Canvas>();
+        Camera camUI = (canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+            ? canvas.worldCamera : null;
+
+        Bounds b = r.bounds;
+        Vector2 a = AlPanel(cam.WorldToScreenPoint(new Vector3(b.min.x, b.min.y, b.center.z)), camUI);
+        Vector2 c = AlPanel(cam.WorldToScreenPoint(new Vector3(b.max.x, b.max.y, b.center.z)), camUI);
+
+        objetivo = (a + c) * 0.5f;
+        float ancho = Mathf.Abs(c.x - a.x);
+        float alto = Mathf.Abs(c.y - a.y);
+        radioActual = Mathf.Max(20f, proporcionRadio * 0.5f * Mathf.Min(ancho, alto));
+    }
+
+    Vector2 AlPanel(Vector3 pantalla, Camera camUI)
+    {
+        Vector2 local;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(contenedor, pantalla, camUI, out local);
+        return local;
     }
 
     // ---------- Dibujo ----------
@@ -182,6 +260,7 @@ public class MinijuegoRosa : MonoBehaviour
         return img;
     }
 
+    // La rosa de círculos de antes (solo si no hay rosa del decorado)
     void DibujarRosa()
     {
         Vector2 c = centroRosa;
@@ -238,14 +317,28 @@ public class MinijuegoRosa : MonoBehaviour
 
     // ---------- Juego ----------
 
+    // Lo llama la conversación con la rosa cuando termina
     public void Iniciar()
     {
-        if (activo) return;
+        if (activo || preparando) return;
 
         if (GameState.rosaSalvada)
             StartCoroutine(YaSalvada());
         else
-            StartCoroutine(Partida());
+            StartCoroutine(PrepararYJugar());
+    }
+
+    // Primero la cámara viaja a su punto y, cuando llega, empieza el minijuego
+    IEnumerator PrepararYJugar()
+    {
+        if (preparacion != null)
+        {
+            preparando = true;
+            yield return preparacion.Preparar();
+            preparando = false;
+        }
+
+        yield return Partida();
     }
 
     IEnumerator YaSalvada()
@@ -337,6 +430,10 @@ public class MinijuegoRosa : MonoBehaviour
             }
         }
 
+        // La rosa se salva: vuelve a verse sana
+        toques = 0;
+        ColorearRosa();
+
         GameState.rosaSalvada = true;
         GameState.bellaBestiaCompletado = true;
         GameState.finalBellaBestiaBueno = true;
@@ -351,6 +448,8 @@ public class MinijuegoRosa : MonoBehaviour
 
         float dt = Time.deltaTime;
         FaseRosa f = Fase;
+
+        if (usaRosaDelDecorado) ActualizarObjetivo();
 
         // Teclas
         foreach (char ch in Controles.TextoEscrito())
@@ -388,7 +487,7 @@ public class MinijuegoRosa : MonoBehaviour
             Vector2 haciaRosa = PuntoRosa - pos;
             float dist = haciaRosa.magnitude;
 
-            if (dist <= radioRosa)
+            if (dist <= RadioRosa)
             {
                 Toque(m);
                 continue;
@@ -517,8 +616,15 @@ public class MinijuegoRosa : MonoBehaviour
         RefrescarHud();
     }
 
+    // La rosa se ve más marchita con cada toque: con los dibujos del decorado, o con los círculos
     void ColorearRosa()
     {
+        if (usaRosaDelDecorado)
+        {
+            MostrarRosa();
+            return;
+        }
+
         float k = Mathf.Clamp01(toques / (float)toquesMaximos);
         flor.color = Color.Lerp(RojoFlor, FlorMarchita, k);
         florCentro.color = Color.Lerp(RojoCentro, CentroMarchito, k);

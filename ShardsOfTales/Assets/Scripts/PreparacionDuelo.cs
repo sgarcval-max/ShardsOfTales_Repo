@@ -28,6 +28,8 @@ public class PreparacionDuelo : MonoBehaviour
     // Lo llama DueloRitmo antes de empezar
     public IEnumerator Preparar()
     {
+        if (caminantes == null) caminantes = new Caminante[0];
+        if (desactivar == null) desactivar = new MonoBehaviour[0];
         foreach (MonoBehaviour m in desactivar)
             if (m != null) m.enabled = false;
 
