@@ -1,13 +1,21 @@
 ﻿using UnityEngine;
 using System.Collections;
+using System.Collections.Generic;
 
 public class RatonHuidizo : MonoBehaviour
 {
     enum Estado { Libre, Siguiendo, Desapareciendo }
 
+    // Todos los ratones activos, para que choquen entre sí
+    static readonly List<RatonHuidizo> todos = new List<RatonHuidizo>();
+
     public Transform player;
     public RatonesManager manager;
     public SpriteRenderer sprite;
+
+    [Header("Dibujo y choques entre ratones")]
+    public bool imagenMiraALaDerecha = false;   // hacia dónde mira el dibujo original, sin voltear
+    public float separacionRatones = 1.2f;      // distancia mínima entre dos ratones (chocan entre sí, no con el jugador)
 
     public float velocidadMin = 4f;
     public float velocidadMax = 9f;
@@ -59,11 +67,13 @@ public class RatonHuidizo : MonoBehaviour
     void OnEnable()
     {
         RatonesManager.OnMelodiaCorrecta += Melodia;
+        if (!todos.Contains(this)) todos.Add(this);
     }
 
     void OnDisable()
     {
         RatonesManager.OnMelodiaCorrecta -= Melodia;
+        todos.Remove(this);
     }
 
     void Melodia()
@@ -150,8 +160,39 @@ public class RatonHuidizo : MonoBehaviour
     {
         float x = transform.position.x + dir * vel * Time.deltaTime;
         x = Mathf.Clamp(x, limiteIzq, limiteDer);
+        x = EvitarOtrosRatones(x);
         transform.position = new Vector3(x, transform.position.y, transform.position.z);
-        sprite.flipX = dir < 0f;
+        Mirar(dir > 0f);
+    }
+
+    // Los ratones chocan entre sí (con el jugador no): ninguno atraviesa a otro
+    float EvitarOtrosRatones(float x)
+    {
+        float actual = transform.position.x;
+
+        foreach (RatonHuidizo otro in todos)
+        {
+            if (otro == this || otro.estado != Estado.Libre) continue;
+
+            float ox = otro.transform.position.x;
+            float distAntes = Mathf.Abs(actual - ox);
+            float distDespues = Mathf.Abs(x - ox);
+
+            // Lejos, o alejándose: no hay choque
+            if (distDespues >= separacionRatones || distDespues >= distAntes) continue;
+
+            // Se acerca demasiado: se queda en el borde (o quieto, si ya estaba pegado)
+            if (distAntes <= separacionRatones) x = actual;
+            else x = actual < ox ? ox - separacionRatones : ox + separacionRatones;
+        }
+
+        return x;
+    }
+
+    // El dibujo mira hacia donde corre
+    void Mirar(bool haciaLaDerecha)
+    {
+        sprite.flipX = haciaLaDerecha != imagenMiraALaDerecha;
     }
 
     void Saltar(float altura)
@@ -187,7 +228,7 @@ public class RatonHuidizo : MonoBehaviour
             y += Mathf.Abs(Mathf.Sin(Time.time * frecuenciaSalto + indiceSeguir)) * alturaSalto;
 
         if (Mathf.Abs(objetivo - xActual) > 0.05f)
-            sprite.flipX = objetivo < xActual;
+            Mirar(objetivo > xActual);
 
         transform.position = new Vector3(x, y, transform.position.z);
     }
